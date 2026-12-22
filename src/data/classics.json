@@ -1,0 +1,173 @@
+[
+  {
+    "year": 2006,
+    "date": "Jan 4, 2006",
+    "matchup": "Texas vs USC (Rose Bowl BCS Title)",
+    "score": "Texas 41, USC 38",
+    "category": "texas",
+    "blurb": "Vince Young's 4th-and-5 touchdown run caps the greatest game in college football history.",
+    "ytQuery": "2006 Rose Bowl Texas vs USC full game"
+  },
+  {
+    "year": 2005,
+    "date": "Jan 1, 2005",
+    "matchup": "Texas vs Michigan (Rose Bowl)",
+    "score": "Texas 38, Michigan 37",
+    "category": "texas",
+    "blurb": "Vince Young's breakout 372-yard Rose Bowl showcase ended with Dusty Mangum's walk-off field goal.",
+    "ytQuery": "2005 Rose Bowl Texas vs Michigan full game"
+  },
+  {
+    "year": 2005,
+    "date": "Sep 10, 2005",
+    "matchup": "Texas at Ohio State",
+    "score": "Texas 25, Ohio State 22",
+    "category": "texas",
+    "blurb": "Prime-time Horseshoe thriller with Limas Sweed's late TD catch to launch the 2005 title run.",
+    "ytQuery": "2005 Texas at Ohio State full game"
+  },
+  {
+    "year": 2008,
+    "date": "Oct 11, 2008",
+    "matchup": "Texas vs Oklahoma (Red River)",
+    "score": "Texas 45, Oklahoma 35",
+    "category": "texas",
+    "blurb": "Colt McCoy and Jordan Shipley outduel Sam Bradford in a No. 5 vs No. 1 Cotton Bowl classic.",
+    "ytQuery": "2008 Texas vs Oklahoma full game"
+  },
+  {
+    "year": 2008,
+    "date": "Nov 1, 2008",
+    "matchup": "Texas at Texas Tech",
+    "score": "Texas Tech 39, Texas 33",
+    "category": "texas",
+    "blurb": "Wild Lubbock shootout decided by Michael Crabtree's sideline catch with one second left.",
+    "ytQuery": "2008 Texas vs Texas Tech full game"
+  },
+  {
+    "year": 2009,
+    "date": "Dec 5, 2009",
+    "matchup": "Texas vs Nebraska (Big 12 Title)",
+    "score": "Texas 13, Nebraska 12",
+    "category": "texas",
+    "blurb": "Ndamukong Suh's defensive masterpiece vs Colt McCoy's final drive and Hunter Lawrence's 46-yard kick.",
+    "ytQuery": "2009 Big 12 Championship Texas vs Nebraska full game"
+  },
+  {
+    "year": 1996,
+    "date": "Dec 7, 1996",
+    "matchup": "Texas vs Nebraska (Big 12 Title)",
+    "score": "Texas 37, Nebraska 27",
+    "category": "texas",
+    "blurb": "James Brown's 'Roll Left' 4th-and-1 call upsets defending champion Nebraska in the first Big 12 title game.",
+    "ytQuery": "1996 Big 12 Championship Texas vs Nebraska full game"
+  },
+  {
+    "year": 2009,
+    "date": "Jan 5, 2009",
+    "matchup": "Texas vs Ohio State (Fiesta Bowl)",
+    "score": "Texas 24, Ohio State 21",
+    "category": "texas",
+    "blurb": "Colt McCoy hits Quan Cosby with 16 seconds left to cap a 12-1 season in Glendale.",
+    "ytQuery": "2009 Fiesta Bowl Texas vs Ohio State full game"
+  },
+  {
+    "year": 2001,
+    "date": "Dec 28, 2001",
+    "matchup": "Texas vs Washington (Holiday Bowl)",
+    "score": "Texas 47, Washington 43",
+    "category": "texas",
+    "blurb": "Major Applewhite rallies Texas from 19 points down with 473 passing yards in his final game.",
+    "ytQuery": "2001 Holiday Bowl Texas vs Washington full game"
+  },
+  {
+    "year": 1995,
+    "date": "Jan 1, 1995",
+    "matchup": "Nebraska vs Miami (Orange Bowl)",
+    "score": "Nebraska 24, Miami 17",
+    "category": "nebraska90s",
+    "blurb": "Tom Osborne's first national title — Cory Schlesinger's two 4th-quarter TD runs wear down Miami.",
+    "ytQuery": "1995 Orange Bowl Nebraska vs Miami full game"
+  },
+  {
+    "year": 1996,
+    "date": "Jan 2, 1996",
+    "matchup": "Nebraska vs Florida (Fiesta Bowl)",
+    "score": "Nebraska 62, Florida 24",
+    "category": "nebraska90s",
+    "blurb": "Peak 1995 Nebraska option dominance: Tommie Frazier's iconic 75-yard broken-tackle TD run.",
+    "ytQuery": "1996 Fiesta Bowl Nebraska vs Florida full game"
+  },
+  {
+    "year": 1997,
+    "date": "Nov 8, 1997",
+    "matchup": "Nebraska at Missouri ('Flea Kicker')",
+    "score": "Nebraska 45, Missouri 38 (OT)",
+    "category": "nebraska90s",
+    "blurb": "Matt Davison's deflected diving catch keeps Nebraska's 1997 national championship run alive.",
+    "ytQuery": "1997 Nebraska vs Missouri Flea Kicker full game"
+  },
+  {
+    "year": 1994,
+    "date": "Oct 29, 1994",
+    "matchup": "Nebraska vs Colorado",
+    "score": "Nebraska 24, Colorado 7",
+    "category": "nebraska90s",
+    "blurb": "No. 3 Nebraska shuts down Rashaan Salaam and No. 2 Colorado in Lincoln to seize the Big 8.",
+    "ytQuery": "1994 Nebraska vs Colorado full game"
+  },
+  {
+    "year": 2001,
+    "date": "Oct 13, 2001",
+    "matchup": "Miami at Florida State",
+    "score": "Miami 49, Florida State 27",
+    "category": "2000s",
+    "blurb": "The loaded 2001 Hurricanes storm Doak Campbell and prove they're an all-time CFB juggernaut.",
+    "ytQuery": "2001 Miami vs Florida State full game"
+  },
+  {
+    "year": 2003,
+    "date": "Jan 3, 2003",
+    "matchup": "Ohio State vs Miami (Fiesta Bowl)",
+    "score": "Ohio State 31, Miami 24 (2OT)",
+    "category": "2000s",
+    "blurb": "Double-overtime BCS title thriller with the late pass interference flag and goal-line stand.",
+    "ytQuery": "2003 Fiesta Bowl Ohio State vs Miami full game"
+  },
+  {
+    "year": 2005,
+    "date": "Oct 15, 2005",
+    "matchup": "USC at Notre Dame ('Bush Push')",
+    "score": "USC 34, Notre Dame 31",
+    "category": "2000s",
+    "blurb": "Matt Leinart's 4th-and-9 completion and Reggie Bush's goal-line push keep USC unbeaten.",
+    "ytQuery": "2005 USC vs Notre Dame Bush Push full game"
+  },
+  {
+    "year": 2007,
+    "date": "Jan 1, 2007",
+    "matchup": "Boise State vs Oklahoma (Fiesta Bowl)",
+    "score": "Boise State 43, Oklahoma 42 (OT)",
+    "category": "2000s",
+    "blurb": "Hook-and-ladder on 4th-and-18, halfback pass, and Statue of Liberty two-point walk-off.",
+    "ytQuery": "2007 Fiesta Bowl Boise State vs Oklahoma full game"
+  },
+  {
+    "year": 2013,
+    "date": "Nov 30, 2013",
+    "matchup": "Auburn vs Alabama ('Kick Six')",
+    "score": "Auburn 34, Alabama 28",
+    "category": "2010s",
+    "blurb": "Chris Davis returns a missed 57-yard field goal 109 yards as time expires in the Iron Bowl.",
+    "ytQuery": "2013 Iron Bowl Auburn vs Alabama Kick Six full game"
+  },
+  {
+    "year": 2014,
+    "date": "Jan 6, 2014",
+    "matchup": "Florida State vs Auburn (BCS Title)",
+    "score": "Florida State 34, Auburn 31",
+    "category": "2010s",
+    "blurb": "Jameis Winston leads an 80-yard final-minute drive in the last BCS National Championship Game.",
+    "ytQuery": "2014 BCS National Championship Florida State vs Auburn full game"
+  }
+]
