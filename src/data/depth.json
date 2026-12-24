@@ -204,8 +204,8 @@
         "pos": "WR (X)",
         "starter": "Cam Coleman",
         "starterMeta": "#8 · SR (or Kaliq Lockett JR)",
-        "backup": "Easton Royal",
-        "backupMeta": "5★+ '27 FR (#1 WR)",
+        "backup": "Chris Stewart",
+        "backupMeta": "#14 · SO",
         "projected": true
       },
       {
@@ -410,26 +410,26 @@
       },
       {
         "pos": "WR (X)",
-        "starter": "Easton Royal",
-        "starterMeta": "5★+ SO (Projected)",
-        "backup": "Kaliq Lockett",
-        "backupMeta": "#7 · SR",
+        "starter": "Kaliq Lockett",
+        "starterMeta": "#7 · SR (Projected)",
+        "backup": "Briceson Thrower",
+        "backupMeta": "4★ SO ('27)",
         "projected": true
       },
       {
         "pos": "WR (Z)",
         "starter": "Jermaine Bishop Jr.",
         "starterMeta": "#4 · JR (Projected)",
-        "backup": "Briceson Thrower / Kyron Brown",
-        "backupMeta": "4★ SO / 3★ SO",
+        "backup": "Kyron Brown / Chris Stewart",
+        "backupMeta": "3★ SO / #14 JR",
         "projected": true
       },
       {
         "pos": "WR (Slot)",
         "starter": "Kohen Brown",
         "starterMeta": "#13 · JR (Projected)",
-        "backup": "Chris Stewart / Daylan McCutcheon",
-        "backupMeta": "#14 JR / #17 SR",
+        "backup": "Daylan McCutcheon",
+        "backupMeta": "#17 · SR",
         "projected": true
       },
       {
