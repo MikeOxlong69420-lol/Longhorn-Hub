@@ -676,7 +676,16 @@ export default function App() {
       <section className="section">
         <div className="hero">
           <div className="kicker">Texas Longhorns Football</div>
-          <h1>Texas Football Hub</h1>
+          <h1>
+            Longhorn Land
+            <img
+              className="hero-logo"
+              src={`${import.meta.env.BASE_URL}longhorn-land-logo.jpg`}
+              alt=""
+              width={48}
+              height={48}
+            />
+          </h1>
           <div className="hero-copy">
             News, Orangebloods headlines, every Texas game since 2000, classic college football replays, recruiting and portal moves, and projected
             depth charts — all in one place.
