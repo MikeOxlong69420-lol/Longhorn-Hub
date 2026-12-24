@@ -367,13 +367,20 @@ a {
   font-weight: 600;
 }
 
+.chart-hint {
+  margin: -2px 0 6px;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 600;
+}
+
 .chart {
   display: flex;
   align-items: flex-end;
   gap: 4px;
   min-height: 180px;
-  padding: 12px 4px 0;
-  overflow: hidden;
+  padding: 12px 4px 4px;
+  overflow: visible;
 }
 
 .chart-col {
@@ -383,9 +390,37 @@ a {
   flex-direction: column;
   align-items: center;
   gap: 6px;
+  margin: 0;
+  padding: 4px 1px 3px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chart-col:hover .chart-bar,
+.chart-col:focus-visible .chart-bar {
+  background: var(--orange-deep);
+}
+
+.chart-col:focus-visible {
+  outline: 2px solid var(--orange);
+  outline-offset: 1px;
+}
+
+.chart-col.selected {
+  border-color: var(--orange-deep);
+  background: #fff4ea;
+  box-shadow: 0 0 0 2px rgba(191, 87, 0, 0.28);
+}
+
+.chart-col.selected .chart-bar {
+  background: var(--orange-dark);
 }
 
 .chart-bar {
+  display: block;
   width: 100%;
   max-width: 22px;
   border-radius: 6px 6px 2px 2px;
@@ -394,9 +429,16 @@ a {
 
 .chart-label,
 .chart-value {
+  display: block;
   font-size: 10px;
   color: var(--muted);
   font-weight: 700;
+}
+
+.chart-col.selected .chart-label,
+.chart-col.selected .chart-value {
+  color: var(--orange-dark);
+  font-weight: 800;
 }
 
 .stack {

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ALL_AWARD_GROUPS,
   ARCHIVE_SEASONS,
@@ -590,18 +590,37 @@ function DepthRow({ slot, lead }: { slot: DepthSlot; lead?: string }) {
   );
 }
 
-function WinsChart({ seasons }: { seasons: Season[] }) {
+function WinsChart({
+  seasons,
+  selectedYear,
+  onSelectYear,
+}: {
+  seasons: Season[];
+  selectedYear: string;
+  onSelectYear: (year: string) => void;
+}) {
   const points = [...seasons].sort((a, b) => a.y - b.y).map((s) => ({ label: String(s.y).slice(2), value: s.w, year: s.y }));
   const max = Math.max(...points.map((p) => p.value), 1);
   return (
-    <div className="chart" role="img" aria-label="Texas wins per season from 2000 to 2026">
-      {points.map((p) => (
-        <div className="chart-col" key={p.year} title={`${p.year}: ${p.value} wins`}>
-          <div className="chart-value">{p.value}</div>
-          <div className="chart-bar" style={{ height: `${Math.max(8, (p.value / max) * 130)}px` }} />
-          <div className="chart-label">{p.label}</div>
-        </div>
-      ))}
+    <div className="chart" role="group" aria-label="Texas wins per season from 2000 to 2026">
+      {points.map((p) => {
+        const selected = selectedYear === String(p.year);
+        return (
+          <button
+            type="button"
+            className={selected ? "chart-col selected" : "chart-col"}
+            key={p.year}
+            title={`${p.year}: ${p.value} wins`}
+            aria-pressed={selected}
+            aria-label={`${p.year} season, ${p.value} wins. View games.`}
+            onClick={() => onSelectYear(String(p.year))}
+          >
+            <span className="chart-value">{p.value}</span>
+            <span className="chart-bar" style={{ height: `${Math.max(8, (p.value / max) * 130)}px` }} />
+            <span className="chart-label">{p.label}</span>
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -626,6 +645,14 @@ export default function App() {
   const [proFilter, setProFilter] = useState<string>("all");
   const [awardCat, setAwardCat] = useState<string>("all");
   const [awardEra, setAwardEra] = useState<string>("all");
+  const explorerRef = useRef<HTMLElement | null>(null);
+
+  function selectSeasonFromChart(year: string) {
+    setSelectedYear(year);
+    requestAnimationFrame(() => {
+      explorerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    });
+  }
 
   useEffect(() => {
     loadLiveData()
@@ -1196,11 +1223,12 @@ export default function App() {
             </div>
             <div style={{ marginTop: 16 }}>
               <div className="sub-label">Wins per season</div>
-              <WinsChart seasons={seasons} />
+              <p className="chart-hint">Tap any bar to view that season</p>
+              <WinsChart seasons={seasons} selectedYear={selectedYear} onSelectYear={selectSeasonFromChart} />
             </div>
           </section>
 
-          <section className="section">
+          <section className="section" id="season-explorer" ref={explorerRef}>
             <SectionTitle title="Season & Game Explorer" />
             <div className="grid-2">
               <div className="field">
