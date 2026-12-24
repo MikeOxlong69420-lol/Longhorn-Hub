@@ -967,7 +967,7 @@ export default function App() {
             id="quick-search"
             value={globalQuery}
             onChange={(e) => setGlobalQuery(e.target.value)}
-            placeholder="Try: Arch Manning, Rose Bowl, Nebraska, 2005, Easton Royal, Heisman, Bijan..."
+            placeholder="Try: Arch Manning, Rose Bowl, Nebraska, 2005, Ismael Camara, Heisman, Bijan..."
           />
         </div>
         <div className="link-row" style={{ marginTop: 10 }}>
@@ -1383,7 +1383,7 @@ export default function App() {
               <div className="callout" style={{ marginBottom: 12 }}>
                 <strong>{depthYear} Projected Lineup</strong>
                 Projects graduating seniors off the 2026 ESPN roster, advances returning underclassmen (FR→SO→JR→SR), and slots verified 2027 Texas
-                recruiting commits (including 5★+ WR Easton Royal, 5★ IOL Ismael Camara, and 4★ playmakers). Subject to NFL early declarations and
+                recruiting commits (including 5★ IOL Ismael Camara, 4★ WR Briceson Thrower, and 4★ playmakers). Subject to NFL early declarations and
                 transfer portal moves.
               </div>
             )}
