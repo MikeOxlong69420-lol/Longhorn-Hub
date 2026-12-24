@@ -1,21 +1,40 @@
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import {
+  ALL_AWARD_GROUPS,
   ARCHIVE_SEASONS,
+  CFP_BRACKET,
   CLASSIC_GAMES,
   COMMITS_2027,
+  CONFERENCE_HONOR_COUNT,
   DEPTH_CHARTS,
+  DRAFT_HORNS,
+  NATIONAL_AWARDS,
+  NATIONAL_TROPHY_COUNT,
+  NFL_HORNS,
   SCHOOL_BRANDS,
+  TEAM_TITLE_COUNT,
+  TEAM_TITLES,
+  TV_GAMES,
   loadLiveData,
 } from "./data/load";
 import type {
+  AwardGroup,
+  AwardWin,
+  BracketGame,
+  BracketTeam,
   ClassicGame,
   DepthSlot,
+  DraftHorn,
   Game,
   LiveData,
   NewsItem,
+  ProHorn,
   SchoolBrand,
   Season,
+  SportTitles,
+  TeamTitle,
   TickerItem,
+  TvGame,
 } from "./types";
 
 const ORANGE = "#BF5700";
@@ -29,6 +48,11 @@ function coachForYear(year: number): string {
 
 function ytGameUrl(opp: string, year: number): string {
   return "https://www.youtube.com/results?search_query=" + encodeURIComponent(`Texas vs ${opp} ${year} full game`);
+}
+
+function boxScoreUrl(g: Game): string {
+  const opponent = (g.of || g.o).trim();
+  return "https://www.google.com/search?q=" + encodeURIComponent(`Texas Longhorns vs ${opponent} ${g.d} ESPN box score`);
 }
 
 function isBowlOrPostseason(g: Game): boolean {
@@ -78,7 +102,14 @@ function extraGameNote(g: Game): string {
   return note;
 }
 
-type MainTab = "news" | "archive" | "classics" | "recruiting" | "depth";
+type MainTab = "home" | "news" | "archive" | "classics" | "recruiting" | "depth" | "tv" | "pro" | "awards";
+
+function inAwardEra(year: number, era: string): boolean {
+  if (era === "70s") return year >= 1970 && year <= 1989;
+  if (era === "90s") return year >= 1990 && year <= 2009;
+  if (era === "10s") return year >= 2010;
+  return true;
+}
 
 interface TabOption<T extends string> {
   value: T;
@@ -157,28 +188,31 @@ function GameRow({ year, g, showSite }: { year: number; g: Game; showSite?: bool
   const site = g.l === "H" ? "Home" : g.l === "A" ? "Away" : "Neutral";
   const prefix = g.l === "A" ? "@ " : g.l === "N" ? "vs " : "";
   return (
-    <StackRow
-      top={
-        <>
-          <span className="meta">
-            {year} · {g.d}
-          </span>
-          <span style={{ fontWeight: 700, minWidth: 0 }}>
-            {prefix}
-            {g.or ? `#${g.or} ` : ""}
-            {g.o}
-            {g.tr ? <span style={{ color: "#5c534c", fontWeight: 600 }}> (TX #{g.tr})</span> : null}
-          </span>
-          {showSite ? <span className="meta">{site}</span> : null}
-          {extraGameNote(g) ? <span className="pill orange">{extraGameNote(g)}</span> : null}
-          <ResultBadge r={g.r} />
-          {scoreLabel(g) ? <span style={{ fontWeight: 800, whiteSpace: "nowrap" }}>{scoreLabel(g)}</span> : null}
-          <a className="out-link" href={ytGameUrl(g.o, year)} target="_blank" rel="noopener noreferrer">
-            Watch ↗
-          </a>
-        </>
-      }
-    />
+    <div className="stack-row game-row">
+      <span className="meta game-date">
+        {year} · {g.d}
+      </span>
+      <div className="game-info">
+        <span className="game-opp">
+          {prefix}
+          {g.or ? `#${g.or} ` : ""}
+          {g.o}
+          {g.tr ? <span className="game-rank"> (TX #{g.tr})</span> : null}
+        </span>
+        {showSite ? <span className="meta">{site}</span> : null}
+        {extraGameNote(g) ? <span className="pill orange">{extraGameNote(g)}</span> : null}
+        <ResultBadge r={g.r} />
+        {scoreLabel(g) ? <span className="game-score">{scoreLabel(g)}</span> : null}
+      </div>
+      <span className="row-actions">
+        <a className="out-link" href={ytGameUrl(g.o, year)} target="_blank" rel="noopener noreferrer">
+          Watch ↗
+        </a>
+        <a className="out-link" href={boxScoreUrl(g)} target="_blank" rel="noopener noreferrer">
+          Box Score ↗
+        </a>
+      </span>
+    </div>
   );
 }
 
@@ -386,6 +420,156 @@ function TickerRow({ r }: { r: TickerItem }) {
   );
 }
 
+function TvTeam({ name, rank }: { name: string; rank: number | null }) {
+  if (/winner/i.test(name)) {
+    return <span className="tv-placeholder">{name}</span>;
+  }
+  return (
+    <span className="tv-team">
+      {rank ? <span className="meta">#{rank}</span> : null}
+      <SchoolBadge name={name} />
+    </span>
+  );
+}
+
+function TvGameRow({ g }: { g: TvGame }) {
+  const texas = g.a === "Texas" || g.h === "Texas";
+  return (
+    <div className={texas ? "tv-game texas" : "tv-game"}>
+      <div className="stack-top">
+        <span style={{ fontWeight: 800, whiteSpace: "nowrap", minWidth: "74px" }}>{g.t} CT</span>
+        <span className="tv-pill">{g.tv}</span>
+        <span className="meta">{g.bowl}</span>
+      </div>
+      <div className="stack-top" style={{ marginTop: 8 }}>
+        <TvTeam name={g.a} rank={g.ar} />
+        <span className="meta">vs</span>
+        <TvTeam name={g.h} rank={g.hr} />
+      </div>
+      <div className="stack-top" style={{ marginTop: 8 }}>
+        <span className={g.line !== "Line TBD" ? "pill orange" : "pill"}>{g.line}</span>
+        {g.ou ? <span className="pill">O/U {g.ou}</span> : null}
+        <a className="out-link" href={`https://www.espn.com/college-football/scoreboard/_/date/${g.d.replace(/-/g, "")}`} target="_blank" rel="noopener noreferrer">
+          Stats & Box Score ↗
+        </a>
+      </div>
+    </div>
+  );
+}
+
+function ProRow({ pos, name, tag, note, href }: { pos: string; name: string; tag: string; note: string; href: string }) {
+  return (
+    <StackRow
+      top={
+        <>
+          <span style={{ fontWeight: 800, color: ORANGE, minWidth: "44px" }}>{pos}</span>
+          <span style={{ fontWeight: 800 }}>{name}</span>
+          <span className="pill">{tag}</span>
+          <a className="out-link" href={href} target="_blank" rel="noopener noreferrer">
+            News ↗
+          </a>
+        </>
+      }
+      body={<span style={{ color: "#5c534c" }}>{note}</span>}
+    />
+  );
+}
+
+function AwardSection({ award, wins }: { award: AwardGroup; wins: AwardWin[] }) {
+  return (
+    <div className="award-block">
+      <div className="award-head">
+        <h3>{award.name}</h3>
+        <span className="award-count">
+          {wins.length} Texas {wins.length === 1 ? "winner" : "winners"}
+        </span>
+      </div>
+      <div className="award-desc">{award.desc}</div>
+      <StackList>
+        {wins.map((w, i) => (
+          <StackRow
+            key={`${w.y}-${w.p}-${i}`}
+            top={
+              <>
+                <span style={{ color: ORANGE, fontWeight: 900, minWidth: "44px" }}>{w.y}</span>
+                <span style={{ fontWeight: 800 }}>{w.p}</span>
+                <span className="pill">{w.pos}</span>
+                {w.n ? <span className="pill orange">{w.n}</span> : null}
+                <a
+                  className="out-link"
+                  href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${w.p} Texas ${w.y} highlights`)}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Highlights ↗
+                </a>
+              </>
+            }
+          />
+        ))}
+      </StackList>
+    </div>
+  );
+}
+
+function SportTitleSection({ sport, titles }: { sport: string; titles: TeamTitle[] }) {
+  return (
+    <div className="award-block">
+      <div className="award-head">
+        <h3>{sport}</h3>
+        <span className="award-count">
+          {titles.length} {titles.length === 1 ? "title" : "titles"}
+        </span>
+      </div>
+      <div className="title-pills">
+        {titles.map((t, i) => (
+          <span className="title-pill" key={`${t.y}-${i}`}>
+            {t.y}
+            {t.n ? <span>{t.n}</span> : null}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function BracketTeamLine({ t, winner, done }: { t: BracketTeam; winner: boolean; done: boolean }) {
+  const placeholder = /winner/i.test(t.name);
+  return (
+    <div className="bracket-team">
+      <span className={winner ? "bracket-seed win" : "bracket-seed"}>{t.seed ?? ""}</span>
+      {placeholder ? <span className="tv-placeholder">{t.name}</span> : <SchoolBadge name={t.name} />}
+      {done && t.score !== null ? <span className={winner ? "bracket-score win" : "bracket-score"}>{t.score}</span> : null}
+    </div>
+  );
+}
+
+function BracketCard({ g, selected, onSelect }: { g: BracketGame; selected: boolean; onSelect: (id: string) => void }) {
+  const aWin = g.final && g.a.score !== null && g.b.score !== null && g.a.score > g.b.score;
+  const bWin = g.final && g.a.score !== null && g.b.score !== null && g.b.score > g.a.score;
+  const texas = g.a.name === "Texas" || g.b.name === "Texas";
+  const cls = ["bracket-card", selected ? "selected" : "", texas ? "texas" : ""].filter(Boolean).join(" ");
+  return (
+    <button type="button" aria-pressed={selected} onClick={() => onSelect(g.id)} className={cls}>
+      <div className="bracket-card-label">
+        {g.bowl}
+        {g.final ? " · Final" : ""}
+      </div>
+      <BracketTeamLine t={g.a} winner={aWin} done={g.final} />
+      <BracketTeamLine t={g.b} winner={bWin} done={g.final} />
+      {!g.final ? (
+        <div className="bracket-meta">
+          <span>{g.date}</span>
+          <span>{g.time}</span>
+          <span className="tv-name">{g.tv}</span>
+        </div>
+      ) : (
+        <div className="bracket-meta">{g.date}</div>
+      )}
+    </button>
+  );
+}
+
 function DepthRow({ slot, lead }: { slot: DepthSlot; lead?: string }) {
   return (
     <StackRow
@@ -425,18 +609,23 @@ function WinsChart({ seasons }: { seasons: Season[] }) {
 export default function App() {
   const [live, setLive] = useState<LiveData | null>(null);
   const [loadError, setLoadError] = useState<string>("");
-  const [tab, setTab] = useState<MainTab>("news");
+  const [tab, setTab] = useState<MainTab>("home");
   const [globalQuery, setGlobalQuery] = useState<string>("");
   const [selectedYear, setSelectedYear] = useState<string>("2026");
   const [archiveFilter, setArchiveFilter] = useState<string>("all");
   const [oppFilter, setOppFilter] = useState<string>("");
-  const [newsSource, setNewsSource] = useState<string>("all");
   const [classicFilter, setClassicFilter] = useState<string>("all");
   const [recScope, setRecScope] = useState<string>("texas");
   const [recTag, setRecTag] = useState<string>("all");
   const [selectedSchool, setSelectedSchool] = useState<string>("");
   const [depthYear, setDepthYear] = useState<"2026" | "2027" | "2028">("2026");
   const [depthUnit, setDepthUnit] = useState<"offense" | "defense" | "special">("offense");
+  const [tvFilter, setTvFilter] = useState<string>("all");
+  const [showBracket, setShowBracket] = useState<boolean>(false);
+  const [bracketGame, setBracketGame] = useState<string>("fr3");
+  const [proFilter, setProFilter] = useState<string>("all");
+  const [awardCat, setAwardCat] = useState<string>("all");
+  const [awardEra, setAwardEra] = useState<string>("all");
 
   useEffect(() => {
     loadLiveData()
@@ -544,6 +733,16 @@ export default function App() {
       }
     }
 
+    const matchedNfl = NFL_HORNS.filter((p) => `${p.name} ${p.pos} ${p.team} ${p.note}`.toLowerCase().includes(q));
+    const matchedDraft = DRAFT_HORNS.filter((p) => `${p.name} ${p.pos} ${p.proj} ${p.rank}`.toLowerCase().includes(q));
+
+    const matchedAwards: { award: string; w: AwardWin }[] = [];
+    for (const a of ALL_AWARD_GROUPS) {
+      for (const w of a.w) {
+        if (`${a.name} ${w.y} ${w.p} ${w.pos} ${w.n ?? ""}`.toLowerCase().includes(q)) matchedAwards.push({ award: a.name, w });
+      }
+    }
+
     return {
       games: matchedGames.slice(0, 12),
       totalGames: matchedGames.length,
@@ -551,6 +750,10 @@ export default function App() {
       news: matchedNews.slice(0, 8),
       ticker: matchedTicker.slice(0, 8),
       players: matchedPlayers.slice(0, 10),
+      nfl: matchedNfl.slice(0, 8),
+      draft: matchedDraft.slice(0, 8),
+      awards: matchedAwards.slice(0, 12),
+      totalAwards: matchedAwards.length,
     };
   }, [globalQuery, seasons, newsFeed, recruitingTicker]);
 
@@ -622,27 +825,37 @@ export default function App() {
     return recruitingTicker.filter((item) => tickerMatches(item, recScope, activeRecTag, selectedSchool));
   }, [recScope, activeRecTag, selectedSchool, recruitingTicker]);
 
-  const newsSourceOptions = useMemo(() => {
-    const counts: Record<string, number> = {};
-    for (const n of newsFeed) counts[n.s] = (counts[n.s] || 0) + 1;
-    return [
-      { value: "all", label: "All Sources", count: newsFeed.length },
-      ...Object.keys(counts)
-        .filter((s) => counts[s] > 0)
-        .map((s) => ({ value: s, label: s, count: counts[s] })),
-    ];
-  }, [newsFeed]);
-
-  const activeNewsSource = newsSourceOptions.some((o) => o.value === newsSource) ? newsSource : "all";
-  const filteredNews = useMemo(() => {
-    if (activeNewsSource === "all") return newsFeed;
-    return newsFeed.filter((n) => n.s === activeNewsSource);
-  }, [activeNewsSource, newsFeed]);
-
   const filteredClassics = useMemo(() => {
     if (classicFilter === "all") return CLASSIC_GAMES;
     return CLASSIC_GAMES.filter((c) => c.category === classicFilter);
   }, [classicFilter]);
+
+  const tvFilterOptions = useMemo(() => {
+    return [
+      { value: "all", label: "All Upcoming", count: TV_GAMES.length },
+      { value: "cfp", label: "CFP Playoff", count: TV_GAMES.filter((g) => g.cfp).length },
+      { value: "week", label: "This Week (Dec 21–26)", count: TV_GAMES.filter((g) => g.d <= "2026-12-26").length },
+      { value: "ny", label: "New Year's Bowls", count: TV_GAMES.filter((g) => g.d >= "2026-12-31" && g.d <= "2027-01-02").length },
+    ].filter((o) => o.count > 0);
+  }, []);
+
+  const filteredTvGames = useMemo(() => {
+    return TV_GAMES.filter((g) => {
+      if (tvFilter === "cfp") return g.cfp;
+      if (tvFilter === "week") return g.d <= "2026-12-26";
+      if (tvFilter === "ny") return g.d >= "2026-12-31" && g.d <= "2027-01-02";
+      return true;
+    });
+  }, [tvFilter]);
+
+  const tvDates = useMemo(() => {
+    const dates: string[] = [];
+    for (const g of filteredTvGames) if (!dates.includes(g.d)) dates.push(g.d);
+    return dates;
+  }, [filteredTvGames]);
+
+  const selectedBracketGame = CFP_BRACKET.find((g) => g.id === bracketGame) ?? null;
+  const bracketVisible = showBracket || tvFilter === "cfp";
 
   const qEncoded = encodeURIComponent(globalQuery.trim() || "Texas Longhorns football");
   const lastUpdatedText = live ? live.lastUpdatedLabel || formatCentral(live.lastUpdated) : "";
@@ -720,14 +933,14 @@ export default function App() {
       </section>
 
       <section className="section">
-        <SectionTitle title="Quick Search" caption="Search every game, classic, headline, recruiting update, and depth chart player on this page." />
+        <SectionTitle title="Quick Search" caption="Search every game, classic, headline, recruiting update, depth chart player, Pro Horn, and award winner on this page." />
         <div className="field">
-          <label htmlFor="quick-search">Search Texas games, classics, news, recruiting, or depth chart players</label>
+          <label htmlFor="quick-search">Search Texas games, classics, news, recruiting, depth chart players, Pro Horns, or award winners</label>
           <input
             id="quick-search"
             value={globalQuery}
             onChange={(e) => setGlobalQuery(e.target.value)}
-            placeholder="Try: Arch Manning, Rose Bowl, Nebraska, 2005, Easton Royal, portal..."
+            placeholder="Try: Arch Manning, Rose Bowl, Nebraska, 2005, Easton Royal, Heisman, Bijan..."
           />
         </div>
         <div className="link-row" style={{ marginTop: 10 }}>
@@ -760,7 +973,8 @@ export default function App() {
             <div className="callout">
               <strong>Instant matches for "{globalQuery.trim()}"</strong>
               Found {searchResults.totalGames} archive games, {searchResults.classics.length} classics, {searchResults.news.length} news headlines,{" "}
-              {searchResults.ticker.length} recruiting/portal items, and {searchResults.players.length} depth chart entries.
+              {searchResults.ticker.length} recruiting/portal items, {searchResults.players.length} depth chart entries, {searchResults.nfl.length + searchResults.draft.length} Pro Horns, and{" "}
+              {searchResults.totalAwards} award winners.
             </div>
 
             {searchResults.games.length > 0 && (
@@ -817,6 +1031,55 @@ export default function App() {
                 </StackList>
               </div>
             )}
+
+            {searchResults.nfl.length + searchResults.draft.length > 0 && (
+              <div style={{ marginTop: 12 }}>
+                <div className="sub-label">Pro Horns Matches</div>
+                <StackList>
+                  {searchResults.nfl.map((p: ProHorn) => (
+                    <ProRow
+                      key={`nfl-${p.name}`}
+                      pos={p.pos}
+                      name={p.name}
+                      tag={p.team}
+                      note={p.note}
+                      href={`https://news.google.com/search?q=${encodeURIComponent(p.name + " " + p.team)}&hl=en-US&gl=US&ceid=US:en`}
+                    />
+                  ))}
+                  {searchResults.draft.map((p: DraftHorn) => (
+                    <ProRow
+                      key={`draft-${p.name}`}
+                      pos={p.pos}
+                      name={p.name}
+                      tag={p.proj}
+                      note={`Consensus big board rank: #${p.rank} (NFL Mock Draft Database)`}
+                      href={`https://news.google.com/search?q=${encodeURIComponent(p.name + " Texas NFL Draft 2027")}&hl=en-US&gl=US&ceid=US:en`}
+                    />
+                  ))}
+                </StackList>
+              </div>
+            )}
+
+            {searchResults.awards.length > 0 && (
+              <div style={{ marginTop: 12 }}>
+                <div className="sub-label">Award Winner Matches ({searchResults.totalAwards})</div>
+                <StackList>
+                  {searchResults.awards.map(({ award, w }, i) => (
+                    <StackRow
+                      key={`${award}-${w.y}-${w.p}-${i}`}
+                      top={
+                        <>
+                          <span style={{ color: ORANGE, fontWeight: 900, minWidth: "44px" }}>{w.y}</span>
+                          <span style={{ fontWeight: 800 }}>{w.p}</span>
+                          <span className="pill">{w.pos}</span>
+                          <span className="pill orange">{award}</span>
+                        </>
+                      }
+                    />
+                  ))}
+                </StackList>
+              </div>
+            )}
           </div>
         )}
       </section>
@@ -828,14 +1091,32 @@ export default function App() {
           value={tab}
           onChange={(v: MainTab) => setTab(v)}
           options={[
+            { value: "home", label: "Home" },
             { value: "news", label: "News & Injuries", count: newsFeed.length },
             { value: "archive", label: "2000–2026 Archive", count: totals.games },
             { value: "classics", label: "Classic Games", count: CLASSIC_GAMES.length },
             { value: "recruiting", label: "Recruiting & Portal", count: recruitingTicker.length },
             { value: "depth", label: "Depth Charts (26–28)" },
+            { value: "tv", label: "TV Schedule", count: TV_GAMES.length },
+            { value: "pro", label: "Pro Horns", count: NFL_HORNS.length + DRAFT_HORNS.length },
+            { value: "awards", label: "Award Winners", count: NATIONAL_TROPHY_COUNT },
           ]}
         />
       </section>
+
+      {tab === "home" && (
+        <section className="section">
+          <SectionTitle title="Home" caption="A compact overview. Open a tab for news, games, recruiting, depth charts, TV, Pro Horns, or awards." />
+          <div className="callout">
+            <strong>Next up</strong>
+            {nextGameLabel.replace(/^Next up:\s*/i, "")}
+          </div>
+          <p className="home-copy">
+            News & Injuries, the 2000–2026 Archive, Classic Games, Recruiting & Portal, Depth Charts, TV Schedule, Pro Horns, and Award Winners each
+            stay behind their own tab so this Home screen stays short on mobile.
+          </p>
+        </section>
+      )}
 
       {tab === "news" && (
         <>
@@ -874,14 +1155,11 @@ export default function App() {
                 Burnt Orange Nation ↗
               </a>
             </div>
-            <TabBar label="News source" value={activeNewsSource} onChange={(v: string) => setNewsSource(v)} options={newsSourceOptions} />
-            <div style={{ marginTop: 12 }}>
-              <StackList>
-                {filteredNews.map((item: NewsItem, i: number) => (
-                  <NewsRow key={`${item.d}-${i}`} n={item} sourceOrange={item.ob} />
-                ))}
-              </StackList>
-            </div>
+            <StackList>
+              {newsFeed.map((item: NewsItem, i: number) => (
+                <NewsRow key={`${item.d}-${i}`} n={item} sourceOrange={item.ob} />
+              ))}
+            </StackList>
           </section>
         </>
       )}
@@ -1110,6 +1388,267 @@ export default function App() {
             </StackList>
           </section>
         </>
+      )}
+
+      {tab === "tv" && (
+        <section className="section">
+          <SectionTitle
+            title="Bowl & Playoff TV Schedule"
+            caption="Every remaining bowl and College Football Playoff game, grouped by day and kickoff window. All times Central (CST). Lines as of Dec 20, 2026."
+          />
+          <TabBar label="TV schedule filter" value={tvFilter} onChange={(v: string) => setTvFilter(v)} options={tvFilterOptions} />
+          <div className="chip-row" style={{ margin: "10px 0 4px" }}>
+            <button
+              type="button"
+              className={bracketVisible ? "chip active" : "chip"}
+              aria-pressed={bracketVisible}
+              onClick={() => setShowBracket(!bracketVisible)}
+            >
+              {bracketVisible ? "Hide CFP Bracket" : "View CFP Bracket"}
+            </button>
+          </div>
+          {bracketVisible && (
+            <div style={{ marginTop: 12, minWidth: 0 }}>
+              <SectionTitle title="2026–27 College Football Playoff Bracket" caption="Tap any game to see the result or kickoff details below. Seeds 1–4 had first-round byes." />
+              <div className="bracket-grid">
+                {(["First Round", "Quarterfinals", "Semifinals", "Championship"] as const).map((round) => (
+                  <div className="bracket-round" key={round}>
+                    <div className="bracket-round-title">{round}</div>
+                    <div className="bracket-round-games">
+                      {CFP_BRACKET.filter((g) => g.round === round).map((g) => (
+                        <BracketCard key={g.id} g={g} selected={bracketGame === g.id} onSelect={(id: string) => setBracketGame(id)} />
+                      ))}
+                    </div>
+                  </div>
+                ))}
+              </div>
+              {selectedBracketGame ? (
+                <div className="bracket-detail">
+                  <h3>
+                    {selectedBracketGame.a.seed ? `No. ${selectedBracketGame.a.seed} ` : ""}
+                    {selectedBracketGame.a.name}{" "}
+                    {selectedBracketGame.final ? `${selectedBracketGame.a.score}–${selectedBracketGame.b.score}` : "vs"}{" "}
+                    {selectedBracketGame.b.seed ? `No. ${selectedBracketGame.b.seed} ` : ""}
+                    {selectedBracketGame.b.name}
+                  </h3>
+                  <div className="meta" style={{ marginTop: 4 }}>
+                    {selectedBracketGame.bowl} · {selectedBracketGame.venue} · {selectedBracketGame.date}
+                    {selectedBracketGame.final ? " · Final" : ` · ${selectedBracketGame.time} · ${selectedBracketGame.tv}`}
+                  </div>
+                  {selectedBracketGame.final ? (
+                    <div style={{ marginTop: 8, fontSize: 15, lineHeight: 1.5 }}>{selectedBracketGame.note}</div>
+                  ) : (
+                    <div className="chip-row" style={{ marginTop: 8 }}>
+                      <span className="pill orange">{selectedBracketGame.line}</span>
+                    </div>
+                  )}
+                  <div className="link-row" style={{ marginTop: 10 }}>
+                    <a
+                      className="out-link"
+                      href={`https://www.espn.com/college-football/scoreboard/_/date/${selectedBracketGame.espnDate}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      ESPN Scoreboard & Stats ↗
+                    </a>
+                    {selectedBracketGame.final ? (
+                      <a
+                        className="out-link"
+                        href={`https://www.youtube.com/results?search_query=${encodeURIComponent(`${selectedBracketGame.a.name} vs ${selectedBracketGame.b.name} CFP first round highlights`)}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                      >
+                        Watch Highlights on YouTube ↗
+                      </a>
+                    ) : null}
+                  </div>
+                </div>
+              ) : (
+                <div className="note-muted">Tap a game in the bracket to see details.</div>
+              )}
+            </div>
+          )}
+          {tvDates.map((d) => {
+            const dayGames = filteredTvGames.filter((g) => g.d === d);
+            const windows: { label: string; test: (m: number) => boolean }[] = [
+              { label: "Early · before 2:00 PM CT", test: (m: number) => m < 840 },
+              { label: "Afternoon · 2:00–5:59 PM CT", test: (m: number) => m >= 840 && m < 1080 },
+              { label: "Primetime · 6:00 PM CT or later", test: (m: number) => m >= 1080 },
+            ];
+            return (
+              <div key={d} style={{ minWidth: 0 }}>
+                <div className="group-label">{dayGames[0].dl}</div>
+                {windows.map((w) => {
+                  const wg = dayGames.filter((g) => w.test(g.m));
+                  if (wg.length === 0) return null;
+                  return (
+                    <div key={w.label} style={{ minWidth: 0 }}>
+                      <div className="sub-label">{w.label}</div>
+                      <div className="stack">
+                        {wg.map((g) => (
+                          <TvGameRow key={`${g.d}-${g.bowl}`} g={g} />
+                        ))}
+                      </div>
+                    </div>
+                  );
+                })}
+              </div>
+            );
+          })}
+          <div className="note-muted">
+            Spreads show the favored team. CFP quarterfinal lines from DraftKings; other bowl lines from BetMGM. Semifinal and championship teams and lines are set after earlier rounds.
+          </div>
+        </section>
+      )}
+
+      {tab === "pro" && (
+        <section className="section">
+          <SectionTitle
+            title="Pro Horns · Longhorns in the NFL & 2027 Draft Watch"
+            caption="Notable former Longhorns on 2026 NFL rosters, plus current Texas players projected in the 2027 NFL Draft."
+          />
+          <TabBar
+            label="Pro Horns filter"
+            value={proFilter}
+            onChange={(v: string) => setProFilter(v)}
+            options={[
+              { value: "all", label: "All", count: NFL_HORNS.length + DRAFT_HORNS.length },
+              { value: "nfl", label: "Active NFL Horns", count: NFL_HORNS.length },
+              { value: "draft", label: "2027 Draft Watch", count: DRAFT_HORNS.length },
+            ]}
+          />
+          {proFilter !== "draft" && (
+            <div style={{ minWidth: 0 }}>
+              <div className="sub-label">Active NFL Horns ({NFL_HORNS.length})</div>
+              <StackList>
+                {NFL_HORNS.map((p) => (
+                  <ProRow
+                    key={p.name}
+                    pos={p.pos}
+                    name={p.name}
+                    tag={p.team}
+                    note={p.note}
+                    href={`https://news.google.com/search?q=${encodeURIComponent(p.name + " " + p.team)}&hl=en-US&gl=US&ceid=US:en`}
+                  />
+                ))}
+              </StackList>
+            </div>
+          )}
+          {proFilter !== "nfl" && (
+            <div style={{ minWidth: 0 }}>
+              <div className="sub-label">2027 NFL Draft Watch ({DRAFT_HORNS.length})</div>
+              <StackList>
+                {DRAFT_HORNS.map((p) => (
+                  <ProRow
+                    key={p.name}
+                    pos={p.pos}
+                    name={p.name}
+                    tag={p.proj}
+                    note={`Consensus big board rank: #${p.rank} (NFL Mock Draft Database)`}
+                    href={`https://news.google.com/search?q=${encodeURIComponent(p.name + " Texas NFL Draft 2027")}&hl=en-US&gl=US&ceid=US:en`}
+                  />
+                ))}
+              </StackList>
+            </div>
+          )}
+        </section>
+      )}
+
+      {tab === "awards" && (
+        <section className="section">
+          <SectionTitle
+            title="Award Winners (1970–Present)"
+            caption="Every national trophy and major conference honor a Texas Longhorn has won since 1970, grouped by award. Only Texas winners are listed."
+          />
+          <div className="award-metrics">
+            <div className="award-metric">
+              <strong>{NATIONAL_TROPHY_COUNT}</strong>
+              <span>National trophy wins since 1970</span>
+            </div>
+            <div className="award-metric">
+              <strong>{NATIONAL_AWARDS.length}</strong>
+              <span>Different national awards won</span>
+            </div>
+            <div className="award-metric">
+              <strong>{CONFERENCE_HONOR_COUNT}</strong>
+              <span>Conference honors listed</span>
+            </div>
+          </div>
+          <div style={{ marginBottom: 10 }}>
+            <TabBar
+              label="Award category"
+              value={awardCat}
+              onChange={(v: string) => setAwardCat(v)}
+              options={[
+                { value: "all", label: "All" },
+                { value: "national", label: "National Trophies", count: NATIONAL_TROPHY_COUNT },
+                { value: "overall", label: "Overall / QB" },
+                { value: "offense", label: "Offense" },
+                { value: "defense", label: "Defense" },
+                { value: "special", label: "Special Teams & Leadership" },
+                { value: "conference", label: "Conference Honors", count: CONFERENCE_HONOR_COUNT },
+                { value: "titles", label: "National Championships", count: TEAM_TITLE_COUNT },
+              ]}
+            />
+          </div>
+          <TabBar
+            label="Award era"
+            value={awardEra}
+            onChange={(v: string) => setAwardEra(v)}
+            options={[
+              { value: "all", label: "All Eras" },
+              { value: "70s", label: "1970s–1980s" },
+              { value: "90s", label: "1990s–2000s" },
+              { value: "10s", label: "2010s–2020s" },
+            ]}
+          />
+
+          {awardCat !== "titles" &&
+            ALL_AWARD_GROUPS.filter((a) => {
+              if (awardCat === "all") return true;
+              if (awardCat === "national") return a.cat !== "conference";
+              return a.cat === awardCat;
+            }).map((a) => {
+              const wins = a.w.filter((w) => inAwardEra(w.y, awardEra));
+              if (wins.length === 0) return null;
+              return <AwardSection key={a.name} award={a} wins={wins} />;
+            })}
+
+          {(awardCat === "all" || awardCat === "titles") && (
+            <div style={{ marginTop: 28, minWidth: 0 }}>
+              <SectionTitle
+                title="National Championships (All Texas Sports)"
+                caption="Every national team championship claimed by Texas Athletics, grouped by sport. Source: texaslonghorns.com."
+              />
+              <div className="award-metrics">
+                <div className="award-metric">
+                  <strong>{TEAM_TITLE_COUNT}</strong>
+                  <span>National team championships</span>
+                </div>
+                <div className="award-metric">
+                  <strong>{TEAM_TITLES.length}</strong>
+                  <span>Sports with a national title</span>
+                </div>
+              </div>
+              {TEAM_TITLES.map((s: SportTitles) => {
+                const titles = s.t.filter((t) => inAwardEra(t.y, awardEra));
+                if (titles.length === 0) return null;
+                return <SportTitleSection key={s.sport} sport={s.sport} titles={titles} />;
+              })}
+              <div className="note-muted">
+                Men's Basketball has no claimed national championship. AIAW marks women's titles won before the NCAA sponsored those sports. The 2026 Men's Tennis title is the ITA National Indoor
+                championship, which Texas Athletics counts.
+              </div>
+            </div>
+          )}
+
+          {awardCat !== "titles" && (
+            <div className="note-muted">
+              Conference honors cover Big 12 and SEC player awards since 1996 and First-Team All-SEC picks from 2024–2026. Southwest Conference Player of the Year winners aren't listed because no reliable
+              year-by-year record was found.
+            </div>
+          )}
+        </section>
       )}
 
       <p className="footer-note">

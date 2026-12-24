@@ -1,0 +1,255 @@
+[
+  {
+    "id": "fr1",
+    "round": "First Round",
+    "bowl": "CFP First Round",
+    "venue": "LaVell Edwards Stadium, Provo, Utah",
+    "date": "Fri, Dec 18",
+    "time": "",
+    "tv": "",
+    "a": {
+      "seed": 8,
+      "name": "BYU",
+      "score": 31
+    },
+    "b": {
+      "seed": 9,
+      "name": "Indiana",
+      "score": 21
+    },
+    "final": true,
+    "note": "No. 8 BYU handled defending national champion No. 9 Indiana in Provo, 31-21, and advanced to face No. 1 Georgia in the Peach Bowl.",
+    "line": "",
+    "espnDate": "20261218"
+  },
+  {
+    "id": "fr2",
+    "round": "First Round",
+    "bowl": "CFP First Round",
+    "venue": "Neyland Stadium, Knoxville, Tennessee",
+    "date": "Sat, Dec 19",
+    "time": "",
+    "tv": "",
+    "a": {
+      "seed": 11,
+      "name": "Iowa",
+      "score": 25
+    },
+    "b": {
+      "seed": 6,
+      "name": "Tennessee",
+      "score": 24
+    },
+    "final": true,
+    "note": "No. 11 Iowa stunned No. 6 Tennessee 25-24 in Knoxville, the only road win of the first round, and moved on to face No. 3 Notre Dame in the Cotton Bowl.",
+    "line": "",
+    "espnDate": "20261219"
+  },
+  {
+    "id": "fr3",
+    "round": "First Round",
+    "bowl": "CFP First Round",
+    "venue": "DKR-Texas Memorial Stadium, Austin, Texas",
+    "date": "Sat, Dec 19",
+    "time": "",
+    "tv": "",
+    "a": {
+      "seed": 5,
+      "name": "Texas",
+      "score": 44
+    },
+    "b": {
+      "seed": 12,
+      "name": "Boise State",
+      "score": 18
+    },
+    "final": true,
+    "note": "No. 5 Texas cruised past No. 12 Boise State 44-18 in Austin to earn a Rose Bowl date with No. 4 Wake Forest.",
+    "line": "",
+    "espnDate": "20261219"
+  },
+  {
+    "id": "fr4",
+    "round": "First Round",
+    "bowl": "CFP First Round",
+    "venue": "Hard Rock Stadium, Miami Gardens, Florida",
+    "date": "Sat, Dec 19",
+    "time": "",
+    "tv": "",
+    "a": {
+      "seed": 7,
+      "name": "Miami",
+      "score": 35
+    },
+    "b": {
+      "seed": 10,
+      "name": "Texas Tech",
+      "score": 33
+    },
+    "final": true,
+    "note": "No. 7 Miami survived No. 10 Texas Tech 35-33 in double overtime after a late field goal forced overtime, and advanced to face No. 2 Utah in the Fiesta Bowl.",
+    "line": "",
+    "espnDate": "20261219"
+  },
+  {
+    "id": "qf1",
+    "round": "Quarterfinals",
+    "bowl": "Fiesta Bowl",
+    "venue": "State Farm Stadium, Glendale, Arizona",
+    "date": "Wed, Dec 30",
+    "time": "6:30 PM CST",
+    "tv": "TNT",
+    "a": {
+      "seed": 2,
+      "name": "Utah",
+      "score": null
+    },
+    "b": {
+      "seed": 7,
+      "name": "Miami",
+      "score": null
+    },
+    "final": false,
+    "note": "",
+    "line": "Miami -1.5 · O/U 59.5",
+    "espnDate": "20261230"
+  },
+  {
+    "id": "qf2",
+    "round": "Quarterfinals",
+    "bowl": "Cotton Bowl",
+    "venue": "AT&T Stadium, Arlington, Texas",
+    "date": "Fri, Jan 1",
+    "time": "11:00 AM CST",
+    "tv": "TNT",
+    "a": {
+      "seed": 3,
+      "name": "Notre Dame",
+      "score": null
+    },
+    "b": {
+      "seed": 11,
+      "name": "Iowa",
+      "score": null
+    },
+    "final": false,
+    "note": "",
+    "line": "Notre Dame -10.5 · O/U 43.5",
+    "espnDate": "20270101"
+  },
+  {
+    "id": "qf3",
+    "round": "Quarterfinals",
+    "bowl": "Peach Bowl",
+    "venue": "Mercedes-Benz Stadium, Atlanta, Georgia",
+    "date": "Fri, Jan 1",
+    "time": "3:00 PM CST",
+    "tv": "ABC / ESPN",
+    "a": {
+      "seed": 1,
+      "name": "Georgia",
+      "score": null
+    },
+    "b": {
+      "seed": 8,
+      "name": "BYU",
+      "score": null
+    },
+    "final": false,
+    "note": "",
+    "line": "Georgia -17.5 · O/U 49.5",
+    "espnDate": "20270101"
+  },
+  {
+    "id": "qf4",
+    "round": "Quarterfinals",
+    "bowl": "Rose Bowl",
+    "venue": "Rose Bowl, Pasadena, California",
+    "date": "Fri, Jan 1",
+    "time": "7:00 PM CST",
+    "tv": "ESPN",
+    "a": {
+      "seed": 4,
+      "name": "Wake Forest",
+      "score": null
+    },
+    "b": {
+      "seed": 5,
+      "name": "Texas",
+      "score": null
+    },
+    "final": false,
+    "note": "",
+    "line": "Texas -3.5 · O/U 51.5",
+    "espnDate": "20270101"
+  },
+  {
+    "id": "sf1",
+    "round": "Semifinals",
+    "bowl": "Orange Bowl",
+    "venue": "Hard Rock Stadium, Miami Gardens, Florida",
+    "date": "Thu, Jan 14",
+    "time": "6:30 PM CST",
+    "tv": "TNT",
+    "a": {
+      "seed": null,
+      "name": "Peach Bowl winner",
+      "score": null
+    },
+    "b": {
+      "seed": null,
+      "name": "Rose Bowl winner",
+      "score": null
+    },
+    "final": false,
+    "note": "",
+    "line": "Line TBD",
+    "espnDate": "20270114"
+  },
+  {
+    "id": "sf2",
+    "round": "Semifinals",
+    "bowl": "Sugar Bowl",
+    "venue": "Caesars Superdome, New Orleans, Louisiana",
+    "date": "Fri, Jan 15",
+    "time": "6:30 PM CST",
+    "tv": "ABC / ESPN",
+    "a": {
+      "seed": null,
+      "name": "Fiesta Bowl winner",
+      "score": null
+    },
+    "b": {
+      "seed": null,
+      "name": "Cotton Bowl winner",
+      "score": null
+    },
+    "final": false,
+    "note": "",
+    "line": "Line TBD",
+    "espnDate": "20270115"
+  },
+  {
+    "id": "nc",
+    "round": "Championship",
+    "bowl": "CFP National Championship",
+    "venue": "Allegiant Stadium, Las Vegas, Nevada",
+    "date": "Mon, Jan 25",
+    "time": "6:30 PM CST",
+    "tv": "ABC",
+    "a": {
+      "seed": null,
+      "name": "Semifinal winner",
+      "score": null
+    },
+    "b": {
+      "seed": null,
+      "name": "Semifinal winner",
+      "score": null
+    },
+    "final": false,
+    "note": "",
+    "line": "Line TBD",
+    "espnDate": "20270125"
+  }
+]
