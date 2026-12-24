@@ -1,0 +1,601 @@
+{
+  "2026": {
+    "offense": [
+      {
+        "pos": "QB",
+        "starter": "Arch Manning",
+        "starterMeta": "#16 · SR",
+        "backup": "KJ Lacey / Dia Bell",
+        "backupMeta": "#9 SO / #6 FR"
+      },
+      {
+        "pos": "RB",
+        "starter": "Hollywood Smothers",
+        "starterMeta": "#2 · SR",
+        "backup": "Derrek Cooper / Raleek Brown",
+        "backupMeta": "#5 FR / #0 SR"
+      },
+      {
+        "pos": "WR (X)",
+        "starter": "Cam Coleman",
+        "starterMeta": "#8 · JR",
+        "backup": "Kaliq Lockett",
+        "backupMeta": "#7 · SO"
+      },
+      {
+        "pos": "WR (Z)",
+        "starter": "Emmett Mosley V",
+        "starterMeta": "#3 · JR",
+        "backup": "Daylan McCutcheon",
+        "backupMeta": "#17 · SO"
+      },
+      {
+        "pos": "WR (Slot)",
+        "starter": "Jermaine Bishop Jr.",
+        "starterMeta": "#4 · FR",
+        "backup": "Kohen Brown / Chris Stewart",
+        "backupMeta": "#13 FR / #14 FR"
+      },
+      {
+        "pos": "TE",
+        "starter": "Michael Masunas",
+        "starterMeta": "#15 · SR",
+        "backup": "Will Randle / Nick Townsend",
+        "backupMeta": "#87 SR / #81 SO"
+      },
+      {
+        "pos": "LT",
+        "starter": "Trevor Goosby",
+        "starterMeta": "#74 · SR",
+        "backup": "John Turntine III",
+        "backupMeta": "#51 · FR"
+      },
+      {
+        "pos": "LG",
+        "starter": "Cole Hutson",
+        "starterMeta": "#54 · SR",
+        "backup": "Jackson Christian",
+        "backupMeta": "#76 · SO"
+      },
+      {
+        "pos": "C",
+        "starter": "Connor Robertson",
+        "starterMeta": "#62 · SR",
+        "backup": "Devin Coleman",
+        "backupMeta": "#58 · SO"
+      },
+      {
+        "pos": "RG",
+        "starter": "Andre Cojoe",
+        "starterMeta": "#77 · SR",
+        "backup": "Jordan Coleman",
+        "backupMeta": "#78 · SO"
+      },
+      {
+        "pos": "RT",
+        "starter": "Brandon Baker",
+        "starterMeta": "#73 · JR",
+        "backup": "Jaydon Chatman",
+        "backupMeta": "#75 · SR"
+      }
+    ],
+    "defense": [
+      {
+        "pos": "EDGE",
+        "starter": "Colin Simmons",
+        "starterMeta": "#1 · JR",
+        "backup": "Jamarion Carlton",
+        "backupMeta": "#94 · FR"
+      },
+      {
+        "pos": "EDGE",
+        "starter": "Lance Jackson",
+        "starterMeta": "#40 · SO",
+        "backup": "Smith Orogbo",
+        "backupMeta": "#46 · SO"
+      },
+      {
+        "pos": "DL (DT)",
+        "starter": "Hero Kanu",
+        "starterMeta": "#93 · SR",
+        "backup": "Justus Terry",
+        "backupMeta": "#15 · SO"
+      },
+      {
+        "pos": "DL (NT)",
+        "starter": "Alex January",
+        "starterMeta": "#97 · JR",
+        "backup": "Ian Geffrard / Myron Charles",
+        "backupMeta": "#95 SR / #33 SO"
+      },
+      {
+        "pos": "LB (Mike)",
+        "starter": "Rasheem Biles",
+        "starterMeta": "#3 · SR",
+        "backup": "Tyler Atkinson",
+        "backupMeta": "#16 · FR"
+      },
+      {
+        "pos": "LB (Will)",
+        "starter": "Brad Spence",
+        "starterMeta": "#14 · SR",
+        "backup": "Jonathan Cunningham",
+        "backupMeta": "#37 · SO"
+      },
+      {
+        "pos": "CB",
+        "starter": "Kobe Black",
+        "starterMeta": "#6 · JR",
+        "backup": "John Meredith III",
+        "backupMeta": "#0 · FR"
+      },
+      {
+        "pos": "CB",
+        "starter": "Graceson Littleton",
+        "starterMeta": "#29 · SO",
+        "backup": "Kade Phillips / Wardell Mack",
+        "backupMeta": "#8 SO / #27 JR"
+      },
+      {
+        "pos": "Nickel",
+        "starter": "Bo Mascoe",
+        "starterMeta": "#5 · SR",
+        "backup": "Samari Matthews",
+        "backupMeta": "#11 · FR"
+      },
+      {
+        "pos": "S (FS)",
+        "starter": "Jelani McDonald",
+        "starterMeta": "#4 · SR",
+        "backup": "Zelus Hicks",
+        "backupMeta": "#13 · SO"
+      },
+      {
+        "pos": "S (SS)",
+        "starter": "Xavier Filsaime",
+        "starterMeta": "#17 · JR",
+        "backup": "Jordon Johnson-Rubell",
+        "backupMeta": "#23 · JR"
+      }
+    ],
+    "special": [
+      {
+        "pos": "PK",
+        "starter": "Gianni Spetic",
+        "starterMeta": "#44 · SR",
+        "backup": "Spencer Barnett / Jake Collett",
+        "backupMeta": "#46 JR / #49 FR"
+      },
+      {
+        "pos": "P",
+        "starter": "Mac Chiumento",
+        "starterMeta": "#43 · SR",
+        "backup": "Mikey Bukauskas",
+        "backupMeta": "#45 · FR"
+      },
+      {
+        "pos": "LS",
+        "starter": "Trey Dubuc",
+        "starterMeta": "#47 · SR",
+        "backup": "Trott O'Neal",
+        "backupMeta": "#42 · FR"
+      }
+    ]
+  },
+  "2027": {
+    "offense": [
+      {
+        "pos": "QB",
+        "starter": "Dia Bell",
+        "starterMeta": "#6 · SO (Projected)",
+        "backup": "KJ Lacey / Ty Knutson",
+        "backupMeta": "#9 JR / 3★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "RB",
+        "starter": "Derrek Cooper",
+        "starterMeta": "#5 · SO (Projected)",
+        "backup": "James Simon / Landen Williams-Callis",
+        "backupMeta": "#31 JR / 4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "WR (X)",
+        "starter": "Cam Coleman",
+        "starterMeta": "#8 · SR (or Kaliq Lockett JR)",
+        "backup": "Easton Royal",
+        "backupMeta": "5★+ '27 FR (#1 WR)",
+        "projected": true
+      },
+      {
+        "pos": "WR (Z)",
+        "starter": "Kaliq Lockett",
+        "starterMeta": "#7 · JR (Projected)",
+        "backup": "Emmett Mosley V / Briceson Thrower",
+        "backupMeta": "#3 SR / 4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "WR (Slot)",
+        "starter": "Jermaine Bishop Jr.",
+        "starterMeta": "#4 · SO (Projected)",
+        "backup": "Daylan McCutcheon / Kohen Brown",
+        "backupMeta": "#17 JR / #13 SO",
+        "projected": true
+      },
+      {
+        "pos": "TE",
+        "starter": "Nick Townsend",
+        "starterMeta": "#81 · JR (Projected)",
+        "backup": "Brock Williams / Charlie Jilek",
+        "backupMeta": "4★ '27 FR / #88 SO",
+        "projected": true
+      },
+      {
+        "pos": "LT",
+        "starter": "John Turntine III",
+        "starterMeta": "#51 · SO (Projected)",
+        "backup": "Jonte Newman",
+        "backupMeta": "#79 · JR",
+        "projected": true
+      },
+      {
+        "pos": "LG",
+        "starter": "Jackson Christian",
+        "starterMeta": "#76 · JR (Projected)",
+        "backup": "Ismael Camara",
+        "backupMeta": "5★ '27 FR (#3 IOL)",
+        "projected": true
+      },
+      {
+        "pos": "C",
+        "starter": "Devin Coleman",
+        "starterMeta": "#58 · JR (Projected)",
+        "backup": "Brian Swanson",
+        "backupMeta": "4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "RG",
+        "starter": "Jordan Coleman",
+        "starterMeta": "#78 · JR (Projected)",
+        "backup": "Nicolas Robertson",
+        "backupMeta": "#72 · SO",
+        "projected": true
+      },
+      {
+        "pos": "RT",
+        "starter": "Brandon Baker",
+        "starterMeta": "#73 · SR (Projected)",
+        "backup": "Kaden Scherer / Dylan Sikorski",
+        "backupMeta": "#70 SO / #56 SR",
+        "projected": true
+      }
+    ],
+    "defense": [
+      {
+        "pos": "EDGE",
+        "starter": "Lance Jackson",
+        "starterMeta": "#40 · JR (Projected)",
+        "backup": "JaBarrius Garror",
+        "backupMeta": "4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "EDGE",
+        "starter": "Jamarion Carlton",
+        "starterMeta": "#94 · SO (Projected)",
+        "backup": "Smith Orogbo / Derwin Fields",
+        "backupMeta": "#46 JR / 4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "DL (DT)",
+        "starter": "Justus Terry",
+        "starterMeta": "#15 · JR (Projected)",
+        "backup": "Kasi Currie",
+        "backupMeta": "4★ '27 FR (#5 DL)",
+        "projected": true
+      },
+      {
+        "pos": "DL (NT)",
+        "starter": "Alex January",
+        "starterMeta": "#97 · SR (Projected)",
+        "backup": "Myron Charles / Cameron Hall",
+        "backupMeta": "#33 JR / 4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "LB (Mike)",
+        "starter": "Tyler Atkinson",
+        "starterMeta": "#16 · SO (Projected)",
+        "backup": "Markus Boswell",
+        "backupMeta": "#44 · JR",
+        "projected": true
+      },
+      {
+        "pos": "LB (Will)",
+        "starter": "Jonathan Cunningham",
+        "starterMeta": "#37 · JR (Projected)",
+        "backup": "Kosi Okpala / Rocky Cummings",
+        "backupMeta": "#18 SO / #30 SO",
+        "projected": true
+      },
+      {
+        "pos": "CB",
+        "starter": "John Meredith III",
+        "starterMeta": "#0 · SO (Projected)",
+        "backup": "Brandon Sherrard",
+        "backupMeta": "4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "CB",
+        "starter": "Graceson Littleton",
+        "starterMeta": "#29 · JR (Projected)",
+        "backup": "Kade Phillips / Montre Jackson",
+        "backupMeta": "#8 JR / 4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "Nickel",
+        "starter": "Samari Matthews",
+        "starterMeta": "#11 · SO (Projected)",
+        "backup": "Wardell Mack / Toray Davis",
+        "backupMeta": "#27 SR / #25 SO",
+        "projected": true
+      },
+      {
+        "pos": "S (FS)",
+        "starter": "Zelus Hicks",
+        "starterMeta": "#13 · JR (Projected)",
+        "backup": "Junior Tu'upo",
+        "backupMeta": "4★ '27 FR",
+        "projected": true
+      },
+      {
+        "pos": "S (SS)",
+        "starter": "Xavier Filsaime",
+        "starterMeta": "#17 · SR (Projected)",
+        "backup": "Jordon Johnson-Rubell / Yaheim Riley",
+        "backupMeta": "#23 SR / #31 SO",
+        "projected": true
+      }
+    ],
+    "special": [
+      {
+        "pos": "PK",
+        "starter": "Spencer Barnett",
+        "starterMeta": "#46 · SR (Projected)",
+        "backup": "Jake Collett",
+        "backupMeta": "#49 · SO",
+        "projected": true
+      },
+      {
+        "pos": "P",
+        "starter": "Mikey Bukauskas",
+        "starterMeta": "#45 · SO (Projected)",
+        "backup": "TBD / Portal",
+        "backupMeta": "2027 Depth",
+        "projected": true
+      },
+      {
+        "pos": "LS",
+        "starter": "Trott O'Neal",
+        "starterMeta": "#42 · SO (Projected)",
+        "backup": "TBD",
+        "backupMeta": "2027 Depth",
+        "projected": true
+      }
+    ]
+  },
+  "2028": {
+    "offense": [
+      {
+        "pos": "QB",
+        "starter": "Dia Bell",
+        "starterMeta": "#6 · JR (Projected)",
+        "backup": "KJ Lacey / Ty Knutson",
+        "backupMeta": "#9 SR / SO ('27)",
+        "projected": true
+      },
+      {
+        "pos": "RB",
+        "starter": "Derrek Cooper",
+        "starterMeta": "#5 · JR (Projected)",
+        "backup": "Landen Williams-Callis / Noah Roberts",
+        "backupMeta": "4★ SO / 4★ SO",
+        "projected": true
+      },
+      {
+        "pos": "WR (X)",
+        "starter": "Easton Royal",
+        "starterMeta": "5★+ SO (Projected)",
+        "backup": "Kaliq Lockett",
+        "backupMeta": "#7 · SR",
+        "projected": true
+      },
+      {
+        "pos": "WR (Z)",
+        "starter": "Jermaine Bishop Jr.",
+        "starterMeta": "#4 · JR (Projected)",
+        "backup": "Briceson Thrower / Kyron Brown",
+        "backupMeta": "4★ SO / 3★ SO",
+        "projected": true
+      },
+      {
+        "pos": "WR (Slot)",
+        "starter": "Kohen Brown",
+        "starterMeta": "#13 · JR (Projected)",
+        "backup": "Chris Stewart / Daylan McCutcheon",
+        "backupMeta": "#14 JR / #17 SR",
+        "projected": true
+      },
+      {
+        "pos": "TE",
+        "starter": "Brock Williams",
+        "starterMeta": "4★ SO (Projected)",
+        "backup": "Charlie Jilek / Nick Townsend",
+        "backupMeta": "#88 JR / #81 SR",
+        "projected": true
+      },
+      {
+        "pos": "LT",
+        "starter": "John Turntine III",
+        "starterMeta": "#51 · JR (Projected)",
+        "backup": "Kaden Scherer",
+        "backupMeta": "#70 · JR",
+        "projected": true
+      },
+      {
+        "pos": "LG",
+        "starter": "Ismael Camara",
+        "starterMeta": "5★ SO (Projected)",
+        "backup": "Jackson Christian",
+        "backupMeta": "#76 · SR",
+        "projected": true
+      },
+      {
+        "pos": "C",
+        "starter": "Brian Swanson",
+        "starterMeta": "4★ SO (Projected)",
+        "backup": "Devin Coleman",
+        "backupMeta": "#58 · SR",
+        "projected": true
+      },
+      {
+        "pos": "RG",
+        "starter": "Nicolas Robertson",
+        "starterMeta": "#72 · JR (Projected)",
+        "backup": "Keyon Hemphill-Woods",
+        "backupMeta": "3★ SO ('27)",
+        "projected": true
+      },
+      {
+        "pos": "RT",
+        "starter": "Jonte Newman",
+        "starterMeta": "#79 · SR (Projected)",
+        "backup": "Jordan Coleman / Lucas Rhoa",
+        "backupMeta": "#78 SR / 3★ SO",
+        "projected": true
+      }
+    ],
+    "defense": [
+      {
+        "pos": "EDGE",
+        "starter": "Jamarion Carlton",
+        "starterMeta": "#94 · JR (Projected)",
+        "backup": "JaBarrius Garror",
+        "backupMeta": "4★ SO ('27)",
+        "projected": true
+      },
+      {
+        "pos": "EDGE",
+        "starter": "Lance Jackson",
+        "starterMeta": "#40 · SR (Projected)",
+        "backup": "Derwin Fields / Brinley Tita",
+        "backupMeta": "4★ SO / #80 JR",
+        "projected": true
+      },
+      {
+        "pos": "DL (DT)",
+        "starter": "Kasi Currie",
+        "starterMeta": "4★ SO (Projected)",
+        "backup": "James Johnson / Elijah Ali",
+        "backupMeta": "#52 JR / #55 JR",
+        "projected": true
+      },
+      {
+        "pos": "DL (NT)",
+        "starter": "Cameron Hall",
+        "starterMeta": "4★ SO (Projected)",
+        "backup": "Myron Charles / Josiah Sharma",
+        "backupMeta": "#33 SR / #90 SR",
+        "projected": true
+      },
+      {
+        "pos": "LB (Mike)",
+        "starter": "Tyler Atkinson",
+        "starterMeta": "#16 · JR (Projected)",
+        "backup": "Kosi Okpala",
+        "backupMeta": "#18 · JR",
+        "projected": true
+      },
+      {
+        "pos": "LB (Will)",
+        "starter": "Rocky Cummings",
+        "starterMeta": "#30 · JR (Projected)",
+        "backup": "Jonathan Cunningham / Markus Boswell",
+        "backupMeta": "#37 SR / #44 SR",
+        "projected": true
+      },
+      {
+        "pos": "CB",
+        "starter": "John Meredith III",
+        "starterMeta": "#0 · JR (Projected)",
+        "backup": "Brandon Sherrard",
+        "backupMeta": "4★ SO ('27)",
+        "projected": true
+      },
+      {
+        "pos": "CB",
+        "starter": "Samari Matthews",
+        "starterMeta": "#11 · JR (Projected)",
+        "backup": "Montre Jackson / Kade Phillips",
+        "backupMeta": "4★ SO / #8 SR",
+        "projected": true
+      },
+      {
+        "pos": "Nickel",
+        "starter": "Toray Davis",
+        "starterMeta": "#25 · JR (Projected)",
+        "backup": "Hayward Howard Jr.",
+        "backupMeta": "#21 · JR",
+        "projected": true
+      },
+      {
+        "pos": "S (FS)",
+        "starter": "Junior Tu'upo",
+        "starterMeta": "4★ SO (Projected)",
+        "backup": "Zelus Hicks",
+        "backupMeta": "#13 · SR",
+        "projected": true
+      },
+      {
+        "pos": "S (SS)",
+        "starter": "Yaheim Riley",
+        "starterMeta": "#31 · JR (Projected)",
+        "backup": "Graceson Littleton",
+        "backupMeta": "#29 · SR",
+        "projected": true
+      }
+    ],
+    "special": [
+      {
+        "pos": "PK",
+        "starter": "Jake Collett",
+        "starterMeta": "#49 · JR (Projected)",
+        "backup": "2028 Class / Portal",
+        "backupMeta": "Projected",
+        "projected": true
+      },
+      {
+        "pos": "P",
+        "starter": "Mikey Bukauskas",
+        "starterMeta": "#45 · JR (Projected)",
+        "backup": "2028 Class / Portal",
+        "backupMeta": "Projected",
+        "projected": true
+      },
+      {
+        "pos": "LS",
+        "starter": "Trott O'Neal",
+        "starterMeta": "#42 · JR (Projected)",
+        "backup": "2028 Class / Portal",
+        "backupMeta": "Projected",
+        "projected": true
+      }
+    ]
+  }
+}
