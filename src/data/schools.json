@@ -561,5 +561,347 @@
     "aliases": [
       "Boilermakers"
     ]
+  },
+  "Appalachian State": {
+    "abbr": "APP",
+    "bg": "#000000",
+    "fg": "#FFCC00",
+    "lightText": "#1A1A1A",
+    "darkText": "#FFCC00",
+    "aliases": [
+      "App State"
+    ]
+  },
+  "Middle Tennessee": {
+    "abbr": "MTSU",
+    "bg": "#0066CC",
+    "fg": "#FFFFFF",
+    "lightText": "#0066CC",
+    "darkText": "#6FB1FF",
+    "aliases": [
+      "Middle Tennessee State",
+      "MTSU"
+    ]
+  },
+  "Texas State": {
+    "abbr": "TXST",
+    "bg": "#501214",
+    "fg": "#B4975A",
+    "lightText": "#501214",
+    "darkText": "#E09A9C",
+    "aliases": [
+      "Texas St"
+    ]
+  },
+  "Western Michigan": {
+    "abbr": "WMU",
+    "bg": "#6C4023",
+    "fg": "#B5A167",
+    "lightText": "#6C4023",
+    "darkText": "#D2B48C",
+    "aliases": []
+  },
+  "Miami (OH)": {
+    "abbr": "M-OH",
+    "bg": "#C41230",
+    "fg": "#FFFFFF",
+    "lightText": "#C41230",
+    "darkText": "#FF7A8C",
+    "aliases": [
+      "Miami (Ohio)",
+      "Miami OH"
+    ]
+  },
+  "Delaware": {
+    "abbr": "DEL",
+    "bg": "#00539F",
+    "fg": "#FFD200",
+    "lightText": "#00539F",
+    "darkText": "#7FB3F0",
+    "aliases": [
+      "Blue Hens"
+    ]
+  },
+  "Toledo": {
+    "abbr": "TOL",
+    "bg": "#003E7E",
+    "fg": "#FFDA00",
+    "lightText": "#003E7E",
+    "darkText": "#7FAEEA",
+    "aliases": [
+      "Rockets"
+    ]
+  },
+  "Georgia Southern": {
+    "abbr": "GASO",
+    "bg": "#041E42",
+    "fg": "#A3AAAE",
+    "lightText": "#041E42",
+    "darkText": "#9DB8E0",
+    "aliases": []
+  },
+  "Louisiana": {
+    "abbr": "ULL",
+    "bg": "#CE181E",
+    "fg": "#FFFFFF",
+    "lightText": "#CE181E",
+    "darkText": "#FF7A7A",
+    "aliases": [
+      "Louisiana Ragin Cajuns"
+    ]
+  },
+  "Jacksonville State": {
+    "abbr": "JXST",
+    "bg": "#CC0000",
+    "fg": "#FFFFFF",
+    "lightText": "#CC0000",
+    "darkText": "#FF7070",
+    "aliases": []
+  },
+  "Air Force": {
+    "abbr": "AFA",
+    "bg": "#003087",
+    "fg": "#FFFFFF",
+    "lightText": "#003087",
+    "darkText": "#7FA3FF",
+    "aliases": []
+  },
+  "UTSA": {
+    "abbr": "UTSA",
+    "bg": "#0C2340",
+    "fg": "#F15A22",
+    "lightText": "#0C2340",
+    "darkText": "#FF8A57",
+    "aliases": [
+      "Roadrunners"
+    ]
+  },
+  "Stanford": {
+    "abbr": "STAN",
+    "bg": "#8C1515",
+    "fg": "#FFFFFF",
+    "lightText": "#8C1515",
+    "darkText": "#FF8080",
+    "aliases": [
+      "Cardinal"
+    ]
+  },
+  "Liberty": {
+    "abbr": "LIB",
+    "bg": "#002D62",
+    "fg": "#FFFFFF",
+    "lightText": "#002D62",
+    "darkText": "#8FB4F0",
+    "aliases": [
+      "Flames"
+    ]
+  },
+  "New Mexico": {
+    "abbr": "UNM",
+    "bg": "#BA0C2F",
+    "fg": "#FFFFFF",
+    "lightText": "#BA0C2F",
+    "darkText": "#FF7088",
+    "aliases": [
+      "Lobos"
+    ]
+  },
+  "Tulane": {
+    "abbr": "TULN",
+    "bg": "#006747",
+    "fg": "#418FDE",
+    "lightText": "#006747",
+    "darkText": "#6FD3AE",
+    "aliases": [
+      "Green Wave"
+    ]
+  },
+  "Wyoming": {
+    "abbr": "WYO",
+    "bg": "#492F24",
+    "fg": "#FFC425",
+    "lightText": "#492F24",
+    "darkText": "#FFC425",
+    "aliases": []
+  },
+  "San Diego State": {
+    "abbr": "SDSU",
+    "bg": "#A6192E",
+    "fg": "#FFFFFF",
+    "lightText": "#A6192E",
+    "darkText": "#FF7A8C",
+    "aliases": [
+      "San Diego St"
+    ]
+  },
+  "UNLV": {
+    "abbr": "UNLV",
+    "bg": "#CF0A2C",
+    "fg": "#FFFFFF",
+    "lightText": "#B00020",
+    "darkText": "#FF7088",
+    "aliases": []
+  },
+  "Virginia": {
+    "abbr": "UVA",
+    "bg": "#232D4B",
+    "fg": "#F84C1E",
+    "lightText": "#232D4B",
+    "darkText": "#FF8A66",
+    "aliases": [
+      "Cavaliers"
+    ]
+  },
+  "Northwestern": {
+    "abbr": "NW",
+    "bg": "#4E2A84",
+    "fg": "#FFFFFF",
+    "lightText": "#4E2A84",
+    "darkText": "#BFA3F0",
+    "aliases": []
+  },
+  "Pitt": {
+    "abbr": "PITT",
+    "bg": "#003594",
+    "fg": "#FFB81C",
+    "lightText": "#003594",
+    "darkText": "#FFB81C",
+    "aliases": [
+      "Pittsburgh"
+    ]
+  },
+  "James Madison": {
+    "abbr": "JMU",
+    "bg": "#450084",
+    "fg": "#CBB677",
+    "lightText": "#450084",
+    "darkText": "#C3A0F0",
+    "aliases": []
+  },
+  "Marshall": {
+    "abbr": "MRSH",
+    "bg": "#00B140",
+    "fg": "#FFFFFF",
+    "lightText": "#007A2C",
+    "darkText": "#5FE08A",
+    "aliases": [
+      "Thundering Herd"
+    ]
+  },
+  "Central Michigan": {
+    "abbr": "CMU",
+    "bg": "#6A0032",
+    "fg": "#FFC82E",
+    "lightText": "#6A0032",
+    "darkText": "#F08AB0",
+    "aliases": [
+      "Central Michigan Chippewas"
+    ]
+  },
+  "UCF": {
+    "abbr": "UCF",
+    "bg": "#000000",
+    "fg": "#BA9B37",
+    "lightText": "#1A1A1A",
+    "darkText": "#D8BE6A",
+    "aliases": [
+      "Central Florida",
+      "Knights"
+    ]
+  },
+  "Army": {
+    "abbr": "ARMY",
+    "bg": "#000000",
+    "fg": "#D4BF91",
+    "lightText": "#1A1A1A",
+    "darkText": "#D4BF91",
+    "aliases": [
+      "Black Knights"
+    ]
+  },
+  "Duke": {
+    "abbr": "DUKE",
+    "bg": "#003087",
+    "fg": "#FFFFFF",
+    "lightText": "#003087",
+    "darkText": "#7FA3FF",
+    "aliases": [
+      "Blue Devils"
+    ]
+  },
+  "Arizona": {
+    "abbr": "ARIZ",
+    "bg": "#CC0033",
+    "fg": "#003366",
+    "lightText": "#AB0520",
+    "darkText": "#FF7088",
+    "aliases": []
+  },
+  "East Carolina": {
+    "abbr": "ECU",
+    "bg": "#592A8A",
+    "fg": "#FFC72C",
+    "lightText": "#592A8A",
+    "darkText": "#C3A0F0",
+    "aliases": [
+      "Pirates"
+    ]
+  },
+  "Houston": {
+    "abbr": "HOU",
+    "bg": "#C8102E",
+    "fg": "#FFFFFF",
+    "lightText": "#C8102E",
+    "darkText": "#FF7088",
+    "aliases": [
+      "Houston Cougars"
+    ]
+  },
+  "Memphis": {
+    "abbr": "MEM",
+    "bg": "#003087",
+    "fg": "#898D8D",
+    "lightText": "#003087",
+    "darkText": "#7FA3FF",
+    "aliases": []
+  },
+  "Louisiana Tech": {
+    "abbr": "LT",
+    "bg": "#002F8B",
+    "fg": "#E31B23",
+    "lightText": "#002F8B",
+    "darkText": "#8FB0FF",
+    "aliases": []
+  },
+  "Ohio": {
+    "abbr": "OHIO",
+    "bg": "#00694E",
+    "fg": "#FFFFFF",
+    "lightText": "#00694E",
+    "darkText": "#6FD3AE",
+    "aliases": [
+      "Ohio Bobcats"
+    ]
+  },
+  "North Dakota State": {
+    "abbr": "NDSU",
+    "bg": "#0A5640",
+    "fg": "#FFC72A",
+    "lightText": "#0A5640",
+    "darkText": "#FFC72A",
+    "aliases": [
+      "North Dakota St"
+    ]
+  },
+  "Iowa State": {
+    "abbr": "ISU",
+    "bg": "#C8102E",
+    "fg": "#F1BE48",
+    "lightText": "#C8102E",
+    "darkText": "#FF7A8C",
+    "aliases": [
+      "Iowa St",
+      "Cyclones"
+    ]
   }
 }

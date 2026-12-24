@@ -1,6 +1,6 @@
 # Dad's Texas Football Hub
 
-Standalone static site for Texas Longhorns football: news, injuries, the 2000–2026 game archive, classic games, recruiting and portal headlines, and 2026–2028 depth charts.
+Standalone static site for Texas Longhorns football: news, injuries, the 2000–2026 game archive, classic games, recruiting and portal headlines, 2026–2028 depth charts, the bowl and CFP TV schedule, Pro Horns, and historical award winners.
 
 Live site: [https://mikeoxlong69420-lol.github.io/Longhorn-Hub/](https://mikeoxlong69420-lol.github.io/Longhorn-Hub/)
 
@@ -26,7 +26,7 @@ npm run refresh
 
 ## Data
 
-- Historical seasons (2000–2025), classic games, depth charts, and 2027 commits live in `src/data/`.
+- Historical seasons (2000–2025), classic games, depth charts, 2027 commits, TV schedule, CFP bracket, Pro Horns, and award winners live in `src/data/`.
 - Daily-changing headlines, injuries, recruiting/portal items, the 2026 schedule/record, next game, and `lastUpdated` live in `public/data/live-data.json`.
 - `scripts/refresh-data.mjs` pulls ESPN's public college football API (Texas team ID `251`) and Google News RSS. It uses no AI services. If a source fails, the script keeps the previous values for that section.
 

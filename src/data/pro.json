@@ -1,0 +1,186 @@
+{
+  "nfl": [
+    {
+      "name": "Bijan Robinson",
+      "pos": "RB",
+      "team": "Atlanta Falcons",
+      "note": "Season starter · 1,151 rushing yards, 7 TD, plus 385 receiving yards"
+    },
+    {
+      "name": "Matthew Golden",
+      "pos": "WR",
+      "team": "Green Bay Packers",
+      "note": "Season starter · 69 catches, 1,122 yards, 8 TD"
+    },
+    {
+      "name": "Anthony Hill Jr.",
+      "pos": "LB",
+      "team": "Tennessee Titans",
+      "note": "Season starter · 121 tackles (2026 2nd-round pick)"
+    },
+    {
+      "name": "Byron Murphy II",
+      "pos": "DL",
+      "team": "Seattle Seahawks",
+      "note": "Season starter · 9 sacks, 55 tackles"
+    },
+    {
+      "name": "Xavier Worthy",
+      "pos": "WR",
+      "team": "Kansas City Chiefs",
+      "note": "Season starter · 38 catches, 371 yards, 2 TD"
+    },
+    {
+      "name": "Michael Taaffe",
+      "pos": "DB",
+      "team": "Miami Dolphins",
+      "note": "Season starter · 71 tackles, 3 INT (2026 draft pick)"
+    },
+    {
+      "name": "Andrew Mukuba",
+      "pos": "DB",
+      "team": "Philadelphia Eagles",
+      "note": "Season starter · 73 tackles, 2 INT"
+    },
+    {
+      "name": "Brandon Jones",
+      "pos": "DB",
+      "team": "Denver Broncos",
+      "note": "Season starter · 73 tackles, 2 INT"
+    },
+    {
+      "name": "Kelvin Banks Jr.",
+      "pos": "OL",
+      "team": "New Orleans Saints",
+      "note": "Starting left tackle (2025 1st-round pick)"
+    },
+    {
+      "name": "Jahdae Barron",
+      "pos": "DB",
+      "team": "Denver Broncos",
+      "note": "37 tackles, 3 passes defended (2025 1st-round pick)"
+    },
+    {
+      "name": "Gunnar Helm",
+      "pos": "TE",
+      "team": "Tennessee Titans",
+      "note": "Season starter · 34 catches, 285 yards"
+    },
+    {
+      "name": "T'Vondre Sweat",
+      "pos": "DL",
+      "team": "New York Jets",
+      "note": "Season starter · 20 tackles"
+    },
+    {
+      "name": "Adonai Mitchell",
+      "pos": "WR",
+      "team": "New York Jets",
+      "note": "Season starter · 25 catches, 420 yards, 3 TD"
+    },
+    {
+      "name": "Malik Muhammad",
+      "pos": "DB",
+      "team": "Chicago Bears",
+      "note": "Season starter · 38 tackles, 1 INT (2026 draft pick)"
+    },
+    {
+      "name": "Cameron Dicker",
+      "pos": "K",
+      "team": "Los Angeles Chargers",
+      "note": "Season starter · 24 of 27 field goals"
+    },
+    {
+      "name": "Michael Dickson",
+      "pos": "P",
+      "team": "Seattle Seahawks",
+      "note": "Starting punter"
+    },
+    {
+      "name": "Quinn Ewers",
+      "pos": "QB",
+      "team": "Jacksonville Jaguars",
+      "note": "Backup quarterback · 2 games played"
+    },
+    {
+      "name": "Sam Ehlinger",
+      "pos": "QB",
+      "team": "Denver Broncos",
+      "note": "Third-string quarterback"
+    }
+  ],
+  "draft": [
+    {
+      "name": "Colin Simmons",
+      "pos": "EDGE",
+      "rank": 3,
+      "proj": "Projected 1st Round"
+    },
+    {
+      "name": "Arch Manning",
+      "pos": "QB",
+      "rank": 25,
+      "proj": "Projected 1st Round"
+    },
+    {
+      "name": "Trevor Goosby",
+      "pos": "OT",
+      "rank": 33,
+      "proj": "Projected 2nd Round"
+    },
+    {
+      "name": "Cam Coleman",
+      "pos": "WR",
+      "rank": 34,
+      "proj": "Projected 2nd Round"
+    },
+    {
+      "name": "Jelani McDonald",
+      "pos": "S",
+      "rank": 38,
+      "proj": "Projected 2nd Round"
+    },
+    {
+      "name": "Melvin Siani",
+      "pos": "OT",
+      "rank": 66,
+      "proj": "Projected 3rd Round"
+    },
+    {
+      "name": "Ryan Wingo",
+      "pos": "WR",
+      "rank": 78,
+      "proj": "Projected 3rd Round"
+    },
+    {
+      "name": "Rasheem Biles",
+      "pos": "LB",
+      "rank": 80,
+      "proj": "Projected 3rd Round"
+    },
+    {
+      "name": "Maraad Watson",
+      "pos": "DL",
+      "rank": 176,
+      "proj": "Projected 5th Round"
+    },
+    {
+      "name": "Hollywood Smothers",
+      "pos": "RB",
+      "rank": 183,
+      "proj": "Projected 6th Round"
+    },
+    {
+      "name": "Raleek Brown",
+      "pos": "RB",
+      "rank": 210,
+      "proj": "Projected 6th Round"
+    },
+    {
+      "name": "Brandon Baker",
+      "pos": "IOL",
+      "rank": 223,
+      "proj": "Projected 7th Round"
+    }
+  ]
+}

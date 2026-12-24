@@ -1,0 +1,1152 @@
+{
+  "national": [
+    {
+      "name": "Heisman Trophy",
+      "desc": "Most outstanding player in college football.",
+      "cat": "overall",
+      "w": [
+        {
+          "y": 1977,
+          "p": "Earl Campbell",
+          "pos": "RB"
+        },
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        }
+      ]
+    },
+    {
+      "name": "Maxwell Award",
+      "desc": "Best all-around player in college football.",
+      "cat": "overall",
+      "w": [
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 2005,
+          "p": "Vince Young",
+          "pos": "QB"
+        },
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        }
+      ]
+    },
+    {
+      "name": "Walter Camp Award",
+      "desc": "National player of the year.",
+      "cat": "overall",
+      "w": [
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 2008,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        },
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        }
+      ]
+    },
+    {
+      "name": "Chic Harley Award",
+      "desc": "College football player of the year.",
+      "cat": "overall",
+      "w": [
+        {
+          "y": 1977,
+          "p": "Earl Campbell",
+          "pos": "RB"
+        },
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        }
+      ]
+    },
+    {
+      "name": "Archie Griffin Award",
+      "desc": "Most valuable player in college football.",
+      "cat": "overall",
+      "w": [
+        {
+          "y": 2005,
+          "p": "Vince Young",
+          "pos": "QB"
+        },
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        }
+      ]
+    },
+    {
+      "name": "AP Player of the Year",
+      "desc": "Associated Press most outstanding player.",
+      "cat": "overall",
+      "w": [
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        }
+      ]
+    },
+    {
+      "name": "Sporting News Player of the Year",
+      "desc": "Top collegiate football player.",
+      "cat": "overall",
+      "w": [
+        {
+          "y": 1977,
+          "p": "Earl Campbell",
+          "pos": "RB"
+        },
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        }
+      ]
+    },
+    {
+      "name": "UPI Player of the Year",
+      "desc": "Coaches' player of the year.",
+      "cat": "overall",
+      "w": [
+        {
+          "y": 1977,
+          "p": "Earl Campbell",
+          "pos": "RB"
+        }
+      ]
+    },
+    {
+      "name": "Davey O'Brien Award",
+      "desc": "Best quarterback in college football.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 2005,
+          "p": "Vince Young",
+          "pos": "QB"
+        },
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        }
+      ]
+    },
+    {
+      "name": "Manning Award",
+      "desc": "Best quarterback in college football.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 2005,
+          "p": "Vince Young",
+          "pos": "QB"
+        },
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        }
+      ]
+    },
+    {
+      "name": "Johnny Unitas Golden Arm Award",
+      "desc": "Outstanding senior quarterback.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        }
+      ]
+    },
+    {
+      "name": "Doak Walker Award",
+      "desc": "Best running back in college football.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 1997,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 2004,
+          "p": "Cedric Benson",
+          "pos": "RB"
+        },
+        {
+          "y": 2016,
+          "p": "D'Onta Foreman",
+          "pos": "RB"
+        },
+        {
+          "y": 2022,
+          "p": "Bijan Robinson",
+          "pos": "RB"
+        }
+      ]
+    },
+    {
+      "name": "Jim Brown Trophy",
+      "desc": "Top running back in college football.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 1997,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        }
+      ]
+    },
+    {
+      "name": "Paul Warfield Trophy",
+      "desc": "Top wide receiver in college football.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 2009,
+          "p": "Jordan Shipley",
+          "pos": "WR"
+        }
+      ]
+    },
+    {
+      "name": "Earl Campbell Tyler Rose Award",
+      "desc": "Top offensive player with ties to the state of Texas.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 2016,
+          "p": "D'Onta Foreman",
+          "pos": "RB"
+        }
+      ]
+    },
+    {
+      "name": "Shaun Alexander Freshman of the Year",
+      "desc": "Top freshman in college football.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 2024,
+          "p": "Colin Simmons",
+          "pos": "EDGE"
+        }
+      ]
+    },
+    {
+      "name": "Outland Trophy",
+      "desc": "Top interior lineman in college football.",
+      "cat": "offense",
+      "w": [
+        {
+          "y": 1977,
+          "p": "Brad Shearer",
+          "pos": "DT"
+        },
+        {
+          "y": 2023,
+          "p": "T'Vondre Sweat",
+          "pos": "DT"
+        },
+        {
+          "y": 2024,
+          "p": "Kelvin Banks Jr.",
+          "pos": "OT"
+        }
+      ]
+    },
+    {
+      "name": "Lombardi Award",
+      "desc": "Best lineman or linebacker in college football.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 1981,
+          "p": "Kenneth Sims",
+          "pos": "DT"
+        },
+        {
+          "y": 1984,
+          "p": "Tony Degrate",
+          "pos": "DT"
+        },
+        {
+          "y": 2008,
+          "p": "Brian Orakpo",
+          "pos": "DE"
+        },
+        {
+          "y": 2024,
+          "p": "Kelvin Banks Jr.",
+          "pos": "OT"
+        },
+        {
+          "y": 2026,
+          "p": "Colin Simmons",
+          "pos": "EDGE"
+        }
+      ]
+    },
+    {
+      "name": "Bronko Nagurski Trophy",
+      "desc": "Top defensive player in college football.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 2004,
+          "p": "Derrick Johnson",
+          "pos": "LB"
+        },
+        {
+          "y": 2008,
+          "p": "Brian Orakpo",
+          "pos": "DE"
+        },
+        {
+          "y": 2026,
+          "p": "Colin Simmons",
+          "pos": "EDGE"
+        }
+      ]
+    },
+    {
+      "name": "Jim Thorpe Award",
+      "desc": "Best defensive back in college football.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 2005,
+          "p": "Michael Huff",
+          "pos": "S"
+        },
+        {
+          "y": 2006,
+          "p": "Aaron Ross",
+          "pos": "CB"
+        },
+        {
+          "y": 2024,
+          "p": "Jahdae Barron",
+          "pos": "CB"
+        },
+        {
+          "y": 2026,
+          "p": "Jelani McDonald",
+          "pos": "S"
+        }
+      ]
+    },
+    {
+      "name": "Dick Butkus Award",
+      "desc": "Best linebacker in college football.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 2004,
+          "p": "Derrick Johnson",
+          "pos": "LB"
+        }
+      ]
+    },
+    {
+      "name": "Jack Lambert Trophy",
+      "desc": "Top linebacker in college football.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 2004,
+          "p": "Derrick Johnson",
+          "pos": "LB"
+        }
+      ]
+    },
+    {
+      "name": "Ted Hendricks Award",
+      "desc": "Top defensive end in college football.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 2008,
+          "p": "Brian Orakpo",
+          "pos": "DE"
+        },
+        {
+          "y": 2013,
+          "p": "Jackson Jeffcoat",
+          "pos": "DE"
+        }
+      ]
+    },
+    {
+      "name": "Bill Willis Trophy",
+      "desc": "Top defensive lineman in college football.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 2008,
+          "p": "Brian Orakpo",
+          "pos": "DE"
+        }
+      ]
+    },
+    {
+      "name": "Lott IMPACT Trophy",
+      "desc": "Best defensive player, on and off the field.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 2026,
+          "p": "Rasheem Biles",
+          "pos": "LB"
+        }
+      ]
+    },
+    {
+      "name": "UPI Lineman of the Year",
+      "desc": "National lineman of the year.",
+      "cat": "defense",
+      "w": [
+        {
+          "y": 1981,
+          "p": "Kenneth Sims",
+          "pos": "DT"
+        }
+      ]
+    },
+    {
+      "name": "Ray Guy Award",
+      "desc": "Best punter in college football.",
+      "cat": "special",
+      "w": [
+        {
+          "y": 2017,
+          "p": "Michael Dickson",
+          "pos": "P"
+        }
+      ]
+    },
+    {
+      "name": "William V. Campbell Trophy (Academic Heisman)",
+      "desc": "Best football player for academics, leadership, and on-field play.",
+      "cat": "special",
+      "w": [
+        {
+          "y": 2007,
+          "p": "Dallas Griffin",
+          "pos": "C"
+        },
+        {
+          "y": 2010,
+          "p": "Sam Acho",
+          "pos": "DE"
+        }
+      ]
+    },
+    {
+      "name": "Wuerffel Trophy",
+      "desc": "Athletics, academics, and community service.",
+      "cat": "special",
+      "w": [
+        {
+          "y": 2010,
+          "p": "Sam Acho",
+          "pos": "DE"
+        }
+      ]
+    },
+    {
+      "name": "NCAA Top VIII Award",
+      "desc": "Outstanding senior student-athletes.",
+      "cat": "special",
+      "w": [
+        {
+          "y": 1982,
+          "p": "Kenneth Sims",
+          "pos": "DT"
+        }
+      ]
+    },
+    {
+      "name": "Disney Spirit Award",
+      "desc": "College football's most inspirational figure.",
+      "cat": "special",
+      "w": [
+        {
+          "y": 2012,
+          "p": "Nate Boyer",
+          "pos": "DS"
+        }
+      ]
+    }
+  ],
+  "conference": [
+    {
+      "name": "Big 12 Offensive Player of the Year",
+      "desc": "Top offensive player in the Big 12.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 1997,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 1998,
+          "p": "Ricky Williams",
+          "pos": "RB"
+        },
+        {
+          "y": 1999,
+          "p": "Major Applewhite",
+          "pos": "QB"
+        },
+        {
+          "y": 2005,
+          "p": "Vince Young",
+          "pos": "QB"
+        },
+        {
+          "y": 2008,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        },
+        {
+          "y": 2009,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        },
+        {
+          "y": 2016,
+          "p": "D'Onta Foreman",
+          "pos": "RB"
+        }
+      ]
+    },
+    {
+      "name": "Big 12 Defensive Player of the Year",
+      "desc": "Top defensive player in the Big 12.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 2000,
+          "p": "Casey Hampton",
+          "pos": "DL"
+        },
+        {
+          "y": 2004,
+          "p": "Derrick Johnson",
+          "pos": "LB"
+        },
+        {
+          "y": 2006,
+          "p": "Aaron Ross",
+          "pos": "DB"
+        },
+        {
+          "y": 2008,
+          "p": "Brian Orakpo",
+          "pos": "DL"
+        },
+        {
+          "y": 2013,
+          "p": "Jackson Jeffcoat",
+          "pos": "DE",
+          "n": "Co-winner"
+        },
+        {
+          "y": 2017,
+          "p": "Malik Jefferson",
+          "pos": "LB",
+          "n": "Coaches' co-winner"
+        },
+        {
+          "y": 2023,
+          "p": "T'Vondre Sweat",
+          "pos": "DT"
+        }
+      ]
+    },
+    {
+      "name": "Big 12 Special Teams Player of the Year",
+      "desc": "Top special teams player in the Big 12.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 2016,
+          "p": "Michael Dickson",
+          "pos": "P"
+        },
+        {
+          "y": 2017,
+          "p": "Michael Dickson",
+          "pos": "P"
+        }
+      ]
+    },
+    {
+      "name": "Big 12 Offensive Freshman of the Year",
+      "desc": "Top offensive freshman in the Big 12.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 1998,
+          "p": "Major Applewhite",
+          "pos": "QB"
+        },
+        {
+          "y": 2000,
+          "p": "Roy Williams",
+          "pos": "WR"
+        },
+        {
+          "y": 2001,
+          "p": "Cedric Benson",
+          "pos": "RB"
+        },
+        {
+          "y": 2003,
+          "p": "Vince Young",
+          "pos": "QB"
+        },
+        {
+          "y": 2005,
+          "p": "Jamaal Charles",
+          "pos": "RB"
+        },
+        {
+          "y": 2006,
+          "p": "Colt McCoy",
+          "pos": "QB"
+        },
+        {
+          "y": 2021,
+          "p": "Xavier Worthy",
+          "pos": "WR"
+        }
+      ]
+    },
+    {
+      "name": "Big 12 Defensive Freshman of the Year",
+      "desc": "Top defensive freshman in the Big 12.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 1999,
+          "p": "Cory Redding",
+          "pos": "DL"
+        },
+        {
+          "y": 2001,
+          "p": "Derrick Johnson",
+          "pos": "LB"
+        },
+        {
+          "y": 2002,
+          "p": "Rodrique Wright",
+          "pos": "DL"
+        },
+        {
+          "y": 2005,
+          "p": "Brian Orakpo",
+          "pos": "DL"
+        },
+        {
+          "y": 2011,
+          "p": "Quandre Diggs",
+          "pos": "DB"
+        },
+        {
+          "y": 2015,
+          "p": "Malik Jefferson",
+          "pos": "LB"
+        },
+        {
+          "y": 2018,
+          "p": "Caden Sterns",
+          "pos": "DB"
+        },
+        {
+          "y": 2023,
+          "p": "Anthony Hill Jr.",
+          "pos": "LB",
+          "n": "Co-winner"
+        }
+      ]
+    },
+    {
+      "name": "Big 12 Offensive Newcomer of the Year",
+      "desc": "Top offensive newcomer in the Big 12.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 2011,
+          "p": "Malcolm Brown",
+          "pos": "RB"
+        },
+        {
+          "y": 2023,
+          "p": "Adonai Mitchell",
+          "pos": "WR"
+        }
+      ]
+    },
+    {
+      "name": "Big 12 Offensive Lineman of the Year",
+      "desc": "Top offensive lineman in the Big 12.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 2006,
+          "p": "Justin Blalock",
+          "pos": "OT"
+        }
+      ]
+    },
+    {
+      "name": "Big 12 Defensive Lineman of the Year",
+      "desc": "Top defensive lineman in the Big 12.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 2008,
+          "p": "Brian Orakpo",
+          "pos": "DE"
+        },
+        {
+          "y": 2013,
+          "p": "Jackson Jeffcoat",
+          "pos": "DE"
+        },
+        {
+          "y": 2017,
+          "p": "Poona Ford",
+          "pos": "DT"
+        },
+        {
+          "y": 2018,
+          "p": "Charles Omenihu",
+          "pos": "DL"
+        },
+        {
+          "y": 2023,
+          "p": "Byron Murphy II",
+          "pos": "DT"
+        }
+      ]
+    },
+    {
+      "name": "SEC Defensive Player of the Year",
+      "desc": "Top defensive player in the SEC (coaches' vote).",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 2026,
+          "p": "Colin Simmons",
+          "pos": "DL"
+        }
+      ]
+    },
+    {
+      "name": "SEC Jacobs Blocking Trophy",
+      "desc": "Top blocker in the SEC.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 2024,
+          "p": "Kelvin Banks Jr.",
+          "pos": "OL",
+          "n": "Co-winner"
+        }
+      ]
+    },
+    {
+      "name": "First-Team All-SEC (2024–2026)",
+      "desc": "Longhorns named to the SEC coaches' first team since Texas joined the SEC.",
+      "cat": "conference",
+      "w": [
+        {
+          "y": 2024,
+          "p": "Kelvin Banks Jr.",
+          "pos": "OL"
+        },
+        {
+          "y": 2024,
+          "p": "Jahdae Barron",
+          "pos": "DB"
+        },
+        {
+          "y": 2025,
+          "p": "Trevor Goosby",
+          "pos": "OL"
+        },
+        {
+          "y": 2025,
+          "p": "Colin Simmons",
+          "pos": "DL"
+        },
+        {
+          "y": 2025,
+          "p": "Michael Taaffe",
+          "pos": "DB"
+        },
+        {
+          "y": 2026,
+          "p": "Colin Simmons",
+          "pos": "DL"
+        },
+        {
+          "y": 2026,
+          "p": "Rasheem Biles",
+          "pos": "LB"
+        },
+        {
+          "y": 2026,
+          "p": "Jelani McDonald",
+          "pos": "DB"
+        }
+      ]
+    }
+  ],
+  "titles": [
+    {
+      "sport": "Football",
+      "t": [
+        {
+          "y": 1963
+        },
+        {
+          "y": 1969
+        },
+        {
+          "y": 1970
+        },
+        {
+          "y": 2005
+        }
+      ]
+    },
+    {
+      "sport": "Baseball",
+      "t": [
+        {
+          "y": 1949
+        },
+        {
+          "y": 1950
+        },
+        {
+          "y": 1975
+        },
+        {
+          "y": 1983
+        },
+        {
+          "y": 2002
+        },
+        {
+          "y": 2005
+        }
+      ]
+    },
+    {
+      "sport": "Women's Basketball",
+      "t": [
+        {
+          "y": 1986
+        }
+      ]
+    },
+    {
+      "sport": "Men's Swimming & Diving",
+      "t": [
+        {
+          "y": 1981
+        },
+        {
+          "y": 1988
+        },
+        {
+          "y": 1989
+        },
+        {
+          "y": 1990
+        },
+        {
+          "y": 1991
+        },
+        {
+          "y": 1996
+        },
+        {
+          "y": 2000
+        },
+        {
+          "y": 2001
+        },
+        {
+          "y": 2002
+        },
+        {
+          "y": 2010
+        },
+        {
+          "y": 2015
+        },
+        {
+          "y": 2016
+        },
+        {
+          "y": 2017
+        },
+        {
+          "y": 2018
+        },
+        {
+          "y": 2021
+        },
+        {
+          "y": 2025
+        },
+        {
+          "y": 2026
+        }
+      ]
+    },
+    {
+      "sport": "Women's Swimming & Diving",
+      "t": [
+        {
+          "y": 1981,
+          "n": "AIAW"
+        },
+        {
+          "y": 1982,
+          "n": "AIAW"
+        },
+        {
+          "y": 1984
+        },
+        {
+          "y": 1985
+        },
+        {
+          "y": 1986
+        },
+        {
+          "y": 1987
+        },
+        {
+          "y": 1988
+        },
+        {
+          "y": 1990
+        },
+        {
+          "y": 1991
+        }
+      ]
+    },
+    {
+      "sport": "Volleyball",
+      "t": [
+        {
+          "y": 1981,
+          "n": "AIAW"
+        },
+        {
+          "y": 1988
+        },
+        {
+          "y": 2012
+        },
+        {
+          "y": 2022
+        },
+        {
+          "y": 2023
+        }
+      ]
+    },
+    {
+      "sport": "Softball",
+      "t": [
+        {
+          "y": 2025
+        },
+        {
+          "y": 2026
+        }
+      ]
+    },
+    {
+      "sport": "Rowing",
+      "t": [
+        {
+          "y": 2021
+        },
+        {
+          "y": 2022
+        },
+        {
+          "y": 2024
+        },
+        {
+          "y": 2026
+        }
+      ]
+    },
+    {
+      "sport": "Men's Golf",
+      "t": [
+        {
+          "y": 1971
+        },
+        {
+          "y": 1972
+        },
+        {
+          "y": 2012
+        },
+        {
+          "y": 2022
+        }
+      ]
+    },
+    {
+      "sport": "Men's Tennis",
+      "t": [
+        {
+          "y": 2019
+        },
+        {
+          "y": 2026,
+          "n": "ITA Indoors"
+        }
+      ]
+    },
+    {
+      "sport": "Women's Tennis",
+      "t": [
+        {
+          "y": 1993
+        },
+        {
+          "y": 1995
+        },
+        {
+          "y": 2021
+        },
+        {
+          "y": 2022
+        }
+      ]
+    },
+    {
+      "sport": "Women's Indoor Track & Field",
+      "t": [
+        {
+          "y": 1986
+        },
+        {
+          "y": 1988
+        },
+        {
+          "y": 1990
+        },
+        {
+          "y": 1998
+        },
+        {
+          "y": 1999
+        },
+        {
+          "y": 2006
+        }
+      ]
+    },
+    {
+      "sport": "Women's Outdoor Track & Field",
+      "t": [
+        {
+          "y": 1982,
+          "n": "AIAW"
+        },
+        {
+          "y": 1986
+        },
+        {
+          "y": 1998
+        },
+        {
+          "y": 1999
+        },
+        {
+          "y": 2005
+        },
+        {
+          "y": 2023
+        }
+      ]
+    },
+    {
+      "sport": "Men's Indoor Track & Field",
+      "t": [
+        {
+          "y": 2022
+        }
+      ]
+    },
+    {
+      "sport": "Women's Cross Country",
+      "t": [
+        {
+          "y": 1986
+        }
+      ]
+    }
+  ]
+}

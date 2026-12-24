@@ -110,3 +110,92 @@ export interface SchoolBrand {
   darkText: string;
   aliases: string[];
 }
+
+export type AwardCat = "overall" | "offense" | "defense" | "special" | "conference";
+
+export interface AwardWin {
+  y: number;
+  p: string;
+  pos: string;
+  n?: string;
+}
+
+export interface AwardGroup {
+  name: string;
+  desc: string;
+  cat: AwardCat;
+  w: AwardWin[];
+}
+
+export interface TeamTitle {
+  y: number;
+  n?: string;
+}
+
+export interface SportTitles {
+  sport: string;
+  t: TeamTitle[];
+}
+
+export interface AwardsData {
+  national: AwardGroup[];
+  conference: AwardGroup[];
+  titles: SportTitles[];
+}
+
+export interface TvGame {
+  d: string;
+  dl: string;
+  t: string;
+  m: number;
+  bowl: string;
+  a: string;
+  ar: number | null;
+  h: string;
+  hr: number | null;
+  tv: string;
+  line: string;
+  ou: string;
+  cfp: boolean;
+}
+
+export interface BracketTeam {
+  seed: number | null;
+  name: string;
+  score: number | null;
+}
+
+export interface BracketGame {
+  id: string;
+  round: "First Round" | "Quarterfinals" | "Semifinals" | "Championship";
+  bowl: string;
+  venue: string;
+  date: string;
+  time: string;
+  tv: string;
+  a: BracketTeam;
+  b: BracketTeam;
+  final: boolean;
+  note: string;
+  line: string;
+  espnDate: string;
+}
+
+export interface ProHorn {
+  name: string;
+  pos: string;
+  team: string;
+  note: string;
+}
+
+export interface DraftHorn {
+  name: string;
+  pos: string;
+  rank: number;
+  proj: string;
+}
+
+export interface ProData {
+  nfl: ProHorn[];
+  draft: DraftHorn[];
+}
