@@ -379,7 +379,7 @@ a {
   align-items: flex-end;
   gap: 4px;
   min-height: 180px;
-  padding: 12px 4px 4px;
+  padding: 12px 2px 4px;
   overflow: visible;
 }
 
@@ -391,8 +391,8 @@ a {
   align-items: center;
   gap: 6px;
   margin: 0;
-  padding: 4px 1px 3px;
-  border: 2px solid transparent;
+  padding: 4px 0 3px;
+  border: 0;
   border-radius: 8px;
   background: transparent;
   color: inherit;
@@ -409,14 +409,9 @@ a {
   outline-offset: 1px;
 }
 
-.chart-col.selected {
-  border-color: var(--orange-deep);
-  background: #fff4ea;
-  box-shadow: 0 0 0 2px rgba(191, 87, 0, 0.28);
-}
-
 .chart-col.selected .chart-bar {
   background: var(--orange-dark);
+  box-shadow: 0 0 0 2px var(--ink);
 }
 
 .chart-bar {
@@ -1037,6 +1032,26 @@ a {
 }
 
 @media (max-width: 520px) {
+  .chart {
+    gap: 1px;
+    padding: 10px 1px 4px;
+  }
+
+  .chart-col {
+    gap: 4px;
+    padding: 3px 0 2px;
+    border-radius: 5px;
+  }
+
+  .chart-bar {
+    width: calc(100% - 2px);
+    max-width: 100%;
+  }
+
+  .chart-col.selected .chart-bar {
+    box-shadow: 0 0 0 1.5px var(--ink);
+  }
+
   .metrics {
     grid-template-columns: 1fr 1fr;
   }
