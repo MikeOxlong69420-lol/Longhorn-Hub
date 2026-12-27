@@ -1,19 +1,23 @@
 import archiveJson from "./archive.json";
 import awardsJson from "./awards.json";
+import baseballJson from "./baseball.json";
 import bracketJson from "./cfp-bracket.json";
 import classicsJson from "./classics.json";
 import commitsJson from "./commits.json";
 import depthJson from "./depth.json";
+import highlightsJson from "./highlights.json";
 import proJson from "./pro.json";
 import schoolsJson from "./schools.json";
 import tvJson from "./tv.json";
 import type {
   AwardGroup,
+  BaseballStatic,
   BracketGame,
   ClassicGame,
   Commit2027,
   DepthCharts,
   DraftHorn,
+  HighlightVideo,
   LiveData,
   ProHorn,
   SchoolBrand,
@@ -38,6 +42,8 @@ export const TV_GAMES = tvJson as TvGame[];
 export const CFP_BRACKET = bracketJson as BracketGame[];
 export const NFL_HORNS = proJson.nfl as ProHorn[];
 export const DRAFT_HORNS = proJson.draft as DraftHorn[];
+export const HIGHLIGHT_VIDEOS = highlightsJson as HighlightVideo[];
+export const BASEBALL_STATIC = baseballJson as BaseballStatic;
 
 export async function loadLiveData(): Promise<LiveData> {
   const url = `${import.meta.env.BASE_URL}data/live-data.json`;

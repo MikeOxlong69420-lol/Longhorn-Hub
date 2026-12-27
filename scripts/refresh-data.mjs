@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Zero-dependency daily refresh for Texas Football Hub.
- * Fetches public ESPN + Google News RSS data and writes public/data/live-data.json.
+ * Zero-dependency daily refresh for Longhorn Land.
+ * Fetches public ESPN + Google News RSS data for football, basketball, and baseball
+ * and writes public/data/live-data.json.
  * Any failed source falls back to the existing file so the site never goes blank.
  */
 
@@ -12,6 +13,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const DATA_PATH = resolve(ROOT, "public/data/live-data.json");
 const TEXAS_ID = "251";
+const TEXAS_BASEBALL_ID = "126";
 const UA = "LonghornHub/1.0 (GitHub Pages daily refresh; +https://github.com/MikeOxlong69420-lol/Longhorn-Hub)";
 const TIMEOUT_MS = 20000;
 
@@ -348,6 +350,8 @@ async function loadExisting() {
       news: [],
       injuries: [],
       recruiting: [],
+      basketball: null,
+      baseball: null,
     };
   }
 }
@@ -578,6 +582,343 @@ async function refreshRecruiting(existing) {
   return cleaned.length ? cleaned : existing.recruiting;
 }
 
+function isPaywalledOn3(url) {
+  return /(?:^|\.)on3\.com\b/i.test(String(url || ""));
+}
+
+function sportDateParts(iso, timeValid) {
+  const date = new Date(iso);
+  if (Number.isNaN(date.getTime())) return null;
+  const zone = timeValid === false ? "UTC" : "America/Chicago";
+  const fmt = new Intl.DateTimeFormat("en-US", {
+    timeZone: zone,
+    weekday: "short",
+    year: "numeric",
+    month: "2-digit",
+    day: "2-digit",
+    hour: "numeric",
+    minute: "2-digit",
+    hour12: true,
+  });
+  const parts = Object.fromEntries(fmt.formatToParts(date).map((p) => [p.type, p.value]));
+  return {
+    weekday: parts.weekday,
+    date: `${parts.year}-${parts.month}-${parts.day}`,
+    time: timeValid === false ? "TBD" : `${parts.hour}:${parts.minute} ${parts.dayPeriod} CT`,
+  };
+}
+
+function rankOrNullLoose(rank) {
+  const n = Number(rank);
+  if (!Number.isFinite(n) || n <= 0 || n > 25) return null;
+  return n;
+}
+
+async function fetchSportSchedule({ sportPath, teamId, season }) {
+  const url = `https://site.api.espn.com/apis/site/v2/sports/${sportPath}/teams/${teamId}/schedule?season=${season}`;
+  const data = await fetchJson(url);
+  const events = data.events || [];
+  if (!events.length) throw new Error(`ESPN ${sportPath} schedule returned no events`);
+  const games = [];
+  for (const event of events) {
+    const comp = event.competitions?.[0];
+    if (!comp) continue;
+    const texas = (comp.competitors || []).find((c) => String(c.team?.id) === String(teamId) || String(c.id) === String(teamId));
+    const opp = (comp.competitors || []).find((c) => c !== texas);
+    if (!texas || !opp) continue;
+    const timeValid = comp.timeValid !== false;
+    const parts = sportDateParts(event.date || comp.date, timeValid);
+    const statusName = comp.status?.type?.name || event.status?.type?.name;
+    const completed = Boolean(comp.status?.type?.completed);
+    const mapped = mapStatus(statusName, completed);
+    const ts = scoreOrNull(texas.score);
+    const os = scoreOrNull(opp.score);
+    let result = mapped;
+    if (mapped === "FINAL") {
+      if (ts == null || os == null) result = "UPCOMING";
+      else if (ts > os) result = "W";
+      else if (ts < os) result = "L";
+      else result = "T";
+    }
+    const loc = comp.neutralSite ? "N" : texas.homeAway === "home" ? "H" : "A";
+    const broadcasts = (comp.broadcasts || [])
+      .map((b) => b.media?.shortName || (b.names || [])[0])
+      .filter(Boolean);
+    const note = (comp.notes || []).map((n) => n.headline).filter(Boolean).join(" · ");
+    games.push({
+      id: String(event.id || `${parts?.date}-${opp.team?.id}`),
+      date: parts?.date || String(event.date || "").slice(0, 10),
+      datetime: event.date || comp.date || "",
+      weekday: parts?.weekday || "",
+      time: parts?.time || "",
+      opponent: opp.team?.shortDisplayName || opp.team?.location || opp.team?.displayName || "Opponent",
+      opponentFull: opp.team?.displayName || opp.team?.shortDisplayName || "Opponent",
+      location: loc,
+      tv: broadcasts[0] || (/shriners/i.test(note) ? "FloSports" : ""),
+      result: result === "FINAL" ? "UPCOMING" : result,
+      texasScore: result === "W" || result === "L" || result === "T" ? ts : null,
+      oppScore: result === "W" || result === "L" || result === "T" ? os : null,
+      texasRank: rankOrNullLoose(texas.curatedRank?.current ?? texas.rank),
+      oppRank: rankOrNullLoose(opp.curatedRank?.current ?? opp.rank),
+      note,
+      venue: comp.venue?.fullName || "",
+    });
+  }
+  games.sort((a, b) => a.datetime.localeCompare(b.datetime) || a.date.localeCompare(b.date));
+  const w = games.filter((g) => g.r === "W" || g.result === "W").length;
+  const l = games.filter((g) => g.result === "L").length;
+  const t = games.filter((g) => g.result === "T").length;
+  const next = games.find((g) => g.result === "UPCOMING");
+  const recordFromApi = data.team?.recordSummary || "";
+  const record = recordFromApi || (w + l + t ? `${w}-${l}${t ? `-${t}` : ""}` : "0-0");
+  let nextGameLabel = "";
+  if (next) {
+    const vs = next.location === "A" ? "at" : "vs.";
+    nextGameLabel = [`Texas ${vs} ${next.opponent}`, next.weekday, formatPrettyDate(next.date), next.time, next.tv ? `on ${next.tv}` : "TV TBD"]
+      .filter(Boolean)
+      .join(" · ");
+  }
+  return {
+    seasonLabel: data.season?.displayName || String(season),
+    record,
+    games,
+    nextGameLabel,
+    standingSummary: data.team?.standingSummary || "",
+  };
+}
+
+async function fetchBasketballRankings() {
+  const data = await fetchJson("https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/rankings");
+  const out = { apRank: null, coachesRank: null };
+  for (const poll of data.rankings || []) {
+    const hit = (poll.ranks || []).find((r) => String(r.team?.id) === TEXAS_ID || /texas/i.test(r.team?.location || r.team?.nickname || ""));
+    if (!hit) continue;
+    if (/AP/i.test(poll.name || poll.shortName || "")) out.apRank = rankOrNullLoose(hit.current);
+    if (/Coach/i.test(poll.name || poll.shortName || "")) out.coachesRank = rankOrNullLoose(hit.current);
+  }
+  return out;
+}
+
+async function fetchNetRank(existingRank) {
+  try {
+    const html = await fetchText("https://www.ncaa.com/rankings/basketball-men/d1/ncaa-mens-basketball-net-rankings");
+    const row = html.match(/<td>\s*(\d+)\s*<\/td>\s*<td>\s*Texas\s*<\/td>/i);
+    if (row) {
+      const n = Number(row[1]);
+      if (n > 0) return { netRank: n, netSource: "NCAA.com NET rankings" };
+    }
+    throw new Error("Texas NET row not found");
+  } catch (err) {
+    warn(`NET rankings failed: ${err.message}`);
+    return { netRank: existingRank ?? null, netSource: existingRank ? "Last good NCAA NET snapshot" : "TBD / check official site" };
+  }
+}
+
+async function fetchBasketballRosterAndLeaders(existing) {
+  const rosterPayload = await fetchJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/${TEXAS_ID}/roster`);
+  const statsPayload = await fetchJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/${TEXAS_ID}/statistics`);
+  void statsPayload;
+  let leaders = existing?.leaders || [];
+  const roster = (rosterPayload.athletes || []).map((p) => ({
+    name: p.displayName,
+    pos: p.position?.abbreviation || p.position?.name || "",
+    jersey: String(p.jersey || ""),
+    year: p.experience?.abbreviation || p.experience?.displayValue || "",
+    height: p.displayHeight || "",
+  }));
+  try {
+    const html = await fetchText("https://www.espn.com/mens-college-basketball/team/stats/_/id/251/texas-longhorns");
+    const leaderBlock = [
+      ["Points", /Points[\s\S]{0,120}?([A-Z][A-Za-z.'\- ]+?)\s*(?:C|G|F)[\s\S]{0,40}?(\d+\.\d+)/],
+    ];
+    void leaderBlock;
+    const pts = html.match(/Points[\s\S]{0,200}?player\/_\/id\/\d+\/[a-z0-9\-]+[^>]*>\s*([^<]+)<[\s\S]{0,80}?(\d+\.\d+)/i);
+    const reb = html.match(/Rebounds[\s\S]{0,200}?player\/_\/id\/\d+\/[a-z0-9\-]+[^>]*>\s*([^<]+)<[\s\S]{0,80}?(\d+\.\d+)/i);
+    const ast = html.match(/Assists[\s\S]{0,200}?player\/_\/id\/\d+\/[a-z0-9\-]+[^>]*>\s*([^<]+)<[\s\S]{0,80}?(\d+\.\d+)/i);
+    const nextLeaders = [];
+    if (pts) nextLeaders.push({ label: "Points", name: pts[1].trim(), value: pts[2] });
+    if (reb) nextLeaders.push({ label: "Rebounds", name: reb[1].trim(), value: reb[2] });
+    if (ast) nextLeaders.push({ label: "Assists", name: ast[1].trim(), value: ast[2] });
+    if (nextLeaders.length) leaders = nextLeaders;
+    else if (!leaders.length) {
+      leaders = [
+        { label: "Points", name: "Matas Vokietaitis", value: "19.0 PPG" },
+        { label: "Rebounds", name: "Matas Vokietaitis", value: "9.2 RPG" },
+        { label: "Assists", name: "Austin Goosby", value: "4.2 APG" },
+      ];
+    }
+  } catch (err) {
+    warn(`Basketball leaders scrape failed: ${err.message}`);
+  }
+  const coach = rosterPayload.coach?.[0] ? `${rosterPayload.coach[0].firstName} ${rosterPayload.coach[0].lastName}` : existing?.coach || "Sean Miller";
+  return { roster: roster.length ? roster : existing?.roster || [], leaders, coach };
+}
+
+async function fetchSportNews({ espnUrl, googleQuery, fallback, texasFilter }) {
+  const collected = [];
+  try {
+    const data = await fetchJson(espnUrl);
+    for (const a of data.articles || []) {
+      const t = stripSourceSuffix(a.headline || a.title || "");
+      const u = a.links?.web?.href || a.links?.mobile?.href || "";
+      if (!t || !u || isPaywalledOn3(u)) continue;
+      if (texasFilter && !texasFilter(t)) continue;
+      collected.push({ t, s: "ESPN", d: formatNewsDate(a.published || a.lastModified), u });
+    }
+  } catch (err) {
+    warn(`ESPN sport news failed: ${err.message}`);
+  }
+  try {
+    await sleep(700);
+    const rss = await fetchGoogleNews(googleQuery);
+    for (const item of rss.slice(0, 20)) {
+      const t = stripSourceSuffix(item.title, item.source);
+      if (!t || !item.link || isPaywalledOn3(item.link) || /on3\.com/i.test(item.source || "")) continue;
+      collected.push({ t, s: item.source || "Google News", d: formatNewsDate(item.pubDate), u: item.link });
+    }
+  } catch (err) {
+    warn(`Google News "${googleQuery}" failed: ${err.message}`);
+  }
+  const cleaned = dedupeByTitle(
+    collected.filter((n) => n.t && n.u && !isPaywalledOn3(n.u)),
+    (n) => n.t,
+  ).slice(0, 16);
+  return cleaned.length ? cleaned : fallback || [];
+}
+
+async function refreshBasketball(existing) {
+  const prev = existing.basketball || {};
+  const next = {
+    seasonLabel: prev.seasonLabel || "2026-27",
+    record: prev.record || "",
+    conferenceRecord: prev.conferenceRecord || "0-0",
+    secStanding: prev.secStanding || "",
+    apRank: prev.apRank ?? null,
+    coachesRank: prev.coachesRank ?? null,
+    netRank: prev.netRank ?? 4,
+    netSource: prev.netSource || "NCAA.com NET rankings through Dec. 23, 2026",
+    coach: prev.coach || "Sean Miller",
+    nextGameLabel: prev.nextGameLabel || "",
+    games: prev.games || [],
+    roster: prev.roster || [],
+    leaders: prev.leaders?.length
+      ? prev.leaders
+      : [
+          { label: "Points", name: "Matas Vokietaitis", value: "19.0 PPG" },
+          { label: "Rebounds", name: "Matas Vokietaitis", value: "9.2 RPG" },
+          { label: "Assists", name: "Austin Goosby", value: "4.2 APG" },
+        ],
+    news: prev.news || [],
+    marchMadness: prev.marchMadness || {
+      seed: "No. 1",
+      region: "East",
+      source: "Joe Lunardi ESPN Bracketology",
+      url: "https://www.espn.com/espn/feature/story/_/page/bracketology/ncaa-bracketology-2027-march-madness-men-field-predictions",
+      updated: "Dec 22, 2026",
+      note: "Lunardi projects Texas as the East Region No. 1 seed, with a Fort Worth opener against the B-CU / FDU First Four winner.",
+    },
+  };
+
+  try {
+    const team = await fetchJson(`https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/teams/${TEXAS_ID}`);
+    next.secStanding = team.team?.standingSummary || next.secStanding;
+    const rec = team.team?.record?.items?.find((i) => i.type === "total")?.summary;
+    if (rec) next.record = rec;
+  } catch (err) {
+    warn(`Basketball team fetch failed: ${err.message}`);
+  }
+
+  try {
+    const schedule = await fetchSportSchedule({
+      sportPath: "basketball/mens-college-basketball",
+      teamId: TEXAS_ID,
+      season: 2027,
+    });
+    next.games = schedule.games;
+    next.record = schedule.record || next.record;
+    next.seasonLabel = schedule.seasonLabel || next.seasonLabel;
+    next.nextGameLabel = schedule.nextGameLabel;
+    log(`Basketball schedule: ${schedule.games.length} games, record ${next.record}`);
+  } catch (err) {
+    warn(`Basketball schedule failed, keeping last good data: ${err.message}`);
+  }
+
+  try {
+    const standings = await fetchJson("https://site.web.api.espn.com/apis/v2/sports/basketball/mens-college-basketball/standings?season=2027");
+    const sec = (standings.children || []).find((c) => /southeastern/i.test(c.name || "") || c.abbreviation === "sec");
+    const entry = (sec?.standings?.entries || []).find((e) => String(e.team?.id) === TEXAS_ID);
+    const stats = Object.fromEntries((entry?.stats || []).map((s) => [s.name, s.displayValue || s.value]));
+    if (stats["vs. Conf."]) next.conferenceRecord = stats["vs. Conf."];
+    if (stats.overall) next.record = stats.overall;
+  } catch (err) {
+    warn(`Basketball standings failed: ${err.message}`);
+  }
+
+  try {
+    const ranks = await fetchBasketballRankings();
+    if (ranks.apRank) next.apRank = ranks.apRank;
+    if (ranks.coachesRank) next.coachesRank = ranks.coachesRank;
+  } catch (err) {
+    warn(`Basketball rankings failed: ${err.message}`);
+  }
+
+  const net = await fetchNetRank(next.netRank);
+  next.netRank = net.netRank;
+  next.netSource = net.netSource;
+
+  try {
+    const extra = await fetchBasketballRosterAndLeaders(prev);
+    next.roster = extra.roster;
+    next.leaders = extra.leaders?.length ? extra.leaders : next.leaders;
+    next.coach = extra.coach;
+  } catch (err) {
+    warn(`Basketball roster failed: ${err.message}`);
+  }
+
+  next.news = await fetchSportNews({
+    espnUrl: `https://site.api.espn.com/apis/site/v2/sports/basketball/mens-college-basketball/news?team=${TEXAS_ID}&limit=20`,
+    googleQuery: "Texas Longhorns basketball",
+    fallback: prev.news || [],
+    texasFilter: (t) => /texas|longhorn|miller|vokietaitis|punch|moody/i.test(t),
+  });
+
+  return next;
+}
+
+async function refreshBaseball(existing) {
+  const prev = existing.baseball || {};
+  const next = {
+    seasonLabel: prev.seasonLabel || "2027",
+    record: prev.record || "0-0",
+    coach: prev.coach || "Jim Schlossnagle",
+    nextGameLabel: prev.nextGameLabel || "",
+    games: prev.games || [],
+    news: prev.news || [],
+  };
+  try {
+    const schedule = await fetchSportSchedule({
+      sportPath: "baseball/college-baseball",
+      teamId: TEXAS_BASEBALL_ID,
+      season: 2027,
+    });
+    next.games = schedule.games;
+    const played = schedule.games.filter((g) => g.result === "W" || g.result === "L" || g.result === "T");
+    next.record = played.length ? schedule.record : "0-0";
+    next.seasonLabel = "2027";
+    next.nextGameLabel = schedule.nextGameLabel;
+    log(`Baseball schedule: ${schedule.games.length} games, record ${next.record}`);
+  } catch (err) {
+    warn(`Baseball schedule failed, keeping last good data: ${err.message}`);
+  }
+  next.news = await fetchSportNews({
+    espnUrl: `https://site.api.espn.com/apis/site/v2/sports/baseball/college-baseball/news?team=${TEXAS_BASEBALL_ID}&limit=15`,
+    googleQuery: "Texas Longhorns baseball",
+    fallback: prev.news || [],
+    texasFilter: (t) => /texas|longhorn|schlossnagle|disch|omaha/i.test(t),
+  });
+  return next;
+}
+
 function validate(data) {
   if (!data || typeof data !== "object") throw new Error("live data is not an object");
   if (!data.currentSeason || !Array.isArray(data.currentSeason.g)) throw new Error("currentSeason.g missing");
@@ -597,6 +938,8 @@ async function main() {
     news: existing.news || [],
     injuries: existing.injuries || [],
     recruiting: existing.recruiting || [],
+    basketball: existing.basketball || null,
+    baseball: existing.baseball || null,
   };
 
   try {
@@ -612,6 +955,8 @@ async function main() {
   next.news = await refreshNews(existing);
   next.injuries = await refreshInjuries(existing);
   next.recruiting = await refreshRecruiting(existing);
+  next.basketball = await refreshBasketball(existing);
+  next.baseball = await refreshBaseball(existing);
 
   const now = new Date();
   next.lastUpdated = now.toISOString();

@@ -2,12 +2,14 @@ import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ALL_AWARD_GROUPS,
   ARCHIVE_SEASONS,
+  BASEBALL_STATIC,
   CFP_BRACKET,
   CLASSIC_GAMES,
   COMMITS_2027,
   CONFERENCE_HONOR_COUNT,
   DEPTH_CHARTS,
   DRAFT_HORNS,
+  HIGHLIGHT_VIDEOS,
   NATIONAL_AWARDS,
   NATIONAL_TROPHY_COUNT,
   NFL_HORNS,
@@ -17,6 +19,8 @@ import {
   TV_GAMES,
   loadLiveData,
 } from "./data/load";
+import HighlightsQueue from "./HighlightsQueue";
+import { BaseballPanel, BasketballPanel } from "./SportPanels";
 import type {
   AwardGroup,
   AwardWin,
@@ -102,7 +106,7 @@ function extraGameNote(g: Game): string {
   return note;
 }
 
-type MainTab = "home" | "news" | "archive" | "classics" | "recruiting" | "depth" | "tv" | "pro" | "awards";
+type MainTab = "home" | "news" | "archive" | "classics" | "recruiting" | "depth" | "tv" | "pro" | "awards" | "basketball" | "baseball";
 
 function inAwardEra(year: number, era: string): boolean {
   if (era === "70s") return year >= 1970 && year <= 1989;
@@ -634,6 +638,7 @@ export default function App() {
   const [archiveFilter, setArchiveFilter] = useState<string>("all");
   const [oppFilter, setOppFilter] = useState<string>("");
   const [classicFilter, setClassicFilter] = useState<string>("all");
+  const [classicView, setClassicView] = useState<"full" | "queue">("full");
   const [recScope, setRecScope] = useState<string>("texas");
   const [recTag, setRecTag] = useState<string>("all");
   const [selectedSchool, setSelectedSchool] = useState<string>("");
@@ -747,6 +752,9 @@ export default function App() {
     }
 
     const matchedClassics = CLASSIC_GAMES.filter((c) => `${c.year} ${c.matchup} ${c.blurb} ${c.score}`.toLowerCase().includes(q));
+    const matchedHighlights = HIGHLIGHT_VIDEOS.filter((v) => `${v.title} ${v.source} ${v.year ?? ""} ${v.categories.join(" ")}`.toLowerCase().includes(q));
+    const matchedHoops = (live?.basketball?.games ?? []).filter((g) => `${g.date} ${g.opponent} ${g.opponentFull} ${g.note}`.toLowerCase().includes(q));
+    const matchedBaseball = (live?.baseball?.games ?? []).filter((g) => `${g.date} ${g.opponent} ${g.opponentFull} ${g.note}`.toLowerCase().includes(q));
     const matchedNews = newsFeed.filter((n) => `${n.t} ${n.s}`.toLowerCase().includes(q));
     const matchedTicker = recruitingTicker.filter((r) => `${r.t} ${r.tag} ${r.sc.join(" ")} ${r.s}`.toLowerCase().includes(q));
 
@@ -774,6 +782,9 @@ export default function App() {
       games: matchedGames.slice(0, 12),
       totalGames: matchedGames.length,
       classics: matchedClassics,
+      highlights: matchedHighlights,
+      hoops: matchedHoops.slice(0, 8),
+      baseball: matchedBaseball.slice(0, 8),
       news: matchedNews.slice(0, 8),
       ticker: matchedTicker.slice(0, 8),
       players: matchedPlayers.slice(0, 10),
@@ -782,7 +793,7 @@ export default function App() {
       awards: matchedAwards.slice(0, 12),
       totalAwards: matchedAwards.length,
     };
-  }, [globalQuery, seasons, newsFeed, recruitingTicker]);
+  }, [globalQuery, seasons, newsFeed, recruitingTicker, live]);
 
   const archiveScope = useMemo(() => {
     const oq = oppFilter.trim().toLowerCase();
@@ -927,8 +938,8 @@ export default function App() {
             />
           </h1>
           <div className="hero-copy">
-            News, Orangebloods headlines, every Texas game since 2000, classic college football replays, recruiting and portal moves, and projected
-            depth charts — all in one place.
+            News, Orangebloods headlines, every Texas football game since 2000, classic replays and a TV highlight queue, recruiting, depth charts,
+            plus 2026–27 basketball and 2027 baseball — all in one place.
           </div>
           <div className="hero-pills">
             <div className="hero-pill">
@@ -960,7 +971,7 @@ export default function App() {
       </section>
 
       <section className="section">
-        <SectionTitle title="Quick Search" caption="Search every game, classic, headline, recruiting update, depth chart player, Pro Horn, and award winner on this page." />
+        <SectionTitle title="Quick Search" caption="Search every game, classic, highlight video, headline, recruiting update, depth chart player, Pro Horn, award winner, basketball game, and baseball game on this page." />
         <div className="field">
           <label htmlFor="quick-search">Search Texas games, classics, news, recruiting, depth chart players, Pro Horns, or award winners</label>
           <input
@@ -999,7 +1010,7 @@ export default function App() {
           <div style={{ marginTop: 16 }}>
             <div className="callout">
               <strong>Instant matches for "{globalQuery.trim()}"</strong>
-              Found {searchResults.totalGames} archive games, {searchResults.classics.length} classics, {searchResults.news.length} news headlines,{" "}
+              Found {searchResults.totalGames} archive games, {searchResults.classics.length} classics, {searchResults.highlights.length} highlight videos, {searchResults.hoops.length} basketball games, {searchResults.baseball.length} baseball games, {searchResults.news.length} news headlines,{" "}
               {searchResults.ticker.length} recruiting/portal items, {searchResults.players.length} depth chart entries, {searchResults.nfl.length + searchResults.draft.length} Pro Horns, and{" "}
               {searchResults.totalAwards} award winners.
             </div>
@@ -1021,6 +1032,73 @@ export default function App() {
                 <StackList>
                   {searchResults.classics.map((c, i) => (
                     <ClassicRow key={`${c.date}-${i}`} c={c} />
+                  ))}
+                </StackList>
+              </div>
+            )}
+
+            {searchResults.hoops.length > 0 && (
+              <div style={{ marginTop: 12 }}>
+                <div className="sub-label">Basketball Games ({searchResults.hoops.length})</div>
+                <StackList>
+                  {searchResults.hoops.map((g) => (
+                    <StackRow
+                      key={g.id}
+                      top={
+                        <>
+                          <span className="meta">{g.date}</span>
+                          <span style={{ fontWeight: 700 }}>
+                            Texas vs {g.opponent}
+                          </span>
+                          {g.texasScore !== null && g.oppScore !== null ? <span style={{ fontWeight: 800 }}>{g.texasScore}–{g.oppScore}</span> : <span className="pill">Upcoming</span>}
+                        </>
+                      }
+                    />
+                  ))}
+                </StackList>
+              </div>
+            )}
+
+            {searchResults.baseball.length > 0 && (
+              <div style={{ marginTop: 12 }}>
+                <div className="sub-label">Baseball Games ({searchResults.baseball.length})</div>
+                <StackList>
+                  {searchResults.baseball.map((g) => (
+                    <StackRow
+                      key={g.id}
+                      top={
+                        <>
+                          <span className="meta">{g.date}</span>
+                          <span style={{ fontWeight: 700 }}>
+                            Texas vs {g.opponent}
+                          </span>
+                          {g.texasScore !== null && g.oppScore !== null ? <span style={{ fontWeight: 800 }}>{g.texasScore}–{g.oppScore}</span> : <span className="pill">Upcoming</span>}
+                        </>
+                      }
+                    />
+                  ))}
+                </StackList>
+              </div>
+            )}
+
+            {searchResults.highlights.length > 0 && (
+              <div style={{ marginTop: 12 }}>
+                <div className="sub-label">Top Plays & Highlights ({searchResults.highlights.length})</div>
+                <StackList>
+                  {searchResults.highlights.map((v) => (
+                    <StackRow
+                      key={v.id}
+                      top={
+                        <>
+                          <span style={{ fontWeight: 700 }}>{v.title}</span>
+                          <span className="pill">{v.source}</span>
+                          {v.duration ? <span className="meta">{v.duration}</span> : null}
+                          <a className="out-link" href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer">
+                            Open on YouTube ↗
+                          </a>
+                        </>
+                      }
+                    />
                   ))}
                 </StackList>
               </div>
@@ -1127,6 +1205,8 @@ export default function App() {
             { value: "tv", label: "TV Schedule", count: TV_GAMES.length },
             { value: "pro", label: "Pro Horns", count: NFL_HORNS.length + DRAFT_HORNS.length },
             { value: "awards", label: "Award Winners", count: NATIONAL_TROPHY_COUNT },
+            { value: "basketball", label: "Basketball" },
+            { value: "baseball", label: "Baseball" },
           ]}
         />
       </section>
@@ -1139,8 +1219,8 @@ export default function App() {
             {nextGameLabel.replace(/^Next up:\s*/i, "")}
           </div>
           <p className="home-copy">
-            News & Injuries, the 2000–2026 Archive, Classic Games, Recruiting & Portal, Depth Charts, TV Schedule, Pro Horns, and Award Winners each
-            stay behind their own tab so this Home screen stays short on mobile.
+            News & Injuries, the 2000–2026 Archive, Classic Games, Recruiting & Portal, Depth Charts, TV Schedule, Pro Horns, Award Winners, Basketball,
+            and Baseball each stay behind their own tab so this Home screen stays short on mobile.
           </p>
         </section>
       )}
@@ -1279,27 +1359,46 @@ export default function App() {
         <section className="section">
           <SectionTitle
             title="1990–2015 Classic CFB Watch Room"
-            caption="Curated offseason replays — Texas classics plus prime 1990s Nebraska and iconic college football games."
+            caption="Curated offseason replays — Texas classics plus prime 1990s Nebraska and iconic college football games. Use the TV Queue for back-to-back highlights."
           />
           <TabBar
-            label="Classic game filter"
-            value={classicFilter}
-            onChange={(v: string) => setClassicFilter(v)}
+            label="Classic Games view"
+            value={classicView}
+            onChange={(v: "full" | "queue") => setClassicView(v)}
             options={[
-              { value: "all", label: "All Classics", count: CLASSIC_GAMES.length },
-              { value: "texas", label: "Texas Classics" },
-              { value: "nebraska90s", label: "Prime Nebraska & 90s" },
-              { value: "2000s", label: "2000s" },
-              { value: "2010s", label: "2010–2015" },
+              { value: "full", label: "Classic Full Games", count: CLASSIC_GAMES.length },
+              { value: "queue", label: "Top Plays & Highlights (TV Queue)", count: HIGHLIGHT_VIDEOS.length },
             ]}
           />
-          <div style={{ marginTop: 14 }}>
-            <StackList>
-              {filteredClassics.map((c, i) => (
-                <ClassicRow key={`${c.date}-${i}`} c={c} />
-              ))}
-            </StackList>
-          </div>
+          {classicView === "full" ? (
+            <>
+              <div style={{ marginTop: 12 }}>
+                <TabBar
+                  label="Classic game filter"
+                  value={classicFilter}
+                  onChange={(v: string) => setClassicFilter(v)}
+                  options={[
+                    { value: "all", label: "All Classics", count: CLASSIC_GAMES.length },
+                    { value: "texas", label: "Texas Classics" },
+                    { value: "nebraska90s", label: "Prime Nebraska & 90s" },
+                    { value: "2000s", label: "2000s" },
+                    { value: "2010s", label: "2010–2015" },
+                  ]}
+                />
+              </div>
+              <div style={{ marginTop: 14 }}>
+                <StackList>
+                  {filteredClassics.map((c, i) => (
+                    <ClassicRow key={`${c.date}-${i}`} c={c} />
+                  ))}
+                </StackList>
+              </div>
+            </>
+          ) : (
+            <div style={{ marginTop: 14 }}>
+              <HighlightsQueue videos={HIGHLIGHT_VIDEOS} />
+            </div>
+          )}
         </section>
       )}
 
@@ -1679,9 +1778,13 @@ export default function App() {
         </section>
       )}
 
+      {tab === "basketball" && <BasketballPanel data={live.basketball} />}
+
+      {tab === "baseball" && <BaseballPanel live={live.baseball} info={BASEBALL_STATIC} />}
+
       <p className="footer-note">
-        Sources: ESPN College Football API (Texas Team #251), Google News RSS, On3, 247Sports, and Burnt Orange Nation public headlines. Last updated{" "}
-        {lastUpdatedText}.
+        Sources: ESPN public APIs (football/basketball team 251, baseball team 126), Google News RSS, NCAA NET, ESPN Bracketology, 247Sports, and Burnt
+        Orange Nation public headlines. Last updated {lastUpdatedText}.
       </p>
       <div className="back-top">
         <button type="button" className="primary-btn" onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}>

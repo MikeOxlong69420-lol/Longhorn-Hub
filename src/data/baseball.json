@@ -1,0 +1,39 @@
+{
+  "coach": "Jim Schlossnagle",
+  "seasonLabel": "2027",
+  "lastSeason": {
+    "year": 2026,
+    "record": "46-15",
+    "note": "No. 6 Texas finished tied for fifth nationally after a 2-0 College World Series elimination loss to No. 3 Georgia on June 16, 2026, in Omaha.",
+    "source": "https://texaslonghorns.com/news/2026/6/16/no-6-baseball-season-ends-in-mens-college-world-series"
+  },
+  "outlook": "Texas opens 2027 after a 46-15 College World Series season. Burnt Orange Nation's August 2026 preview listed the No. 3 portal class and No. 4 signing class and called the Longhorns a favorite to contend for the program's first national title since 2005. Official 2027 roster: texaslonghorns.com.",
+  "secNotes": "The 30-game SEC slate opens at LSU on March 19-21, 2027. Home conference series: South Carolina, Tennessee, Arkansas, Vanderbilt, and Texas A&M. Road series: LSU, Alabama, Florida, Oklahoma, and Georgia to close the regular season May 20-22. 2027 SEC standings are TBD until conference play.",
+  "openingWeekend": "Shriners Children's College Showdown at Globe Life Field in Arlington: Clemson on Feb. 19 (7:00 PM CT, FloSports), TCU on Feb. 20 (7:00 PM CT, FloSports), and Virginia on Feb. 21 (2:30 PM CT, FloSports). Home opener vs. Lamar on Feb. 23 at UFCU Disch-Falk Field (time TBA), then Washington State Feb. 26-28.",
+  "returners": [
+    { "name": "Adrian Rodriguez", "pos": "INF", "year": "Jr.", "note": "Shortstop; hit for the cycle at the 2026 College World Series." },
+    { "name": "Ethan Mendoza", "pos": "INF", "year": "Sr.", "note": "Returning infielder on the official 2027 roster." },
+    { "name": "Casey Borba", "pos": "INF", "year": "Sr.", "note": "Returning infielder; started at third base in the 2026 CWS finale." },
+    { "name": "Anthony Pack Jr.", "pos": "OF", "year": "So.", "note": "Returning outfielder after the 2026 Omaha run." },
+    { "name": "Dylan Volantis", "pos": "LHP", "year": "Jr.", "note": "Recorded 135 strikeouts in 2026; Burnt Orange Nation reports a move into the rotation." },
+    { "name": "Sam Cozart", "pos": "RHP", "year": "So.", "note": "NCBWA National Freshman Pitcher of the Year; 1.72 ERA in 2026. BON reports a move into the rotation." },
+    { "name": "Jonah Williams", "pos": "OF", "year": "Jr.", "note": "Returning outfielder on the official 2027 roster." },
+    { "name": "Blake Peterson", "pos": "OF", "year": "Sr.", "note": "Returning Austin native on the official 2027 roster." }
+  ],
+  "newcomers": [
+    { "name": "Payton Brennan", "pos": "OF", "year": "5th", "note": "Transfer from UCLA." },
+    { "name": "Trevor Goldenetz", "pos": "OF", "year": "So.", "note": "Transfer from Long Beach State." },
+    { "name": "Sawyer Solitaria", "pos": "OF", "year": "Jr.", "note": "Transfer from Kent State." },
+    { "name": "Carlos Lugo", "pos": "OF", "year": "So.", "note": "Transfer from Campbell." },
+    { "name": "Linkin Garcia", "pos": "INF", "year": "So.", "note": "Transfer previously at Texas Tech." },
+    { "name": "Ian Armstrong", "pos": "C", "year": "Jr.", "note": "Transfer from Saint Mary's." },
+    { "name": "Trenton Maybin", "pos": "OF", "year": "Fr.", "note": "Freshman signee from Asheville, N.C." }
+  ],
+  "links": [
+    { "label": "TexasLonghorns.com Baseball", "href": "https://texaslonghorns.com/sports/baseball" },
+    { "label": "2027 Official Roster", "href": "https://texaslonghorns.com/sports/baseball/roster/2027" },
+    { "label": "2027 Schedule Release", "href": "https://texaslonghorns.com/news/2026/11/9/baseball-unveils-2027-schedule" },
+    { "label": "ESPN Texas Baseball", "href": "https://www.espn.com/college-baseball/team/_/id/126/texas-longhorns" },
+    { "label": "Burnt Orange Nation Baseball", "href": "https://www.burntorangenation.com/texas-longhorns-baseball" }
+  ]
+}
