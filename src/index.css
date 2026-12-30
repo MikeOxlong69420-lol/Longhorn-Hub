@@ -1105,6 +1105,230 @@ a {
   margin-left: auto;
 }
 
+.gameday-hero-card {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px;
+  border-radius: 20px;
+  border: 1px solid rgba(191, 87, 0, 0.55);
+  background:
+    linear-gradient(135deg, rgba(191, 87, 0, 0.28), rgba(27, 19, 15, 0.95)),
+    var(--card);
+}
+
+.gameday-hero-card h2 {
+  margin: 8px 0;
+  font-size: 32px;
+}
+
+.gameday-hero-card p {
+  margin: 0;
+  max-width: 640px;
+  color: var(--ink);
+}
+
+.gameday-launch {
+  min-height: 58px;
+  font-size: 18px;
+}
+
+.gameday-root,
+.gameday-loading,
+.gameday-fallback {
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+}
+
+.gameday-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: #8fb4d4;
+}
+
+.gameday-loading,
+.gameday-fallback {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  padding: 24px;
+  background: #100b09;
+  color: var(--ink);
+}
+
+.gameday-task,
+.gameday-mini,
+.gameday-callout {
+  position: absolute;
+  z-index: 2;
+  background: rgba(16, 11, 9, 0.82);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 10px 12px;
+  color: var(--ink);
+}
+
+.gameday-task {
+  top: 12px;
+  left: 12px;
+  width: min(340px, calc(100% - 24px));
+}
+
+.gameday-task p {
+  margin: 6px 0 0;
+  font-size: 15px;
+}
+
+.gameday-progress {
+  height: 8px;
+  margin-top: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+.gameday-progress span {
+  display: block;
+  height: 100%;
+  background: var(--orange);
+}
+
+.gameday-mini {
+  top: 12px;
+  right: 12px;
+  width: min(220px, calc(100% - 24px));
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.gameday-mini-disk {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  border: 3px solid var(--orange);
+  background:
+    radial-gradient(circle at 50% 50%, #2f7a3a 0 28%, transparent 29%),
+    #1b130f;
+  align-self: flex-end;
+}
+
+.gameday-callout {
+  left: 50%;
+  top: 28%;
+  transform: translateX(-50%);
+  font-size: 28px;
+  font-weight: 800;
+  text-align: center;
+}
+
+.gameday-bar {
+  position: absolute;
+  left: 8px;
+  right: 8px;
+  bottom: 8px;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.gameday-bar button,
+.gameday-touch-btns button {
+  min-height: 46px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  background: rgba(27, 19, 15, 0.92);
+  color: var(--ink);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.gameday-touch {
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 78px;
+  z-index: 3;
+  display: flex;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.gameday-stick,
+.gameday-touch-btns {
+  pointer-events: auto;
+}
+
+.gameday-stick {
+  width: 118px;
+  height: 118px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  background: rgba(16, 11, 9, 0.45);
+}
+
+.gameday-touch-btns {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gameday-modal {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.45);
+}
+
+.gameday-modal-card {
+  width: min(860px, 100%);
+  max-height: 90%;
+  overflow: auto;
+  padding: 16px;
+  border-radius: 18px;
+  background: #f6efe8;
+  color: #1f1a17;
+}
+
+.gameday-modal-head {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  align-items: center;
+}
+
+.gameday-mapgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.gameday-svg {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+}
+
+.gameday-fast {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 .dock {
   position: fixed;
   left: 0;
@@ -1137,6 +1361,32 @@ a {
 }
 
 @media (max-width: 820px) {
+  .gameday-mapgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .gameday-mini {
+    top: 118px;
+    right: 8px;
+    width: 132px;
+  }
+
+  .gameday-mini-disk {
+    width: 52px;
+    height: 52px;
+  }
+
+  .gameday-touch {
+    bottom: 168px;
+  }
+
+  .gameday-bar {
+    bottom: 8px;
+  }
+
+  .gameday-task {
+    width: min(250px, calc(100% - 156px));
+  }
   .tabbar.main,
   .metrics,
   .dash-grid,
