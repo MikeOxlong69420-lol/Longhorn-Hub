@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
+import { lazy, Suspense, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import {
   ALL_AWARD_GROUPS,
   ARCHIVE_SEASONS,
@@ -20,6 +20,7 @@ import {
   loadLiveData,
 } from "./data/load";
 import HighlightsQueue from "./HighlightsQueue";
+import FanPanels from "./FanPanels";
 import { BaseballPanel, BasketballPanel } from "./SportPanels";
 import type {
   AwardGroup,
@@ -40,6 +41,8 @@ import type {
   TickerItem,
   TvGame,
 } from "./types";
+
+const GamedayApp = lazy(() => import("./gameday/GamedayApp"));
 
 const ORANGE = "#BF5700";
 
@@ -639,6 +642,7 @@ export default function App() {
   const [oppFilter, setOppFilter] = useState<string>("");
   const [classicFilter, setClassicFilter] = useState<string>("all");
   const [classicView, setClassicView] = useState<"full" | "queue">("full");
+  const [gamedayOpen, setGamedayOpen] = useState(false);
   const [recScope, setRecScope] = useState<string>("texas");
   const [recTag, setRecTag] = useState<string>("all");
   const [selectedSchool, setSelectedSchool] = useState<string>("");
@@ -985,6 +989,11 @@ export default function App() {
           </div>
           <div className="hero-next">Next up: {nextGameLabel.replace(/^Next up:\s*/i, "")}</div>
           <div className="hero-updated">Last updated: {lastUpdatedText}</div>
+          <div className="link-row" style={{ marginTop: 14 }}>
+            <button type="button" className="primary-btn gameday-launch" onClick={() => setGamedayOpen(true)}>
+              Enter Gameday at Texas
+            </button>
+          </div>
         </div>
       </section>
 
@@ -1230,6 +1239,14 @@ export default function App() {
       </section>
 
       {tab === "home" && (
+        <>
+        <FanPanels
+          seasons={seasons}
+          nextLabel={nextGameLabel.replace(/^Next up:\s*/i, "")}
+          nextDate={live.nextGame?.date}
+          nextTime={live.nextGame?.time}
+          onOpenGameday={() => setGamedayOpen(true)}
+        />
         <section className="section">
           <SectionTitle title="Today on the Forty Acres" caption="Tap a card to open that section. Everything stays one tap away." />
           <div className="dash-grid">
@@ -1283,6 +1300,7 @@ export default function App() {
             </button>
           </div>
         </section>
+        </>
       )}
 
       {tab === "news" && (
@@ -1869,6 +1887,11 @@ export default function App() {
           Back to top
         </button>
       </div>
+      {gamedayOpen ? (
+        <Suspense fallback={<div className="gameday-loading">Loading the Forty Acres…</div>}>
+          <GamedayApp onClose={() => setGamedayOpen(false)} />
+        </Suspense>
+      ) : null}
       <nav className="dock" aria-label="Main sections">
         {(
           [
@@ -1876,10 +1899,15 @@ export default function App() {
             ["news", "News"],
             ["classics", "Watch"],
             ["basketball", "Hoops"],
-            ["baseball", "Baseball"],
-          ] as [MainTab, string][]
+            ["gameday", "Gameday"],
+          ] as [MainTab | "gameday", string][]
         ).map(([value, label]) => (
-          <button key={value} type="button" className={tab === value ? "active" : ""} onClick={() => openTab(value)}>
+          <button
+            key={value}
+            type="button"
+            className={value === "gameday" ? (gamedayOpen ? "active" : "") : tab === value ? "active" : ""}
+            onClick={() => (value === "gameday" ? setGamedayOpen(true) : openTab(value))}
+          >
             {label}
           </button>
         ))}
