@@ -106,6 +106,9 @@ export default function ReplayApp({ startId, onClose }: { startId?: string; onCl
     scene.setCamera(cam);
     const onResize = () => scene.resize();
     window.addEventListener("resize", onResize);
+    window.addEventListener("orientationchange", onResize);
+    window.visualViewport?.addEventListener("resize", onResize);
+    requestAnimationFrame(onResize);
     let raf = 0;
     let last = performance.now();
     const tick = (now: number) => {
@@ -134,6 +137,8 @@ export default function ReplayApp({ startId, onClose }: { startId?: string; onCl
     return () => {
       cancelAnimationFrame(raf);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener("orientationchange", onResize);
+      window.visualViewport?.removeEventListener("resize", onResize);
       scene.dispose();
       sceneRef.current = null;
     };
