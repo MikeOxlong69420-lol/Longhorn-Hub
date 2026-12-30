@@ -8,6 +8,12 @@ function blocked(colliders: Collider[], x: number, y: number, z: number, pad = 0
   return colliders.some((c) => y < c.h && Math.abs(x - c.x) < c.hw + pad && Math.abs(z - c.z) < c.hd + pad);
 }
 
+function aimLevel(camera: WorldHandles["camera"], pitch: number, yaw: number) {
+  camera.up.set(0, 1, 0);
+  camera.rotation.order = "YXZ";
+  camera.rotation.set(pitch, yaw, 0);
+}
+
 export default function GamedayApp({ onClose }: { onClose: () => void }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const worldRef = useRef<WorldHandles | null>(null);
@@ -112,9 +118,9 @@ export default function GamedayApp({ onClose }: { onClose: () => void }) {
       world.avatar.position.y = Math.max(0, world.avatar.position.y + velY.current * dt);
       if (world.avatar.position.y === 0) velY.current = 0;
       world.avatar.rotation.y = yaw.current;
+      world.avatar.visible = !firstPerson.current;
 
       const target = world.avatar.position;
-      world.camera.up.set(0, 1, 0);
       if (firstPerson.current) {
         let camX = target.x;
         let camZ = target.z;
@@ -123,9 +129,7 @@ export default function GamedayApp({ onClose }: { onClose: () => void }) {
           camZ += Math.cos(yaw.current) * 1.2;
         }
         world.camera.position.set(camX, target.y + 2.6, camZ);
-        const lookX = target.x - Math.sin(yaw.current) * 8;
-        const lookZ = target.z - Math.cos(yaw.current) * 8;
-        world.camera.lookAt(lookX, target.y + 2.6 + pitch.current * 4, lookZ);
+        aimLevel(world.camera, pitch.current, yaw.current);
       } else {
         let dist = zoom.current;
         for (let i = 0; i < 8; i++) {
@@ -135,10 +139,16 @@ export default function GamedayApp({ onClose }: { onClose: () => void }) {
           if (!blocked(world.colliders, cx, cy, cz, 0.4)) break;
           dist = Math.max(3.2, dist - 1.2);
         }
-        world.camera.position.set(target.x + Math.sin(yaw.current) * dist, target.y + 3.4 + dist * 0.22, target.z + Math.cos(yaw.current) * dist);
-        world.camera.lookAt(target.x, target.y + 1.6, target.z);
+        const camX = target.x + Math.sin(yaw.current) * dist;
+        const camY = target.y + 3.4 + dist * 0.22;
+        const camZ = target.z + Math.cos(yaw.current) * dist;
+        world.camera.position.set(camX, camY, camZ);
+        const dx = target.x - camX;
+        const dy = target.y + 1.6 - camY;
+        const dz = target.z - camZ;
+        aimLevel(world.camera, Math.atan2(dy, Math.hypot(dx, dz) || 0.0001), Math.atan2(-dx, -dz));
       }
-      world.camera.rotation.z = 0;
+      world.camera.updateMatrixWorld();
 
       canvas.dataset.x = target.x.toFixed(2);
       canvas.dataset.y = target.y.toFixed(2);
@@ -146,6 +156,7 @@ export default function GamedayApp({ onClose }: { onClose: () => void }) {
       canvas.dataset.yaw = yaw.current.toFixed(3);
       canvas.dataset.view = firstPerson.current ? "first" : "third";
       canvas.dataset.zoom = zoom.current.toFixed(1);
+      canvas.dataset.roll = world.camera.matrixWorld.elements[1].toFixed(4);
 
       for (const lm of LANDMARKS) {
         if (Math.hypot(target.x - lm.x, target.z - lm.z) < 8) {
