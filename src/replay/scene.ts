@@ -151,6 +151,7 @@ export interface ReplayScene {
   nudgeZoom: (delta: number) => void;
   zoom: () => number;
   ballScreen: () => { x: number; y: number; visible: boolean };
+  defenderTravel: () => number[];
   render: () => void;
   resize: () => void;
   dispose: () => void;
@@ -401,14 +402,18 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
     const kick = parsed.outcome === "kickoff" || parsed.outcome === "punt" || parsed.outcome === "touchback" || parsed.outcome === "fg_good" || parsed.outcome === "fg_miss";
 
     offense.forEach((p, i) => {
-      p.position.set(startX + oForm[i][0] * dir, 0, oForm[i][1]);
+      p.position.set(startX + oForm[i][0] * dir, 0, oForm[i][1] * 1.7);
       p.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
       pose(p, t, "idle");
     });
     defense.forEach((p, i) => {
-      p.position.set(startX + dForm[i][0] * dir, 0, dForm[i][1]);
+      p.position.set(startX + dForm[i][0] * dir, 0, dForm[i][1] * 1.7);
       p.rotation.y = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
       pose(p, t, "idle");
+      if (phase === "lineup") {
+        p.userData.snapX = p.position.x;
+        p.userData.snapZ = p.position.z;
+      }
     });
     refs[0].position.set(startX - 5 * dir, 0, 9);
     refs[1].position.set(startX + 7 * dir, 0, -11);
@@ -546,6 +551,8 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
       }
     }
 
+    playDefense(parsed, dir, startX, endX, t, kick);
+
     if (phase === "hold" && parsed.touchdown) {
       pose(carrier, t, "celebrate");
       sparks.forEach((s, i) => {
@@ -560,6 +567,95 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
     const target = new THREE.Vector3(ball.position.x, 0, ball.position.z);
     if (phase === "lineup" && focus.distanceTo(target) > 12) focus.copy(target);
     else focus.lerp(target, phase === "lineup" ? 0.22 : 0.32);
+  }
+
+  function stepTo(p: THREE.Group, x: number, z: number, t: number, face: number) {
+    p.position.x = x;
+    p.position.z = z;
+    p.rotation.y = face;
+    pose(p, t, "run");
+  }
+
+  function playDefense(parsed: ParsedPlay, dir: number, startX: number, endX: number, t: number, kick: boolean) {
+    const faceD = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+    const faceO = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+    const ballX = ball.position.x;
+    const ballZ = ball.position.z;
+    const pass = parsed.outcome === "pass" || parsed.outcome === "incomplete" || parsed.outcome === "sack" || parsed.outcome === "interception";
+    const possessed = !kick && t > 0.58 || parsed.outcome === "run" && t > 0.16 || parsed.outcome === "sack" && t > 0.5 || kick && t > 0.72;
+    if (parsed.tacklers[0]?.num) setNum(defense[parsed.outcome === "sack" ? 1 : 4], parsed.tacklers[0].num);
+    if (parsed.tacklers[1]?.num) setNum(defense[5], parsed.tacklers[1].num);
+
+    offense.forEach((p, i) => {
+      if (i <= 6) {
+        const blockX = startX + (-1.1 + Math.min(t, 0.7) * 0.8) * dir;
+        stepTo(p, blockX, p.position.z || (i - 3) * 1.3, t, faceO);
+      } else if (i >= 9 && p !== (parsed.side === "left" ? offense[9] : offense[10])) {
+        const routeZ = i === 9 ? 8 : -8;
+        stepTo(p, startX + (2 + t * 12) * dir, routeZ, t, faceO);
+      } else if (i === 8 && parsed.outcome !== "run" && parsed.outcome !== "fumble" && !kick) {
+        stepTo(p, startX + (-4 + t * 3) * dir, 1.5, t, faceO);
+      }
+    });
+
+    defense.forEach((p, i) => {
+      const laneZ = (i - 5) * 1.15;
+      if (kick) {
+        if (i < 8) stepTo(offense[Math.min(i, 6)], startX + dir * (2 + t * 22), laneZ, t, faceO);
+        stepTo(p, THREE.MathUtils.lerp(startX - dir * 8, endX, t * 0.85), laneZ * 0.7, t, faceD);
+        return;
+      }
+      if (i <= 3) {
+        const rush = parsed.outcome === "sack" && (i === 1 || i === 2) ? t : Math.min(t, 0.45);
+        const hold = parsed.outcome === "sack" && (i === 1 || i === 2) ? 0 : 0.55;
+        stepTo(p, startX + dir * (1.3 - rush * (1.1 - hold)), (i - 1.5) * 1.5, t, faceD);
+        return;
+      }
+      if (!possessed && pass && i >= 7) {
+        const man = i % 2 === 0 ? offense[10] : offense[9];
+        const close = parsed.outcome === "incomplete" && t > 0.7 && i === (parsed.side === "left" ? 7 : 8);
+        stepTo(p, man.position.x + (close ? 0.8 * dir : 1.6 * dir), man.position.z + (close ? 0.6 : 1.4), t, faceD);
+        return;
+      }
+      if (!possessed && pass && i >= 4 && i <= 6) {
+        stepTo(p, startX - dir * (1 + t * 5), (i - 5) * 3.2, t, faceD);
+        return;
+      }
+      if (!possessed && !pass) {
+        stepTo(p, startX + dir * (2 + t * 4), laneZ, t, faceD);
+        return;
+      }
+      const tackler = i === 4 || i === 5;
+      const gap = parsed.touchdown ? 5.5 : tackler ? 1.8 : 4.2 + (i % 3) * 0.6;
+      const chase = parsed.touchdown ? Math.min(t, 0.82) : tackler ? Math.min(1, t * 1.05) : t * 0.9;
+      const tx = THREE.MathUtils.lerp(p.position.x, ballX - dir * gap, chase);
+      const tz = THREE.MathUtils.lerp(p.position.z, ballZ + laneZ * 0.25, chase);
+      stepTo(p, tx, tz, t, faceD);
+    });
+    if (parsed.outcome === "sack" && parsed.tacklers[0]) {
+      const sacker = defense[1];
+      setNum(sacker, parsed.tacklers[0].num);
+      if (t > 0.55) stepTo(sacker, offense[7].position.x + 0.9 * dir, 0.4, t, faceD);
+    }
+    const bodies = [...offense, ...defense];
+    for (let pass = 0; pass < 3; pass++) {
+      for (let a = 0; a < bodies.length; a++) {
+        for (let b = a + 1; b < bodies.length; b++) {
+          const dx = bodies[b].position.x - bodies[a].position.x;
+          const dz = bodies[b].position.z - bodies[a].position.z;
+          const dist = Math.hypot(dx, dz);
+          if (dist < 2.2) {
+            const push = (2.2 - dist) * 0.5 + 0.05;
+            const nx = dist < 0.01 ? 0 : dx / dist;
+            const nz = dist < 0.01 ? 1 : dz / dist;
+            bodies[a].position.x -= nx * push;
+            bodies[a].position.z -= nz * push;
+            bodies[b].position.x += nx * push;
+            bodies[b].position.z += nz * push;
+          }
+        }
+      }
+    }
   }
 
   function setCamera(name: CamName) {
@@ -612,6 +708,7 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
     nudgeZoom: (delta: number) => setZoom(zoom + delta),
     zoom: () => zoom,
     ballScreen,
+    defenderTravel: () => defense.map((p) => Math.hypot(p.position.x - (p.userData.snapX ?? p.position.x), p.position.z - (p.userData.snapZ ?? p.position.z))),
     render,
     resize,
     dispose: () => renderer.dispose(),
