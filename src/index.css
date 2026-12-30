@@ -1105,6 +1105,34 @@ a {
   margin-left: auto;
 }
 
+.replay-hero h1 {
+  font-size: clamp(34px, 6vw, 56px);
+  margin: 8px 0;
+}
+
+.home-picks {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.home-pick {
+  min-height: 72px;
+  text-align: left;
+  padding: 12px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(16, 11, 9, 0.45);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.home-pick strong,
+.home-pick span {
+  display: block;
+}
+
 .replay-root {
   position: fixed;
   inset: 0;
@@ -1172,14 +1200,38 @@ a {
 }
 
 .replay-bug {
-  left: 12px;
-  top: 12px;
+  left: 50%;
+  top: 10px;
+  transform: translateX(-50%);
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
+  align-items: stretch;
+  gap: 0;
+  padding: 0;
+  overflow: hidden;
+  min-width: min(520px, calc(100% - 24px));
   font-weight: 800;
-  font-size: 20px;
-  max-width: calc(100% - 24px);
+}
+
+.bug-team {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 84px;
+  padding: 8px 12px;
+  color: #fff;
+}
+
+.bug-team.tex { background: #bf5700; }
+.bug-team strong { font-size: 28px; line-height: 1; }
+.bug-mid {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 8px 14px;
+  background: #111;
+  font-size: 15px;
+  flex: 1;
 }
 
 .replay-caption {
@@ -1206,6 +1258,17 @@ a {
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
+}
+
+.replay-more { display: none; }
+
+.replay-extra {
+  display: contents;
+}
+
+.replay-main {
+  background: #bf5700 !important;
+  color: #fff !important;
 }
 
 .replay-controls button,
@@ -1485,23 +1548,31 @@ a {
     grid-template-columns: 1fr;
   }
 
+  .home-picks {
+    grid-template-columns: 1fr;
+  }
+
   .replay-caption {
     bottom: 196px;
     font-size: 16px;
   }
 
-  .replay-controls {
-    max-height: 184px;
-    overflow: auto;
-  }
+  .replay-more { display: inline-flex; }
 
-  .replay-note {
+  .replay-extra {
     display: none;
+    width: 100%;
+    gap: 6px;
+    flex-wrap: wrap;
   }
 
-  .replay-caption {
-    bottom: 228px;
-  }
+  .replay-extra.open { display: flex; }
+
+  .replay-note { display: none; }
+
+  .replay-caption { bottom: 118px; }
+
+  .replay-bug { min-width: calc(100% - 16px); }
 
   .gameday-mapgrid {
     grid-template-columns: 1fr;
