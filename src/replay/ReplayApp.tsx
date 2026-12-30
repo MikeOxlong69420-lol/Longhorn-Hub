@@ -122,6 +122,7 @@ export default function ReplayApp({ startId, onClose }: { startId?: string; onCl
           canvas.dataset.t = t.toFixed(2);
           const ball = scene.ballScreen();
           canvas.dataset.ball = ball.visible ? "1" : "0";
+          canvas.dataset.def = scene.defenderTravel().map((n) => n.toFixed(2)).join(",");
         }
       }
       scene.render();
