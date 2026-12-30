@@ -1,6 +1,6 @@
 # Dad's Texas Football Hub
 
-Standalone static site for Texas Longhorns football: news, injuries, the 2000–2026 game archive, classic games, recruiting and portal headlines, 2026–2028 depth charts, the bowl and CFP TV schedule, Pro Horns, and historical award winners.
+Standalone static site for Texas Longhorns football, men's basketball, and baseball: a large-type night-game home dashboard, news, injuries, the 2000–2026 football archive, classic games, a Top Plays TV queue, recruiting and portal headlines, 2026–2028 depth charts, the bowl and CFP TV schedule, Pro Horns, historical award winners, 2026–27 basketball, and 2027 baseball.
 
 Live site: [https://mikeoxlong69420-lol.github.io/Longhorn-Hub/](https://mikeoxlong69420-lol.github.io/Longhorn-Hub/)
 
@@ -27,8 +27,8 @@ npm run refresh
 ## Data
 
 - Historical seasons (2000–2025), classic games, depth charts, 2027 commits, TV schedule, CFP bracket, Pro Horns, and award winners live in `src/data/`.
-- Daily-changing headlines, injuries, recruiting/portal items, the 2026 schedule/record, next game, and `lastUpdated` live in `public/data/live-data.json`.
-- `scripts/refresh-data.mjs` pulls ESPN's public college football API (Texas team ID `251`) and Google News RSS. It uses no AI services. If a source fails, the script keeps the previous values for that section.
+- Daily-changing headlines, injuries, recruiting/portal items, the 2026 football schedule/record, next game, basketball/baseball records and schedules, and `lastUpdated` live in `public/data/live-data.json`.
+- `scripts/refresh-data.mjs` pulls ESPN's public college football and men's basketball APIs (Texas team ID `251`), the college baseball API (Texas team ID `126`), NCAA NET rankings, and Google News RSS. It uses no AI services. If a source fails, the script keeps the previous values for that section.
 
 ## GitHub Pages
 

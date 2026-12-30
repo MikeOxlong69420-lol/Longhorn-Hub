@@ -92,6 +92,108 @@ export interface NextGame {
   label: string;
 }
 
+export type HighlightCategory = "golden" | "longform" | "allcfb" | "texas" | "legends";
+
+export interface HighlightVideo {
+  id: string;
+  title: string;
+  source: string;
+  year: number | null;
+  duration: string;
+  durationSec: number | null;
+  categories: HighlightCategory[];
+}
+
+export interface SportGame {
+  id: string;
+  date: string;
+  datetime: string;
+  weekday: string;
+  time: string;
+  opponent: string;
+  opponentFull: string;
+  location: "H" | "A" | "N";
+  tv: string;
+  result: "W" | "L" | "T" | "UPCOMING" | "CANCELED" | "RESCHEDULED";
+  texasScore: number | null;
+  oppScore: number | null;
+  texasRank: number | null;
+  oppRank: number | null;
+  note: string;
+  venue: string;
+}
+
+export interface SportNewsItem {
+  t: string;
+  s: string;
+  d: string;
+  u: string;
+}
+
+export interface BasketballPlayer {
+  name: string;
+  pos: string;
+  jersey: string;
+  year: string;
+  height: string;
+  ppg?: string;
+  rpg?: string;
+  apg?: string;
+}
+
+export interface BasketballData {
+  seasonLabel: string;
+  record: string;
+  conferenceRecord: string;
+  secStanding: string;
+  apRank: number | null;
+  coachesRank: number | null;
+  netRank: number | null;
+  netSource: string;
+  coach: string;
+  nextGameLabel: string;
+  games: SportGame[];
+  roster: BasketballPlayer[];
+  leaders: { label: string; name: string; value: string }[];
+  news: SportNewsItem[];
+  marchMadness: {
+    seed: string;
+    region: string;
+    source: string;
+    url: string;
+    updated: string;
+    note: string;
+  } | null;
+}
+
+export interface BaseballPlayerNote {
+  name: string;
+  pos: string;
+  year: string;
+  note: string;
+}
+
+export interface BaseballData {
+  seasonLabel: string;
+  record: string;
+  coach: string;
+  nextGameLabel: string;
+  games: SportGame[];
+  news: SportNewsItem[];
+}
+
+export interface BaseballStatic {
+  coach: string;
+  seasonLabel: string;
+  lastSeason: { year: number; record: string; note: string; source: string };
+  outlook: string;
+  secNotes: string;
+  openingWeekend: string;
+  returners: BaseballPlayerNote[];
+  newcomers: BaseballPlayerNote[];
+  links: { label: string; href: string }[];
+}
+
 export interface LiveData {
   lastUpdated: string;
   lastUpdatedLabel: string;
@@ -100,6 +202,8 @@ export interface LiveData {
   news: NewsItem[];
   injuries: InjuryItem[];
   recruiting: TickerItem[];
+  basketball?: BasketballData;
+  baseball?: BaseballData;
 }
 
 export interface SchoolBrand {
