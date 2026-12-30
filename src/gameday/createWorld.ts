@@ -4,6 +4,14 @@ import { LANDMARKS } from "./landmarks";
 export type TimeOfDay = "morning" | "afternoon" | "dusk" | "night";
 export type MoveMode = "walk" | "scooter" | "jetpack";
 
+export interface Collider {
+  x: number;
+  z: number;
+  hw: number;
+  hd: number;
+  h: number;
+}
+
 export interface WorldHandles {
   scene: THREE.Scene;
   camera: THREE.PerspectiveCamera;
@@ -12,6 +20,7 @@ export interface WorldHandles {
   towerLight: THREE.PointLight;
   towerMat: THREE.MeshStandardMaterial;
   crowd: THREE.InstancedMesh;
+  colliders: Collider[];
   setTimeOfDay: (t: TimeOfDay) => void;
   setHookEm: (on: boolean) => void;
   dispose: () => void;
@@ -29,8 +38,10 @@ function box(w: number, h: number, d: number, color: number, x: number, y: numbe
   return mesh;
 }
 
-function addBuilding(scene: THREE.Scene, x: number, z: number, w: number, h: number, d: number, color: number) {
+function addBuilding(scene: THREE.Scene, colliders: Collider[], x: number, z: number, w: number, h: number, d: number, color: number) {
   scene.add(box(w, h, d, color, x, h / 2, z));
+  scene.add(box(w + 0.3, 0.4, d + 0.3, 0x6d6258, x, h + 0.1, z));
+  colliders.push({ x, z, hw: w / 2 + 0.6, hd: d / 2 + 0.6, h });
 }
 
 export function createWorld(canvas: HTMLCanvasElement, mobile: boolean): WorldHandles {
@@ -47,14 +58,16 @@ export function createWorld(canvas: HTMLCanvasElement, mobile: boolean): WorldHa
   sun.position.set(40, 80, 20);
   scene.add(hemi, sun);
 
-  const ground = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), mat(0x6f8f4e));
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(420, 420), mat(0x5f8a45));
   ground.rotation.x = -Math.PI / 2;
   scene.add(ground);
 
-  // Roads
-  scene.add(box(14, 0.08, 220, 0x4a4a4a, -78, 0.04, 40));
-  scene.add(box(12, 0.08, 180, 0x4a4a4a, 0, 0.04, 120));
-  scene.add(box(160, 0.08, 10, 0x4a4a4a, 0, 0.04, 168));
+  scene.add(box(8, 0.1, 140, 0xd8c7a4, 16, 0.05, -12));
+  scene.add(box(14, 0.08, 220, 0x3f3f3f, -78, 0.04, 40));
+  scene.add(box(12, 0.08, 180, 0x3f3f3f, 0, 0.04, 120));
+  scene.add(box(160, 0.08, 10, 0x3f3f3f, 0, 0.04, 168));
+
+  const colliders: Collider[] = [];
 
   // Stadium bowl
   const bowl = new THREE.Mesh(new THREE.CylinderGeometry(34, 38, 10, 28, 1, true), mat(0x8a8178));
@@ -86,6 +99,7 @@ export function createWorld(canvas: HTMLCanvasElement, mobile: boolean): WorldHa
   const tower = new THREE.Mesh(new THREE.BoxGeometry(8, 36, 8), towerMat);
   tower.position.set(0, 18, 8);
   scene.add(tower);
+  colliders.push({ x: 0, z: 8, hw: 4.8, hd: 4.8, h: 36 });
   scene.add(box(10, 3, 10, 0xc4b08a, 0, 37.5, 8));
   const clock = new THREE.Mesh(new THREE.CircleGeometry(1.5, 16), mat(0xf6efe8));
   clock.position.set(0, 30, 12.05);
@@ -95,15 +109,15 @@ export function createWorld(canvas: HTMLCanvasElement, mobile: boolean): WorldHa
   scene.add(towerLight);
 
   // Campus buildings
-  addBuilding(scene, 28, 18, 16, 10, 12, 0xcfc3b0);
-  addBuilding(scene, -26, 22, 14, 9, 12, 0xc2b39a);
-  addBuilding(scene, 36, 48, 12, 8, 10, 0xb9aa96);
-  addBuilding(scene, 42, 8, 14, 7, 12, 0xd2c4ae);
-  addBuilding(scene, -86, 8, 8, 5, 8, 0x8b3e00);
-  addBuilding(scene, 58, 36, 12, 6, 10, 0x7a5a32);
-  addBuilding(scene, 0, 118, 22, 16, 16, 0xc9a27a);
-  addBuilding(scene, -10, 158, 10, 12, 10, 0xb08968);
-  addBuilding(scene, 18, 168, 28, 7, 8, 0x6d6258);
+  addBuilding(scene, colliders, 28, 18, 16, 10, 12, 0xc4b49a);
+  addBuilding(scene, colliders, -26, 22, 14, 9, 12, 0xb7a48c);
+  addBuilding(scene, colliders, 36, 48, 12, 8, 10, 0xa89884);
+  addBuilding(scene, colliders, 42, 8, 14, 7, 12, 0xcbbba4);
+  addBuilding(scene, colliders, -86, 8, 8, 5, 8, 0x8b3e00);
+  addBuilding(scene, colliders, 58, 36, 12, 6, 10, 0x7a5a32);
+  addBuilding(scene, colliders, 0, 118, 22, 16, 16, 0xc9a27a);
+  addBuilding(scene, colliders, -10, 158, 10, 12, 10, 0xb08968);
+  addBuilding(scene, colliders, 18, 168, 28, 7, 8, 0x6d6258);
 
   // Fountain
   const fountain = new THREE.Mesh(new THREE.CylinderGeometry(3.2, 3.6, 1.1, 16), mat(0x8aa0b5));
@@ -112,7 +126,7 @@ export function createWorld(canvas: HTMLCanvasElement, mobile: boolean): WorldHa
 
   // Skyline blocks
   for (let i = 0; i < 10; i++) {
-    addBuilding(scene, -50 + i * 11, -150, 7, 10 + (i % 4) * 4, 7, 0x6d7c8a);
+    addBuilding(scene, colliders, -50 + i * 11, -150, 7, 10 + (i % 4) * 4, 7, 0x6d7c8a);
   }
 
   // Landmark markers
@@ -140,7 +154,7 @@ export function createWorld(canvas: HTMLCanvasElement, mobile: boolean): WorldHa
   armR.position.x = 0.75;
   armR.name = "armR";
   avatar.add(body, legs, head, hatBrim, hatTop, armL, armR);
-  avatar.position.set(0, 0, 36);
+  avatar.position.set(16, 0, 58);
   scene.add(avatar);
 
   const sky = {
@@ -179,5 +193,5 @@ export function createWorld(canvas: HTMLCanvasElement, mobile: boolean): WorldHa
     });
   }
 
-  return { scene, camera, renderer, avatar, towerLight, towerMat, crowd, setTimeOfDay, setHookEm, dispose };
+  return { scene, camera, renderer, avatar, towerLight, towerMat, crowd, colliders, setTimeOfDay, setHookEm, dispose };
 }
