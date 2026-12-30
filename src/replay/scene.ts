@@ -1,6 +1,6 @@
 import * as THREE from "three";
 import type { ReplayGame, ReplayPlay, ReplayTeam } from "./types";
-import { dirOf } from "./types";
+import type { ParsedPlay } from "./parse";
 
 export type CamName = "broadcast" | "stands" | "endzone" | "overhead";
 
@@ -146,7 +146,11 @@ export interface ReplayScene {
   renderer: THREE.WebGLRenderer;
   camera: THREE.PerspectiveCamera;
   setCamera: (name: CamName) => void;
-  showPlay: (play: ReplayPlay, game: ReplayGame, t: number) => void;
+  showPlay: (play: ReplayPlay, parsed: ParsedPlay, game: ReplayGame, phase: "lineup" | "action" | "hold", u: number) => void;
+  setZoom: (zoom: number) => void;
+  nudgeZoom: (delta: number) => void;
+  zoom: () => number;
+  ballScreen: () => { x: number; y: number; visible: boolean };
   render: () => void;
   resize: () => void;
   dispose: () => void;
@@ -155,7 +159,7 @@ export interface ReplayScene {
 export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, mobile: boolean): ReplayScene {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x87b4d4);
-  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 400);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 500);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -284,9 +288,39 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
     scene.add(p);
   }
 
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshStandardMaterial({ color: 0x7a3e1d }));
-  ball.scale.set(1.3, 0.8, 0.8);
+  const ball = new THREE.Mesh(
+    new THREE.SphereGeometry(0.95, 12, 10),
+    new THREE.MeshStandardMaterial({ color: 0xc4622d, emissive: 0x5a2208, roughness: 0.45 }),
+  );
+  ball.scale.set(1.35, 0.9, 0.9);
   scene.add(ball);
+  const ballRing = new THREE.Mesh(
+    new THREE.TorusGeometry(1.05, 0.08, 8, 20),
+    new THREE.MeshBasicMaterial({ color: 0xfff4d2 }),
+  );
+  ballRing.rotation.x = Math.PI / 2;
+  scene.add(ballRing);
+
+  const los = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 53.3), new THREE.MeshBasicMaterial({ color: 0x3aa0ff }));
+  los.rotation.x = -Math.PI / 2;
+  los.position.y = 0.04;
+  scene.add(los);
+  const fdLine = new THREE.Mesh(new THREE.PlaneGeometry(0.28, 53.3), new THREE.MeshBasicMaterial({ color: 0xffe14a }));
+  fdLine.rotation.x = -Math.PI / 2;
+  fdLine.position.y = 0.05;
+  scene.add(fdLine);
+  const arrow = new THREE.Mesh(new THREE.ConeGeometry(0.7, 2.2, 8), new THREE.MeshBasicMaterial({ color: 0xfff4d2 }));
+  arrow.rotation.z = -Math.PI / 2;
+  scene.add(arrow);
+
+  const tagCanvas = document.createElement("canvas");
+  tagCanvas.width = 256;
+  tagCanvas.height = 64;
+  const tagTex = new THREE.CanvasTexture(tagCanvas);
+  const tag = new THREE.Sprite(new THREE.SpriteMaterial({ map: tagTex, transparent: true, depthTest: false }));
+  tag.scale.set(6.4, 1.6, 1);
+  scene.add(tag);
+  let tagText = "";
 
   const sparks: THREE.Mesh[] = [];
   for (let i = 0; i < (mobile ? 12 : 28); i++) {
@@ -297,9 +331,12 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   }
 
   let cam: CamName = "broadcast";
+  let zoom = 1;
+  let pull = 1;
   const focus = new THREE.Vector3();
-  const camPos = new THREE.Vector3(0, 28, 34);
+  const camPos = new THREE.Vector3(0, 16, 22);
   const look = new THREE.Vector3();
+  const ballNdc = new THREE.Vector3();
 
   function dress(group: THREE.Group, team: ReplayTeam) {
     (group.userData.jersey as THREE.MeshStandardMaterial).color = hex(team.color);
@@ -311,140 +348,249 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
     return yard - 50;
   }
 
-  function showPlay(play: ReplayPlay, gameNow: ReplayGame, t: number) {
+  function setNum(group: THREE.Group, num: string) {
+    const mesh = group.children.find((c) => (c as THREE.Mesh).isMesh && ((c as THREE.Mesh).material as THREE.MeshBasicMaterial)?.map) as THREE.Mesh | undefined;
+    if (!mesh || !num || group.userData.num === num) return;
+    const mat = mesh.material as THREE.MeshBasicMaterial;
+    mat.map?.dispose();
+    mat.map = numberTex(num, "#ffffff");
+    mat.needsUpdate = true;
+    group.userData.num = num;
+  }
+
+  function lane(side: ParsedPlay["side"], dir: number) {
+    if (side === "left") return dir * 7;
+    if (side === "right") return -dir * 7;
+    return 0;
+  }
+
+  function holdBall(x: number, y: number, z: number) {
+    ball.position.set(x, y, z);
+    ballRing.position.set(x, 0.08, z);
+  }
+
+  function showTag(text: string, x: number, z: number) {
+    if (text !== tagText) {
+      const g = tagCanvas.getContext("2d")!;
+      g.clearRect(0, 0, 256, 64);
+      g.fillStyle = "rgba(8,8,8,0.78)";
+      g.fillRect(0, 0, 256, 64);
+      g.fillStyle = "#fff";
+      g.font = "bold 36px sans-serif";
+      g.textAlign = "center";
+      g.fillText(text, 128, 44);
+      tagTex.needsUpdate = true;
+      tagText = text;
+    }
+    tag.visible = !!text;
+    tag.position.set(x, 4.3, z);
+  }
+
+  function showPlay(play: ReplayPlay, parsed: ParsedPlay, gameNow: ReplayGame, phase: "lineup" | "action" | "hold", u: number) {
     const offTeam = play.off === gameNow.home.id ? gameNow.home : gameNow.away;
     const defTeam = offTeam.id === gameNow.home.id ? gameNow.away : gameNow.home;
     offense.forEach((p) => dress(p, offTeam));
     defense.forEach((p) => dress(p, defTeam));
-    const dir = dirOf(play);
-    const startX = yardToX(play.sy);
-    const endX = yardToX(play.ey);
-    const kind = play.t.toLowerCase();
-    const u = Math.min(1, Math.max(0, t));
+    const dir = parsed.dir;
+    const startX = yardToX(parsed.start);
+    const endX = yardToX(parsed.end);
+    const catchX = yardToX(parsed.catchAt ?? parsed.end);
+    const t = phase === "lineup" ? 0 : phase === "hold" ? 1 : Math.min(1, Math.max(0, u));
     const oForm = [[0, 0], [-1.1, -1.1], [-1.1, 1.1], [-1.1, -2.6], [-1.1, 2.6], [-1.1, -4.2], [-1.1, 4.2], [-3.4, 0], [-5.4, 0], [-4.6, -7.2], [-4.6, 7.2]];
     const dForm = [[1.3, -1.6], [1.3, 0], [1.3, 1.6], [1.3, -3.4], [2.4, -5.4], [2.4, 5.4], [3.2, 0], [6.2, -8], [6.2, 8], [8.2, -3], [8.2, 3]];
+    const kick = parsed.outcome === "kickoff" || parsed.outcome === "punt" || parsed.outcome === "touchback" || parsed.outcome === "fg_good" || parsed.outcome === "fg_miss";
 
     offense.forEach((p, i) => {
       p.position.set(startX + oForm[i][0] * dir, 0, oForm[i][1]);
       p.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
-      pose(p, u, i < 7 ? "block" : "idle");
+      pose(p, t, "idle");
     });
     defense.forEach((p, i) => {
       p.position.set(startX + dForm[i][0] * dir, 0, dForm[i][1]);
       p.rotation.y = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
-      pose(p, u, "idle");
+      pose(p, t, "idle");
     });
     refs[0].position.set(startX - 5 * dir, 0, 9);
     refs[1].position.set(startX + 7 * dir, 0, -11);
 
     const qb = offense[7];
     const rb = offense[8];
-    const wr = offense[10];
+    const wrL = offense[9];
+    const wrR = offense[10];
+    const wr = parsed.side === "left" ? wrL : wrR;
+    if (parsed.passer?.num) setNum(qb, parsed.passer.num);
+    if (parsed.carrier?.num) setNum(parsed.outcome === "run" || parsed.outcome === "fumble" ? rb : wr, parsed.carrier.num);
+    if (parsed.tacklers[0]?.num) setNum(defense[2], parsed.tacklers[0].num);
+
+    los.position.x = startX;
+    const downYards = /goal/i.test(play.dn) ? Math.abs((dir === 1 ? 100 : 0) - parsed.start) : Number((play.dn.match(/&\s*(\d+)/) || [])[1] || 10);
+    fdLine.position.x = yardToX(parsed.start + dir * downYards);
+    fdLine.visible = !parsed.card && !kick;
+    los.visible = !parsed.card;
+    arrow.position.set(startX + dir * 3.2, 0.4, -16);
+    arrow.rotation.z = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+    arrow.visible = !parsed.card;
+
+    let carrier = qb;
     let ballX = startX;
     let ballZ = 0;
-    let ballY = 0.35;
-    const progress = THREE.MathUtils.lerp(startX, endX, u);
+    let ballY = 1.15;
+    const zLane = lane(parsed.side, dir);
+    pull = kick || Math.abs(parsed.end - parsed.start) >= 20 ? 1.35 : 1;
 
-    if (kind.includes("kickoff") || kind.includes("punt")) {
-      ballX = progress;
-      ballY = 0.4 + Math.sin(u * Math.PI) * 9;
-    } else if (kind.includes("field goal") || kind.includes("extra point")) {
-      ballX = THREE.MathUtils.lerp(startX - 7 * dir, dir > 0 ? 60 : -60, u);
-      ballY = 0.4 + Math.sin(u * Math.PI) * 7;
-    } else if (kind.includes("incomplete")) {
-      qb.position.x = startX - 3.2 * dir;
-      pose(qb, u, u < 0.4 ? "throw" : "idle");
-      wr.position.set(THREE.MathUtils.lerp(startX + 2 * dir, startX + 14 * dir, u), 0, 7);
-      pose(wr, u, "run");
-      ballX = THREE.MathUtils.lerp(qb.position.x, wr.position.x, u);
-      ballZ = THREE.MathUtils.lerp(0, 7, u);
-      ballY = 0.5 + Math.sin(u * Math.PI) * 3.4;
-      if (u > 0.88) ballY = 0.25;
-    } else if (kind.includes("interception")) {
-      qb.position.x = startX - 3 * dir;
-      pose(qb, u, "throw");
-      const pick = defense[8];
-      ballX = THREE.MathUtils.lerp(startX, pick.position.x, Math.min(1, u * 1.3));
-      ballZ = THREE.MathUtils.lerp(0, pick.position.z, Math.min(1, u * 1.3));
-      ballY = 0.6 + Math.sin(Math.min(1, u * 1.3) * Math.PI) * 3;
-      if (u > 0.65) {
-        pick.position.x += (u - 0.65) * 10 * -dir;
-        pose(pick, u, "run");
-      }
-    } else if (kind.includes("sack")) {
-      qb.position.x = THREE.MathUtils.lerp(startX, startX - 5 * dir, u);
-      defense[1].position.x = THREE.MathUtils.lerp(startX + 2 * dir, qb.position.x, u);
-      pose(defense[1], u, "run");
-      ballX = qb.position.x;
-      ballY = 0.9;
-    } else if (kind.includes("pass") || kind.includes("reception") || kind.includes("touchdown") && kind.includes("pass")) {
-      qb.position.x = startX - 3.2 * dir;
-      pose(qb, u, u < 0.35 ? "throw" : "idle");
-      wr.position.set(u < 0.4 ? startX + 8 * dir : progress, 0, THREE.MathUtils.lerp(7, 3, u));
-      pose(wr, u, u < 0.4 ? "run" : "catch");
-      if (u < 0.4) {
-        ballX = THREE.MathUtils.lerp(qb.position.x, wr.position.x, u / 0.4);
-        ballZ = THREE.MathUtils.lerp(0, wr.position.z, u / 0.4);
-        ballY = 0.6 + Math.sin((u / 0.4) * Math.PI) * 3.6;
-      } else {
-        ballX = wr.position.x;
-        ballZ = wr.position.z;
-        ballY = 1.15;
-      }
-    } else if (kind.includes("fumble")) {
-      rb.position.x = progress;
-      pose(rb, u, "run");
-      ballX = rb.position.x + Math.sin(u * 14) * 0.7;
-      ballY = 0.35 + Math.abs(Math.sin(u * 12)) * 0.7;
-    } else {
-      rb.position.x = THREE.MathUtils.lerp(startX - 4.5 * dir, endX, u);
-      pose(rb, u, "run");
-      defense[2].position.x = THREE.MathUtils.lerp(startX + 2 * dir, endX + dir, u);
-      pose(defense[2], u, u > 0.75 ? "block" : "run");
-      offense.slice(0, 7).forEach((p) => {
-        p.position.x += Math.min(u, 0.7) * 1.4 * dir;
-        pose(p, u, "block");
-      });
-      ballX = rb.position.x;
-      ballZ = 0.15;
-      ballY = 1.05;
+    if (parsed.card) {
+      holdBall(startX, 0.8, 0);
+      showTag("", startX, 0);
+      focus.lerp(new THREE.Vector3(startX, 0, 0), 0.08);
+      sparks.forEach((s) => { s.visible = false; });
+      return;
     }
 
-    if (play.sc && u > 0.8) {
-      const star = kind.includes("pass") ? wr : rb;
-      pose(star, u, "celebrate");
-      star.position.y = Math.abs(Math.sin(u * 16)) * 0.25;
+    if (kick) {
+      const kicker = offense[8];
+      const recv = defense[8];
+      carrier = t < 0.18 ? kicker : t < 0.72 ? kicker : recv;
+      if (t < 0.18) {
+        kicker.position.x = startX - 8 * dir;
+        holdBall(kicker.position.x + 0.4 * dir, 1.2, 0);
+        pose(kicker, t, "idle");
+      } else if (t < 0.72) {
+        const k = (t - 0.18) / 0.54;
+        const land = parsed.outcome === "touchback" ? yardToX(dir === 1 ? 100 : 0) : catchX;
+        ballX = THREE.MathUtils.lerp(startX - 7 * dir, land, k);
+        ballY = 1.1 + Math.sin(k * Math.PI) * 8;
+        holdBall(ballX, ballY, 0);
+        recv.position.set(land, 0, 0);
+        pose(kicker, t, "throw");
+      } else {
+        const k = (t - 0.72) / 0.28;
+        recv.position.set(THREE.MathUtils.lerp(catchX, endX, parsed.outcome === "kickoff" || parsed.outcome === "punt" ? k : 1), 0, 0);
+        pose(recv, t, parsed.outcome === "touchback" || parsed.outcome === "fg_good" || parsed.outcome === "fg_miss" ? "idle" : "run");
+        carrier = recv;
+        holdBall(recv.position.x, 1.2, 0);
+      }
+    } else if (parsed.outcome === "pass" || parsed.outcome === "incomplete") {
+      const drop = Math.min(1, t / 0.22);
+      qb.position.x = startX - (3.2 + drop * 2.2) * dir;
+      wr.position.set(THREE.MathUtils.lerp(startX + 1.5 * dir, catchX, Math.min(1, t / 0.55)), 0, zLane || 7);
+      pose(wr, t, "run");
+      if (t < 0.28) {
+        pose(qb, t, "idle");
+        carrier = qb;
+        holdBall(qb.position.x + 0.35 * dir, 1.25, 0);
+      } else if (t < 0.58) {
+        pose(qb, t, "throw");
+        const k = (t - 0.28) / 0.3;
+        ballX = THREE.MathUtils.lerp(qb.position.x, wr.position.x, k);
+        ballZ = THREE.MathUtils.lerp(0, wr.position.z, k);
+        ballY = 1.3 + Math.sin(k * Math.PI) * (parsed.depth === "deep" ? 5.2 : 3.4);
+        holdBall(ballX, ballY, ballZ);
+        carrier = wr;
+      } else if (parsed.outcome === "incomplete") {
+        wr.position.set(catchX, 0, zLane || 7);
+        pose(wr, t, "idle");
+        holdBall(catchX, 0.7, zLane || 7);
+        carrier = wr;
+      } else {
+        const k = (t - 0.58) / 0.42;
+        wr.position.set(THREE.MathUtils.lerp(catchX, endX, k), 0, THREE.MathUtils.lerp(zLane || 7, parsed.outOfBounds ? 18 : 2, k));
+        pose(wr, t, "run");
+        carrier = wr;
+        holdBall(wr.position.x + 0.3 * dir, 1.25, wr.position.z);
+        defense[2].position.set(wr.position.x + 1.1 * dir, 0, wr.position.z);
+        pose(defense[2], t, "run");
+      }
+    } else if (parsed.outcome === "sack") {
+      const drop = Math.min(1, t / 0.35);
+      qb.position.x = startX - 3.2 * dir - drop * Math.abs(parsed.end - parsed.start) * dir;
+      if (t > 0.45) qb.position.x = THREE.MathUtils.lerp(startX - 4 * dir, endX, (t - 0.45) / 0.55);
+      defense[1].position.x = THREE.MathUtils.lerp(startX + 2 * dir, qb.position.x, Math.min(1, t / 0.7));
+      pose(defense[1], t, "run");
+      pose(qb, t, t > 0.75 ? "idle" : "run");
+      carrier = qb;
+      holdBall(qb.position.x, t > 0.8 ? 0.7 : 1.2, 0);
+    } else if (parsed.outcome === "fumble") {
+      rb.position.set(THREE.MathUtils.lerp(startX, catchX || endX, Math.min(1, t / 0.45)), 0, 0);
+      pose(rb, t, "run");
+      if (t < 0.5) {
+        carrier = rb;
+        holdBall(rb.position.x + 0.3 * dir, 1.2, 0);
+      } else {
+        const rec = parsed.turnover ? defense[3] : offense[6];
+        rec.position.set(THREE.MathUtils.lerp(catchX || endX, endX, (t - 0.5) / 0.5), 0, 1.2);
+        pose(rec, t, "run");
+        carrier = rec;
+        holdBall(rec.position.x, 1.15, rec.position.z);
+      }
+    } else {
+      const runner = parsed.keeper ? qb : rb;
+      if (t < 0.16) {
+        qb.position.x = startX - 2.4 * dir;
+        holdBall(qb.position.x, 1.2, 0);
+        carrier = qb;
+      } else {
+        const k = (t - 0.16) / 0.84;
+        runner.position.set(THREE.MathUtils.lerp(startX - 1.2 * dir, endX, k), 0, zLane * Math.sin(Math.min(1, k * 1.4)));
+        pose(runner, t, "run");
+        carrier = runner;
+        holdBall(runner.position.x + 0.35 * dir, 1.25, runner.position.z);
+        defense[2].position.set(THREE.MathUtils.lerp(startX + 2 * dir, endX + 0.8 * dir, k), 0, runner.position.z);
+        pose(defense[2], t, k > 0.82 ? "block" : "run");
+        offense.slice(0, 7).forEach((p) => {
+          p.position.x += Math.min(k, 0.7) * 1.6 * dir;
+          pose(p, t, "block");
+        });
+        defense.forEach((p, i) => {
+          if (i !== 2) p.position.x += Math.min(k, 0.8) * 1.1 * dir;
+        });
+      }
+    }
+
+    if (phase === "hold" && parsed.touchdown) {
+      pose(carrier, t, "celebrate");
       sparks.forEach((s, i) => {
         s.visible = true;
         const a = (i / sparks.length) * Math.PI * 2;
-        const r = (u - 0.8) * 18;
-        s.position.set(endX + Math.cos(a) * r, 2 + Math.sin(a * 2) * r * 0.6, Math.sin(a) * r);
+        s.position.set(endX + Math.cos(a) * 4, 2.2, Math.sin(a) * 4);
       });
-    } else {
-      sparks.forEach((s) => {
-        s.visible = false;
-      });
-    }
+    } else sparks.forEach((s) => { s.visible = false; });
 
-    ball.position.set(ballX, ballY, ballZ);
-    focus.set(THREE.MathUtils.lerp(focus.x || ballX, ballX, 0.18), 0, THREE.MathUtils.lerp(focus.z, ballZ, 0.12));
+    const label = parsed.carrier?.last || parsed.passer?.last || "";
+    showTag(label ? `${parsed.carrier?.num || parsed.passer?.num || ""} ${label}`.trim() : "", ball.position.x, ball.position.z);
+    const target = new THREE.Vector3(ball.position.x, 0, ball.position.z);
+    if (phase === "lineup" && focus.distanceTo(target) > 12) focus.copy(target);
+    else focus.lerp(target, phase === "lineup" ? 0.22 : 0.32);
   }
 
   function setCamera(name: CamName) {
     cam = name;
   }
 
+  function setZoom(next: number) {
+    zoom = Math.max(0.7, Math.min(2.3, next));
+  }
+
   function render() {
+    const wide = camera.aspect < 0.8 ? 1.25 : 1;
+    const dist = zoom * pull * wide;
     const want = new THREE.Vector3();
-    if (cam === "overhead") want.set(focus.x, 52, 0.1);
-    else if (cam === "endzone") want.set(focus.x - 26, 12, 1);
-    else if (cam === "stands") want.set(focus.x - 2, 16, 26);
-    else want.set(focus.x - 6, 22, 24);
-    camPos.lerp(want, 0.22);
-    look.lerp(new THREE.Vector3(focus.x, 0.5, -4), 0.25);
+    if (cam === "overhead") want.set(focus.x, 58 * dist, 0.1);
+    else if (cam === "endzone") want.set(focus.x - 30 * dist, 14 * dist, 1);
+    else if (cam === "stands") want.set(focus.x - 2, 18 * dist, 32 * dist);
+    else want.set(focus.x - 4, 16 * dist, 22 * dist);
+    if (zoom >= 2.15) want.set(0, 58, 20);
+    want.z = Math.min(want.z, 26);
+    camPos.lerp(want, 0.16);
+    look.lerp(new THREE.Vector3(zoom <= 0.58 ? 0 : focus.x, 0.6, focus.z), 0.2);
     camera.position.copy(camPos);
+    camera.up.set(0, 1, 0);
     camera.lookAt(look);
     renderer.render(scene, camera);
+  }
+
+  function ballScreen() {
+    ballNdc.copy(ball.position).project(camera);
+    return { x: ballNdc.x, y: ballNdc.y, visible: ballNdc.z < 1 && Math.abs(ballNdc.x) < 1.05 && Math.abs(ballNdc.y) < 1.05 };
   }
 
   function resize() {
@@ -457,5 +603,17 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   }
 
   resize();
-  return { renderer, camera, setCamera, showPlay, render, resize, dispose: () => renderer.dispose() };
+  return {
+    renderer,
+    camera,
+    setCamera,
+    showPlay,
+    setZoom,
+    nudgeZoom: (delta: number) => setZoom(zoom + delta),
+    zoom: () => zoom,
+    ballScreen,
+    render,
+    resize,
+    dispose: () => renderer.dispose(),
+  };
 }
