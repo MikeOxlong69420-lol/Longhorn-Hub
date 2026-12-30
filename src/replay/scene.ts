@@ -64,14 +64,14 @@ function fieldTexture(homeAbbr: string, awayAbbr: string, homeEndAtZero: boolean
 
 function person(color: THREE.Color, pants: number) {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(0.7, 0.9, 0.45), new THREE.MeshStandardMaterial({ color }));
-  body.position.y = 1.15;
-  const legs = new THREE.Mesh(new THREE.BoxGeometry(0.55, 0.7, 0.4), new THREE.MeshStandardMaterial({ color: pants }));
-  legs.position.y = 0.4;
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.38, 0.42), new THREE.MeshStandardMaterial({ color: 0xf0d2b0 }));
-  head.position.y = 1.78;
-  const helm = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.22, 0.5), new THREE.MeshStandardMaterial({ color: 0xf4f1ea }));
-  helm.position.y = 2.02;
+  const body = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.55, 0.9), new THREE.MeshStandardMaterial({ color }));
+  body.position.y = 1.9;
+  const legs = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.15, 0.75), new THREE.MeshStandardMaterial({ color: pants }));
+  legs.position.y = 0.6;
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.68, 0.78), new THREE.MeshStandardMaterial({ color: 0xf0d2b0 }));
+  head.position.y = 3.05;
+  const helm = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.4, 0.92), new THREE.MeshStandardMaterial({ color: 0xf7f4ee }));
+  helm.position.y = 3.5;
   g.add(body, legs, head, helm);
   return g;
 }
@@ -90,7 +90,7 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x8eb6d4);
   scene.fog = new THREE.Fog(0x8eb6d4, 90, 180);
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 300);
+  const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 300);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.2 : 1.6));
 
@@ -107,16 +107,23 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   field.rotation.x = -Math.PI / 2;
   scene.add(field);
 
-  const standMat = new THREE.MeshStandardMaterial({ color: 0x8d8680 });
-  for (const z of [-34, 34]) {
-    const stand = new THREE.Mesh(new THREE.BoxGeometry(128, 10, 12), standMat);
-    stand.position.set(0, 5, z);
-    scene.add(stand);
+  const standMat = new THREE.MeshStandardMaterial({ color: 0x8a3d12 });
+  for (const z of [-36, 36]) {
+    const lower = new THREE.Mesh(new THREE.BoxGeometry(132, 10, 16), standMat);
+    lower.position.set(0, 5, z);
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(132, 14, 14), standMat);
+    upper.position.set(0, 16, z + Math.sign(z) * 9);
+    scene.add(lower, upper);
+  }
+  for (const x of [-68, 68]) {
+    const end = new THREE.Mesh(new THREE.BoxGeometry(12, 12, 70), standMat);
+    end.position.set(x, 6, 0);
+    scene.add(end);
   }
 
-  const crowdN = mobile ? 900 : 2200;
+  const crowdN = mobile ? 2200 : 5200;
   const crowd = new THREE.InstancedMesh(
-    new THREE.BoxGeometry(0.45, 0.7, 0.35),
+    new THREE.BoxGeometry(0.85, 1.05, 0.55),
     new THREE.MeshStandardMaterial({ color: 0xbf5700 }),
     crowdN,
   );
@@ -124,12 +131,19 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   const opp = hex(game.away.color);
   for (let i = 0; i < crowdN; i++) {
     const side = i % 2 === 0 ? -1 : 1;
-    dummy.position.set(-58 + (i % 90) * 1.3, 8.2 + ((i / 90) % 5) * 0.85, side * (30 + ((i / 7) % 4)));
+    const row = Math.floor(i / 140) % 12;
+    dummy.position.set(-64 + (i % 140) * 0.92, 8.2 + row * 1.15, side * (30.2 + row * 0.95));
     dummy.updateMatrix();
     crowd.setMatrixAt(i, dummy.matrix);
-    crowd.setColorAt(i, i % 9 === 0 ? new THREE.Color(0xf4efe8) : i % 5 === 0 ? opp : new THREE.Color(0xbf5700));
+    crowd.setColorAt(i, i % 13 === 0 ? new THREE.Color(0xf4efe8) : i % 7 === 0 ? opp : new THREE.Color(0xbf5700));
   }
   scene.add(crowd);
+
+  for (let i = 0; i < (mobile ? 8 : 16); i++) {
+    const bench = person(hex(i < 8 ? game.home.color : game.away.color), 0xf4f1ea);
+    bench.position.set(-20 + i * 2.4, 0, i < 8 ? -28.5 : 28.5);
+    scene.add(bench);
+  }
 
   const post = new THREE.MeshStandardMaterial({ color: 0xf2c14e });
   for (const x of [-60, 60]) {
@@ -270,11 +284,11 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   }
 
   function render() {
-    if (cam === "overhead") camera.position.set(focus.x, 62, 0.1);
-    else if (cam === "endzone") camera.position.set(focus.x - 28, 12, 0);
-    else if (cam === "stands") camera.position.set(focus.x - 6, 18, 32);
-    else camera.position.set(focus.x - 8, 16, 28);
-    camera.lookAt(focus.x + 4, 1, 0);
+    if (cam === "overhead") camera.position.set(focus.x, 58, 0.1);
+    else if (cam === "endzone") camera.position.set(focus.x - 22, 14, 2);
+    else if (cam === "stands") camera.position.set(focus.x - 2, 20, 24);
+    else camera.position.set(focus.x - 8, 16, 18);
+    camera.lookAt(focus.x + 12, 1, -10);
     renderer.render(scene, camera);
   }
 

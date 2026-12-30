@@ -54,6 +54,50 @@ export default function ReplayApp({ startId, onClose }: { startId?: string; onCl
   }, [startId]);
 
   useEffect(() => {
+    if (!game || game.status === "STATUS_FINAL") return;
+    const id = window.setInterval(async () => {
+      try {
+        const res = await fetch(
+          `https://site.api.espn.com/apis/site/v2/sports/football/college-football/summary?event=${game.id}`,
+        );
+        if (!res.ok) return;
+        const summary = await res.json();
+        const drives = summary.drives?.previous || [];
+        const plays = [];
+        for (const d of drives) {
+          for (const p of d.plays || []) {
+            const start = p.start || {};
+            const end = p.end || {};
+            plays.push({
+              t: p.type?.text || "Play",
+              x: p.text || "",
+              q: p.period?.number || 1,
+              c: p.clock?.displayValue || "",
+              y: Number(p.statYardage || 0),
+              sc: !!p.scoringPlay,
+              to: !!p.isTurnover,
+              pen: !!p.isPenalty,
+              off: String(start.team?.id || ""),
+              sy: Number(start.yardLine ?? 50),
+              ey: Number(end.yardLine ?? start.yardLine ?? 50),
+              sd: Number(start.yardsToEndzone ?? 50),
+              ed: Number(end.yardsToEndzone ?? 50),
+              dn: start.shortDownDistanceText || "",
+              spot: end.possessionText || start.possessionText || "",
+              as: Number(p.awayScore || 0),
+              hs: Number(p.homeScore || 0),
+            });
+          }
+        }
+        if (plays.length > game.plays.length) setGame({ ...game, plays, status: summary.header?.competitions?.[0]?.status?.type?.name || game.status });
+      } catch {
+        /* live feed can wait */
+      }
+    }, 20000);
+    return () => window.clearInterval(id);
+  }, [game]);
+
+  useEffect(() => {
     if (!game || !canvasRef.current) return;
     const mobile = window.innerWidth < 820;
     const scene = createReplayScene(canvasRef.current, game, mobile);

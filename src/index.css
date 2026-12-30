@@ -1178,7 +1178,8 @@ a {
   flex-wrap: wrap;
   gap: 10px;
   font-weight: 800;
-  font-size: 18px;
+  font-size: 20px;
+  max-width: calc(100% - 24px);
 }
 
 .replay-caption {
@@ -1485,8 +1486,21 @@ a {
   }
 
   .replay-caption {
-    bottom: 132px;
+    bottom: 196px;
     font-size: 16px;
+  }
+
+  .replay-controls {
+    max-height: 184px;
+    overflow: auto;
+  }
+
+  .replay-note {
+    display: none;
+  }
+
+  .replay-caption {
+    bottom: 228px;
   }
 
   .gameday-mapgrid {
