@@ -40,16 +40,18 @@ function fieldTexture(homeAbbr: string, awayAbbr: string, awayColor: string) {
   g.lineWidth = 3;
   for (let yard = 0; yard <= 100; yard++) {
     const x = ((yard + 10) / 120) * c.width;
-    g.lineWidth = yard % 5 === 0 ? 4 : 2;
-    g.beginPath();
-    g.moveTo(x, 0);
-    g.lineTo(x, c.height);
-    g.stroke();
-    if (yard % 5 !== 0) {
-      for (const hy of [c.height * 0.38, c.height * 0.62]) {
+    if (yard % 5 === 0) {
+      g.lineWidth = 5;
+      g.beginPath();
+      g.moveTo(x, 0);
+      g.lineTo(x, c.height);
+      g.stroke();
+    } else {
+      g.lineWidth = 3;
+      for (const hy of [c.height * 0.36, c.height * 0.64]) {
         g.beginPath();
-        g.moveTo(x, hy - 8);
-        g.lineTo(x, hy + 8);
+        g.moveTo(x, hy - 7);
+        g.lineTo(x, hy + 7);
         g.stroke();
       }
     }
@@ -111,9 +113,11 @@ function person(jersey: THREE.Color, pants: THREE.Color, helmet: THREE.Color, nu
   head.position.y = 1.54;
   const helm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.28, 0.4), hMat);
   helm.position.y = 1.68;
-  const numMesh = new THREE.Sprite(new THREE.SpriteMaterial({ map: numberTex(num, "#ffffff"), depthTest: false }));
-  numMesh.scale.set(0.7, 0.7, 1);
-  numMesh.position.set(0, 1.18, 0.2);
+  const numMesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.28, 0.28),
+    new THREE.MeshBasicMaterial({ map: numberTex(num, "#ffffff"), transparent: true }),
+  );
+  numMesh.position.set(0, 1.14, 0.17);
   g.add(torso, hips, legL, legR, armL, armR, head, helm, numMesh);
   g.scale.setScalar(1.55);
   g.userData.jersey = jMat;
@@ -153,7 +157,7 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   scene.background = new THREE.Color(0x87b4d4);
   const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: "high-performance" });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.15 : 1.5));
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
 
   scene.add(new THREE.HemisphereLight(0xfff6e8, 0x3d5a32, 0.95));
@@ -432,12 +436,14 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   }
 
   function resize() {
-    const w = canvas.clientWidth || window.innerWidth;
-    const h = canvas.clientHeight || window.innerHeight;
-    camera.aspect = w / Math.max(h, 1);
+    const rect = canvas.getBoundingClientRect();
+    const w = Math.max(1, Math.round(rect.width || canvas.clientWidth || window.innerWidth));
+    const h = Math.max(1, Math.round(rect.height || canvas.clientHeight || window.innerHeight));
+    camera.aspect = w / h;
     camera.updateProjectionMatrix();
     renderer.setSize(w, h, false);
   }
 
+  resize();
   return { renderer, camera, setCamera, showPlay, render, resize, dispose: () => renderer.dispose() };
 }
