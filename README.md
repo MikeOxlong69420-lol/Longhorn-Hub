@@ -1,6 +1,6 @@
 # Dad's Texas Football Hub
 
-Standalone static site for Texas Longhorns football, men's basketball, and baseball: news, injuries, the 2000–2026 football archive, classic games, a Top Plays TV queue, recruiting and portal headlines, 2026–2028 depth charts, the bowl and CFP TV schedule, Pro Horns, historical award winners, 2026–27 basketball, and 2027 baseball.
+Standalone static site for Texas Longhorns football, men's basketball, and baseball: a large-type night-game home dashboard, news, injuries, the 2000–2026 football archive, classic games, a Top Plays TV queue, recruiting and portal headlines, 2026–2028 depth charts, the bowl and CFP TV schedule, Pro Horns, historical award winners, 2026–27 basketball, and 2027 baseball.
 
 Live site: [https://mikeoxlong69420-lol.github.io/Longhorn-Hub/](https://mikeoxlong69420-lol.github.io/Longhorn-Hub/)
 

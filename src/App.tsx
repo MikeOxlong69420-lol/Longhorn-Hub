@@ -384,7 +384,7 @@ function TickerBadges({ item }: { item: TickerItem }) {
     return (
       <>
         <SchoolBadge name={v.from} />
-        <span aria-label="to" style={{ color: "#5c534c", fontWeight: 900, fontSize: "16px", lineHeight: 1 }}>
+        <span aria-label="to" style={{ color: "#d2c3b6", fontWeight: 900, fontSize: "16px", lineHeight: 1 }}>
           →
         </span>
         {v.to ? (
@@ -474,7 +474,7 @@ function ProRow({ pos, name, tag, note, href }: { pos: string; name: string; tag
           </a>
         </>
       }
-      body={<span style={{ color: "#5c534c" }}>{note}</span>}
+      body={<span style={{ color: "#d2c3b6" }}>{note}</span>}
     />
   );
 }
@@ -582,12 +582,12 @@ function DepthRow({ slot, lead }: { slot: DepthSlot; lead?: string }) {
           {lead ? <span className="meta">{lead}</span> : null}
           <span style={{ fontWeight: 800, color: ORANGE, minWidth: "44px" }}>{slot.pos}</span>
           <span style={{ fontWeight: 700, minWidth: 0 }}>{slot.starter}</span>
-          <span style={{ color: slot.projected ? ORANGE : "#5c534c", fontWeight: 600, fontSize: "13px" }}>{slot.starterMeta}</span>
+          <span style={{ color: slot.projected ? ORANGE : "#d2c3b6", fontWeight: 600, fontSize: "15px" }}>{slot.starterMeta}</span>
         </>
       }
       body={
-        <span style={{ color: "#5c534c" }}>
-          Backup: <span style={{ color: "#1f1a17", fontWeight: 600 }}>{slot.backup}</span> · {slot.backupMeta}
+        <span style={{ color: "#d2c3b6" }}>
+          Backup: <span style={{ color: "#f6efe8", fontWeight: 600 }}>{slot.backup}</span> · {slot.backupMeta}
         </span>
       }
     />
@@ -657,6 +657,11 @@ export default function App() {
     requestAnimationFrame(() => {
       explorerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  }
+
+  function openTab(next: MainTab) {
+    setTab(next);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   useEffect(() => {
@@ -924,9 +929,23 @@ export default function App() {
 
   return (
     <div className="app">
-      <section className="section">
+      <header className="topbar">
+        <a
+          className="topbar-brand"
+          href="#top"
+          onClick={(e) => {
+            e.preventDefault();
+            openTab("home");
+          }}
+        >
+          <img src={`${import.meta.env.BASE_URL}longhorn-land-logo.jpg`} alt="" width={40} height={40} />
+          Longhorn Land
+        </a>
+        <div className="topbar-meta">Updated {lastUpdatedText}</div>
+      </header>
+      <section className="section" id="top">
         <div className="hero">
-          <div className="kicker">Texas Longhorns Football</div>
+          <div className="kicker">Texas Longhorns · Football, Hoops, Baseball</div>
           <h1>
             Longhorn Land
             <img
@@ -938,8 +957,7 @@ export default function App() {
             />
           </h1>
           <div className="hero-copy">
-            News, Orangebloods headlines, every Texas football game since 2000, classic replays and a TV highlight queue, recruiting, depth charts,
-            plus 2026–27 basketball and 2027 baseball — all in one place.
+            Big, simple Texas sports hub for the couch, the kitchen table, and the TV: scores, news, classics, recruiting, hoops, and baseball in one place.
           </div>
           <div className="hero-pills">
             <div className="hero-pill">
@@ -1194,7 +1212,7 @@ export default function App() {
           size="main"
           label="Texas Football Hub sections"
           value={tab}
-          onChange={(v: MainTab) => setTab(v)}
+          onChange={(v: MainTab) => openTab(v)}
           options={[
             { value: "home", label: "Home" },
             { value: "news", label: "News & Injuries", count: newsFeed.length },
@@ -1213,15 +1231,57 @@ export default function App() {
 
       {tab === "home" && (
         <section className="section">
-          <SectionTitle title="Home" caption="A compact overview. Open a tab for news, games, recruiting, depth charts, TV, Pro Horns, or awards." />
-          <div className="callout">
-            <strong>Next up</strong>
-            {nextGameLabel.replace(/^Next up:\s*/i, "")}
+          <SectionTitle title="Today on the Forty Acres" caption="Tap a card to open that section. Everything stays one tap away." />
+          <div className="dash-grid">
+            <button type="button" className="dash-card" onClick={() => openTab("news")}>
+              <strong>
+                {currentSeason.w}–{currentSeason.l}
+              </strong>
+              <span>Football · 2026</span>
+              <p>{nextGameLabel.replace(/^Next up:\s*/i, "")}</p>
+            </button>
+            <button type="button" className="dash-card" onClick={() => openTab("basketball")}>
+              <strong>{live.basketball?.record || "Hoops"}</strong>
+              <span>
+                Basketball
+                {live.basketball?.coachesRank ? ` · Coaches No. ${live.basketball.coachesRank}` : ""}
+                {live.basketball?.apRank ? ` · AP No. ${live.basketball.apRank}` : ""}
+              </span>
+              <p>{live.basketball?.nextGameLabel || "Open the basketball tab for the full schedule."}</p>
+            </button>
+            <button type="button" className="dash-card" onClick={() => openTab("baseball")}>
+              <strong>Feb 19</strong>
+              <span>Baseball opener vs Clemson</span>
+              <p>{live.baseball?.nextGameLabel || "2027 season preview, roster, and schedule."}</p>
+            </button>
+            <button type="button" className="dash-card" onClick={() => openTab("classics")}>
+              <strong>TV Queue</strong>
+              <span>Classic games & highlights</span>
+              <p>Play Texas classics and iconic college football back-to-back on the TV.</p>
+            </button>
           </div>
-          <p className="home-copy">
-            News & Injuries, the 2000–2026 Archive, Classic Games, Recruiting & Portal, Depth Charts, TV Schedule, Pro Horns, Award Winners, Basketball,
-            and Baseball each stay behind their own tab so this Home screen stays short on mobile.
-          </p>
+          <div className="callout" style={{ marginTop: 14 }}>
+            <strong>Latest football headline</strong>
+            {newsFeed[0]?.t || "Headlines refresh every evening from free public sources."}
+          </div>
+          <div className="portal-tiles">
+            <button type="button" className="portal-tile" onClick={() => openTab("recruiting")}>
+              <strong>{recruitingTicker.filter((x) => x.tag === "PORTAL").length}</strong>
+              <span>Portal headlines</span>
+            </button>
+            <button type="button" className="portal-tile" onClick={() => openTab("recruiting")}>
+              <strong>{recruitingTicker.filter((x) => x.tag === "COMMIT").length}</strong>
+              <span>Commit headlines</span>
+            </button>
+            <button type="button" className="portal-tile" onClick={() => openTab("recruiting")}>
+              <strong>{recruitingTicker.filter((x) => x.tx).length}</strong>
+              <span>Texas recruiting items</span>
+            </button>
+            <button type="button" className="portal-tile" onClick={() => openTab("archive")}>
+              <strong>{totals.games}</strong>
+              <span>Games in the archive</span>
+            </button>
+          </div>
         </section>
       )}
 
@@ -1406,8 +1466,26 @@ export default function App() {
         <section className="section">
           <SectionTitle
             title="Recruiting & Transfer Portal Ticker"
-            caption="Graphics-free text feed of On3, 247Sports, and Rivals commitments, finalist lists, and portal entries."
+            caption="Free public commitments, finalist lists, and portal entries. Tap a tile to filter the feed."
           />
+          <div className="portal-tiles">
+            <button type="button" className="portal-tile" onClick={() => changeRecTag("all")}>
+              <strong>{recruitingTicker.length}</strong>
+              <span>All items</span>
+            </button>
+            <button type="button" className="portal-tile" onClick={() => changeRecTag("PORTAL")}>
+              <strong>{recruitingTicker.filter((x) => x.tag === "PORTAL").length}</strong>
+              <span>Portal</span>
+            </button>
+            <button type="button" className="portal-tile" onClick={() => changeRecTag("COMMIT")}>
+              <strong>{recruitingTicker.filter((x) => x.tag === "COMMIT").length}</strong>
+              <span>Commits</span>
+            </button>
+            <button type="button" className="portal-tile" onClick={() => changeRecTag("FINALISTS")}>
+              <strong>{recruitingTicker.filter((x) => x.tag === "FINALISTS").length}</strong>
+              <span>Finalists / offers</span>
+            </button>
+          </div>
           <div className="sub-label">Hot Schools in Current Feed · tap a school to filter</div>
           <div className="chip-row" style={{ marginBottom: 14 }}>
             <button type="button" className={selectedSchool === "" ? "chip active" : "chip"} aria-pressed={selectedSchool === ""} onClick={() => setSelectedSchool("")}>
@@ -1791,6 +1869,21 @@ export default function App() {
           Back to top
         </button>
       </div>
+      <nav className="dock" aria-label="Main sections">
+        {(
+          [
+            ["home", "Home"],
+            ["news", "News"],
+            ["classics", "Watch"],
+            ["basketball", "Hoops"],
+            ["baseball", "Baseball"],
+          ] as [MainTab, string][]
+        ).map(([value, label]) => (
+          <button key={value} type="button" className={tab === value ? "active" : ""} onClick={() => openTab(value)}>
+            {label}
+          </button>
+        ))}
+      </nav>
     </div>
   );
 }

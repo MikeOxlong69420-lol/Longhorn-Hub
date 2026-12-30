@@ -105,8 +105,8 @@ export function BasketballPanel({ data }: { data: BasketballData | undefined }) 
             <span>Overall Record</span>
           </div>
           <div className="metric">
-            <strong>{data.apRank ? `No. ${data.apRank}` : "NR"}</strong>
-            <span>AP Top 25</span>
+            <strong>{data.apRank ? `No. ${data.apRank}` : data.coachesRank ? `No. ${data.coachesRank}` : "NR"}</strong>
+            <span>{data.apRank ? "AP Top 25" : data.coachesRank ? "Coaches Poll" : "Ranking TBD"}</span>
           </div>
           <div className="metric">
             <strong>{data.netRank ? `NET ${data.netRank}` : "NET TBD"}</strong>
@@ -206,7 +206,7 @@ export function BasketballPanel({ data }: { data: BasketballData | undefined }) 
           {data.roster.map((p) => (
             <div className="stack-row" key={`${p.jersey}-${p.name}`}>
               <div className="stack-top">
-                <span style={{ fontWeight: 800, color: "#BF5700", minWidth: 36 }}>#{p.jersey}</span>
+                <span style={{ fontWeight: 800, color: "#ff8a2a", minWidth: 36 }}>#{p.jersey}</span>
                 <span style={{ fontWeight: 800 }}>{p.name}</span>
                 <span className="pill">{p.pos}</span>
                 <span className="meta">
@@ -333,7 +333,7 @@ export function BaseballPanel({ live, info }: { live: BaseballData | undefined; 
           {info.returners.map((p) => (
             <div className="stack-row" key={p.name}>
               <div className="stack-top">
-                <span style={{ fontWeight: 800, color: "#BF5700" }}>{p.pos}</span>
+                <span style={{ fontWeight: 800, color: "#ff8a2a" }}>{p.pos}</span>
                 <span style={{ fontWeight: 800 }}>{p.name}</span>
                 <span className="pill">{p.year}</span>
               </div>
@@ -352,7 +352,7 @@ export function BaseballPanel({ live, info }: { live: BaseballData | undefined; 
           {info.newcomers.map((p) => (
             <div className="stack-row" key={p.name}>
               <div className="stack-top">
-                <span style={{ fontWeight: 800, color: "#BF5700" }}>{p.pos}</span>
+                <span style={{ fontWeight: 800, color: "#ff8a2a" }}>{p.pos}</span>
                 <span style={{ fontWeight: 800 }}>{p.name}</span>
                 <span className="pill">{p.year}</span>
               </div>
