@@ -229,7 +229,7 @@ function GameRow({ year, g, showSite, replayId, onReplay }: { year: number; g: G
   );
 }
 
-function ClassicRow({ c }: { c: ClassicGame }) {
+function ClassicRow({ c, replayId, onReplay }: { c: ClassicGame; replayId?: string; onReplay?: (id: string) => void }) {
   const catLabel: Record<ClassicGame["category"], string> = {
     texas: "Texas Classic",
     nebraska90s: "Prime Nebraska & 90s",
@@ -244,6 +244,11 @@ function ClassicRow({ c }: { c: ClassicGame }) {
           <span className="pill">{catLabel[c.category]}</span>
           <span style={{ fontWeight: 700, minWidth: 0 }}>{c.matchup}</span>
           <span style={{ fontWeight: 800 }}>{c.score}</span>
+          {replayId && onReplay ? (
+            <button type="button" className="link-btn" onClick={() => onReplay(replayId)}>
+              Watch Replay
+            </button>
+          ) : null}
           <a
             className="out-link"
             href={"https://www.youtube.com/results?search_query=" + encodeURIComponent(c.ytQuery)}
@@ -652,6 +657,7 @@ export default function App() {
   const [replayOpen, setReplayOpen] = useState(false);
   const [replayId, setReplayId] = useState<string | undefined>(undefined);
   const [replayDates, setReplayDates] = useState<Record<string, string>>({});
+  const [replayGames, setReplayGames] = useState<{ id: string; date: string; label: string; short: string; plays: number }[]>([]);
   const [recScope, setRecScope] = useState<string>("texas");
   const [recTag, setRecTag] = useState<string>("all");
   const [selectedSchool, setSelectedSchool] = useState<string>("");
@@ -675,7 +681,7 @@ export default function App() {
   useEffect(() => {
     fetch(`${import.meta.env.BASE_URL}data/replays/index.json`)
       .then((r) => r.json())
-      .then((rows: { id: string; date: string; plays: number }[]) => {
+      .then((rows: { id: string; date: string; label: string; short: string; plays: number }[]) => {
         const map: Record<string, string> = {};
         for (const row of rows) {
           if (!row.plays) continue;
@@ -686,9 +692,20 @@ export default function App() {
           if (!map[key]) map[key] = row.id;
         }
         setReplayDates(map);
+        setReplayGames(rows.filter((row) => row.plays));
       })
       .catch(() => undefined);
   }, []);
+
+  function classicReplayId(c: ClassicGame) {
+    const year = c.date.slice(-4);
+    const hit = replayGames.find((g) => g.date.startsWith(year) && c.matchup.toLowerCase().includes(g.label.split(" ").pop()?.toLowerCase() || "___"));
+    const loose = replayGames.find((g) => {
+      const opp = c.matchup.toLowerCase();
+      return (g.date.startsWith(year) || g.date.startsWith(String(Number(year) - 1)) || g.date.startsWith(String(Number(year) + 1))) && opp.split(" ").some((w) => w.length > 3 && g.label.toLowerCase().includes(w));
+    });
+    return hit?.id || loose?.id;
+  }
 
   function openReplay(id?: string) {
     setReplayId(id);
@@ -980,20 +997,30 @@ export default function App() {
         <div className="topbar-meta">Updated {lastUpdatedText}</div>
       </header>
       <section className="section" id="top">
-        <div className="hero">
-          <div className="kicker">Texas Longhorns · Football, Hoops, Baseball</div>
-          <h1>
-            Longhorn Land
-            <img
-              className="hero-logo"
-              src={`${import.meta.env.BASE_URL}longhorn-land-logo.jpg`}
-              alt=""
-              width={48}
-              height={48}
-            />
-          </h1>
+        <div className="hero replay-hero">
+          <div className="kicker">Animated play-by-play</div>
+          <h1>Watch the game again</h1>
           <div className="hero-copy">
-            Big, simple Texas sports hub for the couch, the kitchen table, and the TV: scores, news, classics, recruiting, hoops, and baseball in one place.
+            Real Texas plays, animated on a football field. Pick a game and watch it on the couch or the TV.
+          </div>
+          <div className="link-row" style={{ marginTop: 14 }}>
+            <button type="button" className="primary-btn gameday-launch" onClick={() => openReplay("260040030")}>
+              Watch the 2006 Rose Bowl
+            </button>
+            <button type="button" className="link-btn" onClick={() => openReplay()}>
+              Choose a game
+            </button>
+            <button type="button" className="link-btn" onClick={() => setGamedayOpen(true)}>
+              Walk the campus
+            </button>
+          </div>
+          <div className="home-picks">
+            {replayGames.slice(0, 6).map((g) => (
+              <button key={g.id} type="button" className="home-pick" onClick={() => openReplay(g.id)}>
+                <strong>{g.short}</strong>
+                <span>{g.label}</span>
+              </button>
+            ))}
           </div>
           <div className="hero-pills">
             <div className="hero-pill">
@@ -1021,14 +1048,6 @@ export default function App() {
           </div>
           <div className="hero-next">Next up: {nextGameLabel.replace(/^Next up:\s*/i, "")}</div>
           <div className="hero-updated">Last updated: {lastUpdatedText}</div>
-          <div className="link-row" style={{ marginTop: 14 }}>
-            <button type="button" className="primary-btn gameday-launch" onClick={() => openReplay()}>
-              Watch a game replay
-            </button>
-            <button type="button" className="link-btn" onClick={() => setGamedayOpen(true)}>
-              Enter Gameday at Texas
-            </button>
-          </div>
         </div>
       </section>
 
@@ -1093,7 +1112,7 @@ export default function App() {
                 <div className="sub-label">Classic Games ({searchResults.classics.length})</div>
                 <StackList>
                   {searchResults.classics.map((c, i) => (
-                    <ClassicRow key={`${c.date}-${i}`} c={c} />
+                    <ClassicRow key={`${c.date}-${i}`} c={c} replayId={classicReplayId(c)} onReplay={openReplay} />
                   ))}
                 </StackList>
               </div>
@@ -1502,7 +1521,7 @@ export default function App() {
               <div style={{ marginTop: 14 }}>
                 <StackList>
                   {filteredClassics.map((c, i) => (
-                    <ClassicRow key={`${c.date}-${i}`} c={c} />
+                    <ClassicRow key={`${c.date}-${i}`} c={c} replayId={classicReplayId(c)} onReplay={openReplay} />
                   ))}
                 </StackList>
               </div>
