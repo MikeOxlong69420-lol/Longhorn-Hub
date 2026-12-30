@@ -21,6 +21,7 @@ export default function ReplayApp({ startId, onClose }: { startId?: string; onCl
   const [cam, setCam] = useState<CamName>("broadcast");
   const [keysOnly, setKeysOnly] = useState(false);
   const [stats, setStats] = useState(false);
+  const [menu, setMenu] = useState(false);
   const [error, setError] = useState("");
 
   playRef.current = play;
@@ -196,47 +197,53 @@ export default function ReplayApp({ startId, onClose }: { startId?: string; onCl
   const texScore = game.home.id === "251" ? current?.hs ?? game.home.score : current?.as ?? game.away.score;
   const oppScore = game.home.id === "251" ? current?.as ?? game.away.score : current?.hs ?? game.home.score;
   const opp = game.home.id === "251" ? game.away : game.home;
+  const poss = current?.off === "251" ? "TEX" : opp.abbr;
 
   return (
     <div className="replay-root">
       <canvas ref={canvasRef} className="replay-canvas" />
       <div className="replay-bug">
-        <span>TEX {texScore}</span>
-        <span>{opp.abbr} {oppScore}</span>
-        <span>Q{current?.q || 1} {current?.c || ""}</span>
-        <span>{current?.dn || ""}</span>
-        <span>{current?.spot || ""}</span>
+        <div className="bug-team tex"><b>TEX</b><strong>{texScore}</strong></div>
+        <div className="bug-mid">
+          <span>Q{current?.q || 1} · {current?.c || "15:00"}</span>
+          <span>{current?.dn || "Kickoff"} · {current?.spot || ""}</span>
+          <span>{poss} ball</span>
+        </div>
+        <div className="bug-team opp" style={{ background: `#${opp.color}` }}><b>{opp.abbr}</b><strong>{oppScore}</strong></div>
       </div>
       <div className="replay-caption">{current?.x || (game.plays.length ? "" : "This game has not started. Plays will appear here when ESPN posts them.")}</div>
       <div className="replay-note">Player movement is illustrated from the play-by-play.</div>
       <div className="replay-controls">
         <button type="button" onClick={() => step(-1)}>Last play</button>
-        <button type="button" onClick={() => setPlaying((v) => !v)}>{playing ? "Pause" : "Play"}</button>
+        <button type="button" className="replay-main" onClick={() => setPlaying((v) => !v)}>{playing ? "Pause" : "Play"}</button>
         <button type="button" onClick={() => step(1)}>Next play</button>
-        <button type="button" onClick={() => setSpeed((s) => (s === 1 ? 2 : s === 2 ? 4 : 1))}>{speed}x speed</button>
-        <button type="button" onClick={() => setCam(CAMS[(CAMS.indexOf(cam) + 1) % CAMS.length])}>{cam}</button>
-        <button type="button" onClick={() => setKeysOnly((v) => !v)}>{keysOnly ? "All plays" : "Key plays"}</button>
-        <button type="button" onClick={() => setStats((v) => !v)}>Stats</button>
-        <select
-          aria-label="Jump to"
-          defaultValue=""
-          onChange={(e) => {
-            const v = e.target.value;
-            if (!v || !game) return;
-            tRef.current = 0;
-            if (v.startsWith("q")) setPlay(game.plays.findIndex((p) => p.q === Number(v.slice(1))));
-            if (v.startsWith("d")) setPlay(Number(v.slice(1)));
-            if (v.startsWith("s")) setPlay(game.plays.findIndex((p) => p.sc));
-            e.target.value = "";
-          }}
-        >
-          <option value="">Jump to…</option>
-          {[1, 2, 3, 4].map((q) => <option key={q} value={`q${q}`}>Quarter {q}</option>)}
-          <option value="s">First score</option>
-          {game.drives.map((d, i) => <option key={i} value={`d${d.i}`}>Drive {i + 1}: {d.off} {d.res}</option>)}
-        </select>
-        <button type="button" onClick={() => { setGame(null); setPlaying(false); }}>Games</button>
-        <button type="button" onClick={onClose}>Leave</button>
+        <button type="button" className="replay-more" onClick={() => setMenu((v) => !v)}>More</button>
+        <div className={menu ? "replay-extra open" : "replay-extra"}>
+          <button type="button" onClick={() => setSpeed((s) => (s === 1 ? 2 : s === 2 ? 4 : 1))}>{speed}x speed</button>
+          <button type="button" onClick={() => setCam(CAMS[(CAMS.indexOf(cam) + 1) % CAMS.length])}>{cam}</button>
+          <button type="button" onClick={() => setKeysOnly((v) => !v)}>{keysOnly ? "All plays" : "Key plays"}</button>
+          <button type="button" onClick={() => setStats((v) => !v)}>Stats</button>
+          <select
+            aria-label="Jump to"
+            defaultValue=""
+            onChange={(e) => {
+              const v = e.target.value;
+              if (!v || !game) return;
+              tRef.current = 0;
+              if (v.startsWith("q")) setPlay(game.plays.findIndex((p) => p.q === Number(v.slice(1))));
+              if (v.startsWith("d")) setPlay(Number(v.slice(1)));
+              if (v.startsWith("s")) setPlay(game.plays.findIndex((p) => p.sc));
+              e.target.value = "";
+            }}
+          >
+            <option value="">Jump to…</option>
+            {[1, 2, 3, 4].map((q) => <option key={q} value={`q${q}`}>Quarter {q}</option>)}
+            <option value="s">First score</option>
+            {game.drives.map((d, i) => <option key={i} value={`d${d.i}`}>Drive {i + 1}: {d.off} {d.res}</option>)}
+          </select>
+          <button type="button" onClick={() => { setGame(null); setPlaying(false); }}>Games</button>
+          <button type="button" onClick={onClose}>Leave</button>
+        </div>
       </div>
       {stats ? (
         <div className="replay-stats">

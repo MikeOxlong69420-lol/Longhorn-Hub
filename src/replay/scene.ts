@@ -8,72 +8,134 @@ function hex(c: string) {
   return new THREE.Color(`#${(c || "333333").replace("#", "")}`);
 }
 
-function fieldTexture(homeAbbr: string, awayAbbr: string, homeEndAtZero: boolean, awayColor: string) {
+function fieldTexture(homeAbbr: string, awayAbbr: string, awayColor: string) {
   const c = document.createElement("canvas");
   c.width = 2048;
-  c.height = 1024;
+  c.height = 910;
   const g = c.getContext("2d")!;
-  g.fillStyle = "#1f7a34";
+  g.fillStyle = "#2f8a3c";
   g.fillRect(0, 0, c.width, c.height);
-  g.fillStyle = "#1a6b2d";
-  for (let i = 0; i < 12; i++) if (i % 2 === 0) g.fillRect((i * c.width) / 12, 0, c.width / 12, c.height);
-  const left = homeEndAtZero ? homeAbbr : awayAbbr;
-  const right = homeEndAtZero ? awayAbbr : homeAbbr;
+  for (let i = 0; i < 20; i++) {
+    g.fillStyle = i % 2 ? "#2a7d36" : "#348f40";
+    g.fillRect((i * c.width) / 20, 0, c.width / 20, c.height);
+  }
   g.fillStyle = "#bf5700";
-  g.fillRect(0, 0, c.width * 0.083, c.height);
-  g.fillStyle = `#${awayColor.replace("#", "")}`;
-  g.fillRect(c.width * 0.917, 0, c.width * 0.083, c.height);
+  g.fillRect(0, 0, c.width * 0.0833, c.height);
+  g.fillStyle = `#${awayColor.replace("#", "") || "1d3f8a"}`;
+  g.fillRect(c.width * 0.9167, 0, c.width * 0.0833, c.height);
   g.fillStyle = "#fff";
-  g.font = "bold 92px sans-serif";
+  g.font = "bold 78px sans-serif";
   g.textAlign = "center";
   g.save();
   g.translate(c.width * 0.042, c.height / 2);
   g.rotate(-Math.PI / 2);
-  g.fillText(left, 0, 0);
+  g.fillText("TEXAS", 0, 0);
   g.restore();
   g.save();
   g.translate(c.width * 0.958, c.height / 2);
   g.rotate(Math.PI / 2);
-  g.fillText(right, 0, 0);
+  g.fillText(awayAbbr, 0, 0);
   g.restore();
-  g.strokeStyle = "rgba(255,255,255,0.92)";
-  g.lineWidth = 4;
-  for (let y = 10; y <= 110; y += 5) {
-    const x = (y / 120) * c.width;
+  g.strokeStyle = "rgba(255,255,255,0.95)";
+  g.lineWidth = 3;
+  for (let yard = 0; yard <= 100; yard++) {
+    const x = ((yard + 10) / 120) * c.width;
+    g.lineWidth = yard % 5 === 0 ? 4 : 2;
     g.beginPath();
     g.moveTo(x, 0);
     g.lineTo(x, c.height);
     g.stroke();
-  }
-  g.font = "bold 54px sans-serif";
-  g.fillStyle = "#fff";
-  for (let n = 10; n <= 50; n += 10) {
-    const leftYard = n;
-    const rightYard = 100 - n;
-    for (const yard of [leftYard, rightYard === leftYard ? -1 : rightYard]) {
-      if (yard < 0) continue;
-      const x = ((yard + 10) / 120) * c.width;
-      g.fillText(String(n), x, 150);
-      g.fillText(String(n), x, c.height - 110);
+    if (yard % 5 !== 0) {
+      for (const hy of [c.height * 0.38, c.height * 0.62]) {
+        g.beginPath();
+        g.moveTo(x, hy - 8);
+        g.lineTo(x, hy + 8);
+        g.stroke();
+      }
     }
   }
+  g.fillStyle = "#fff";
+  g.font = "bold 46px sans-serif";
+  for (let n = 10; n <= 50; n += 10) {
+    for (const yard of [n, 100 - n]) {
+      const x = ((yard + 10) / 120) * c.width;
+      g.fillText(String(n), x, 78);
+      g.fillText(String(n), x, c.height - 42);
+    }
+  }
+  g.font = "bold 28px sans-serif";
+  g.fillText(homeAbbr, c.width / 2, c.height / 2);
   const tex = new THREE.CanvasTexture(c);
-  tex.anisotropy = 4;
+  tex.anisotropy = 8;
+  tex.colorSpace = THREE.SRGBColorSpace;
   return tex;
 }
 
-function person(color: THREE.Color, pants: number) {
+function numberTex(n: string, fg: string) {
+  const c = document.createElement("canvas");
+  c.width = 64;
+  c.height = 64;
+  const g = c.getContext("2d")!;
+  g.fillStyle = fg;
+  g.font = "bold 42px sans-serif";
+  g.textAlign = "center";
+  g.fillText(n, 32, 46);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
+function person(jersey: THREE.Color, pants: THREE.Color, helmet: THREE.Color, num: string) {
   const g = new THREE.Group();
-  const body = new THREE.Mesh(new THREE.BoxGeometry(1.35, 1.55, 0.9), new THREE.MeshStandardMaterial({ color }));
-  body.position.y = 1.9;
-  const legs = new THREE.Mesh(new THREE.BoxGeometry(1.05, 1.15, 0.75), new THREE.MeshStandardMaterial({ color: pants }));
-  legs.position.y = 0.6;
-  const head = new THREE.Mesh(new THREE.BoxGeometry(0.78, 0.68, 0.78), new THREE.MeshStandardMaterial({ color: 0xf0d2b0 }));
-  head.position.y = 3.05;
-  const helm = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.4, 0.92), new THREE.MeshStandardMaterial({ color: 0xf7f4ee }));
-  helm.position.y = 3.5;
-  g.add(body, legs, head, helm);
+  const skin = new THREE.MeshStandardMaterial({ color: 0xc9956a });
+  const jMat = new THREE.MeshStandardMaterial({ color: jersey });
+  const pMat = new THREE.MeshStandardMaterial({ color: pants });
+  const hMat = new THREE.MeshStandardMaterial({ color: helmet });
+  const torso = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.62, 0.32), jMat);
+  torso.position.y = 1.12;
+  const hips = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.22, 0.3), pMat);
+  hips.position.y = 0.74;
+  const legL = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.62, 0.2), pMat);
+  const legR = legL.clone();
+  legL.position.set(-0.13, 0.34, 0);
+  legR.position.set(0.13, 0.34, 0);
+  legL.name = "legL";
+  legR.name = "legR";
+  const armL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 0.52, 0.14), jMat);
+  const armR = armL.clone();
+  armL.position.set(-0.36, 1.12, 0);
+  armR.position.set(0.36, 1.12, 0);
+  armL.name = "armL";
+  armR.name = "armR";
+  const head = new THREE.Mesh(new THREE.BoxGeometry(0.28, 0.26, 0.28), skin);
+  head.position.y = 1.54;
+  const helm = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.28, 0.4), hMat);
+  helm.position.y = 1.68;
+  const numMesh = new THREE.Sprite(new THREE.SpriteMaterial({ map: numberTex(num, "#ffffff"), depthTest: false }));
+  numMesh.scale.set(0.7, 0.7, 1);
+  numMesh.position.set(0, 1.18, 0.2);
+  g.add(torso, hips, legL, legR, armL, armR, head, helm, numMesh);
+  g.scale.setScalar(1.55);
+  g.userData.jersey = jMat;
+  g.userData.pants = pMat;
+  g.userData.helmet = hMat;
   return g;
+}
+
+function pose(p: THREE.Group, run: number, action: "idle" | "run" | "throw" | "catch" | "block" | "celebrate") {
+  const legL = p.getObjectByName("legL");
+  const legR = p.getObjectByName("legR");
+  const armL = p.getObjectByName("armL");
+  const armR = p.getObjectByName("armR");
+  const swing = Math.sin(run * 10) * 0.55;
+  if (legL && legR) {
+    legL.rotation.x = action === "run" ? swing : 0;
+    legR.rotation.x = action === "run" ? -swing : 0;
+  }
+  if (armL && armR) {
+    armL.rotation.x = action === "run" ? -swing : action === "celebrate" ? -2.4 : action === "block" ? -1.1 : 0;
+    armR.rotation.x = action === "throw" ? -2.2 : action === "catch" ? -1.8 : action === "run" ? swing : action === "celebrate" ? -2.4 : 0;
+  }
 }
 
 export interface ReplayScene {
@@ -88,95 +150,145 @@ export interface ReplayScene {
 
 export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, mobile: boolean): ReplayScene {
   const scene = new THREE.Scene();
-  scene.background = new THREE.Color(0x8eb6d4);
-  scene.fog = new THREE.Fog(0x8eb6d4, 90, 180);
-  const camera = new THREE.PerspectiveCamera(52, 1, 0.1, 300);
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile });
-  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.2 : 1.6));
+  scene.background = new THREE.Color(0x87b4d4);
+  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: "high-performance" });
+  renderer.setPixelRatio(Math.min(devicePixelRatio || 1, mobile ? 1.15 : 1.5));
+  renderer.outputColorSpace = THREE.SRGBColorSpace;
 
-  scene.add(new THREE.HemisphereLight(0xfff4e0, 0x2d4a28, 1.05));
-  const sun = new THREE.DirectionalLight(0xfff1d2, 1.15);
-  sun.position.set(30, 50, 20);
+  scene.add(new THREE.HemisphereLight(0xfff6e8, 0x3d5a32, 0.95));
+  const sun = new THREE.DirectionalLight(0xfff4dc, 1.25);
+  sun.position.set(20, 40, 16);
   scene.add(sun);
+  for (const [x, z] of [[-40, -32], [40, -32], [-40, 32], [40, 32]] as const) {
+    const lamp = new THREE.PointLight(0xfff1d0, 0.35, 70);
+    lamp.position.set(x, 22, z);
+    scene.add(lamp);
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.22, 22, 6), new THREE.MeshStandardMaterial({ color: 0x888888 }));
+    pole.position.set(x, 11, z);
+    scene.add(pole);
+  }
 
-  const homeAttacksZero = true;
   const field = new THREE.Mesh(
     new THREE.PlaneGeometry(120, 53.3),
-    new THREE.MeshStandardMaterial({ map: fieldTexture(game.home.abbr, game.away.abbr, homeAttacksZero, game.away.color) }),
+    new THREE.MeshStandardMaterial({ map: fieldTexture(game.home.abbr, game.away.abbr, game.away.color), roughness: 0.9 }),
   );
   field.rotation.x = -Math.PI / 2;
   scene.add(field);
 
-  const standMat = new THREE.MeshStandardMaterial({ color: 0x8a3d12 });
-  for (const z of [-36, 36]) {
-    const lower = new THREE.Mesh(new THREE.BoxGeometry(132, 10, 16), standMat);
-    lower.position.set(0, 5, z);
-    const upper = new THREE.Mesh(new THREE.BoxGeometry(132, 14, 14), standMat);
-    upper.position.set(0, 16, z + Math.sign(z) * 9);
-    scene.add(lower, upper);
+  const apron = new THREE.Mesh(new THREE.PlaneGeometry(150, 86), new THREE.MeshStandardMaterial({ color: 0x1d6a30 }));
+  apron.rotation.x = -Math.PI / 2;
+  apron.position.y = -0.04;
+  scene.add(apron);
+
+  const crowdCanvas = document.createElement("canvas");
+  crowdCanvas.width = 1024;
+  crowdCanvas.height = 256;
+  const cg = crowdCanvas.getContext("2d")!;
+  cg.fillStyle = "#8a3d12";
+  cg.fillRect(0, 0, 1024, 256);
+  for (let i = 0; i < 1800; i++) {
+    cg.fillStyle = i % 9 === 0 ? "#f4efe8" : i % 6 === 0 ? `#${game.away.color}` : "#bf5700";
+    cg.fillRect((i * 17) % 1024, (i * 11) % 256, 8, 12);
   }
-  for (const x of [-68, 68]) {
-    const end = new THREE.Mesh(new THREE.BoxGeometry(12, 12, 70), standMat);
-    end.position.set(x, 6, 0);
-    scene.add(end);
+  const crowdTex = new THREE.CanvasTexture(crowdCanvas);
+  crowdTex.wrapS = THREE.RepeatWrapping;
+  crowdTex.repeat.set(4, 1);
+  const standMat = new THREE.MeshStandardMaterial({ color: 0x6e675f });
+  const seatMat = new THREE.MeshStandardMaterial({ map: crowdTex });
+  for (const side of [-1, 1]) {
+    for (let row = 0; row < 10; row++) {
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(128, 1.1, 1.5), row < 6 ? seatMat : standMat);
+      deck.position.set(0, 1.2 + row * 1.15, side * (29.2 + row * 1.45));
+      scene.add(deck);
+    }
+  }
+  for (const end of [-1, 1]) {
+    for (let row = 0; row < 7; row++) {
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, 62), seatMat);
+      deck.position.set(end * (63 + row * 1.45), 1.2 + row * 1.15, 0);
+      scene.add(deck);
+    }
   }
 
-  const crowdN = mobile ? 2200 : 5200;
+  const crowdN = mobile ? 4200 : 9000;
   const crowd = new THREE.InstancedMesh(
-    new THREE.BoxGeometry(0.85, 1.05, 0.55),
+    new THREE.BoxGeometry(0.72, 0.95, 0.5),
     new THREE.MeshStandardMaterial({ color: 0xbf5700 }),
     crowdN,
   );
   const dummy = new THREE.Object3D();
   const opp = hex(game.away.color);
+  const orange = new THREE.Color(0xbf5700);
+  const white = new THREE.Color(0xf3efe8);
   for (let i = 0; i < crowdN; i++) {
     const side = i % 2 === 0 ? -1 : 1;
-    const row = Math.floor(i / 140) % 12;
-    dummy.position.set(-64 + (i % 140) * 0.92, 8.2 + row * 1.15, side * (30.2 + row * 0.95));
+    const row = Math.floor(i / 200) % 10;
+    dummy.position.set(-63 + (i % 200) * 0.63, 2.15 + row * 1.15, side * (29.3 + row * 1.45));
     dummy.updateMatrix();
     crowd.setMatrixAt(i, dummy.matrix);
-    crowd.setColorAt(i, i % 13 === 0 ? new THREE.Color(0xf4efe8) : i % 7 === 0 ? opp : new THREE.Color(0xbf5700));
+    const awaySection = side > 0 && i % 5 === 0;
+    crowd.setColorAt(i, i % 17 === 0 ? white : awaySection ? opp : orange);
   }
   scene.add(crowd);
 
-  for (let i = 0; i < (mobile ? 8 : 16); i++) {
-    const bench = person(hex(i < 8 ? game.home.color : game.away.color), 0xf4f1ea);
-    bench.position.set(-20 + i * 2.4, 0, i < 8 ? -28.5 : 28.5);
-    scene.add(bench);
-  }
+  const board = new THREE.Mesh(new THREE.BoxGeometry(18, 8, 1), new THREE.MeshStandardMaterial({ color: 0x111111, emissive: 0x331100 }));
+  board.position.set(0, 16, -46);
+  scene.add(board);
 
-  const post = new THREE.MeshStandardMaterial({ color: 0xf2c14e });
+  const postMat = new THREE.MeshStandardMaterial({ color: 0xf0c43a });
   for (const x of [-60, 60]) {
-    const upright = new THREE.Mesh(new THREE.BoxGeometry(0.2, 8, 0.2), post);
-    upright.position.set(x, 4, 0);
-    scene.add(upright);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 4.2, 6), postMat);
+    base.position.set(x, 2.1, 0);
+    const cross = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 6.2), postMat);
+    cross.position.set(x, 4.2, 0);
+    const upL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 6, 6), postMat);
+    const upR = upL.clone();
+    upL.position.set(x, 7.2, -3);
+    upR.position.set(x, 7.2, 3);
+    scene.add(base, cross, upL, upR);
   }
 
   const offense: THREE.Group[] = [];
   const defense: THREE.Group[] = [];
   for (let i = 0; i < 11; i++) {
-    offense.push(person(hex(game.home.color), 0xf4f1ea));
-    defense.push(person(hex(game.away.color), 0x222222));
+    offense.push(person(hex(game.home.color), hex(game.home.alt), new THREE.Color(0xf4f1ea), String(10 + i)));
+    defense.push(person(hex(game.away.color), hex(game.away.alt), hex(game.away.color), String(20 + i)));
     scene.add(offense[i], defense[i]);
   }
-  const refs = [person(new THREE.Color(0x111111), 0x111111), person(new THREE.Color(0x111111), 0x111111)];
+  const refs = [person(new THREE.Color(0x111111), new THREE.Color(0x111111), new THREE.Color(0x111111), ""), person(new THREE.Color(0xeeeeee), new THREE.Color(0x111111), new THREE.Color(0xffffff), "")];
   refs.forEach((r) => scene.add(r));
-  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.28, 10, 8), new THREE.MeshStandardMaterial({ color: 0x6b3a1f }));
-  scene.add(ball);
 
-  let cam: CamName = "broadcast";
-  let focus = new THREE.Vector3(0, 0, 0);
-
-  function placeSide(teamId: string, gameNow: ReplayGame) {
-    const offTeam = teamId === gameNow.home.id ? gameNow.home : gameNow.away;
-    const defTeam = offTeam.id === gameNow.home.id ? gameNow.away : gameNow.home;
-    offense.forEach((p) => tint(p, offTeam));
-    defense.forEach((p) => tint(p, defTeam));
+  const benchN = mobile ? 10 : 18;
+  for (let i = 0; i < benchN; i++) {
+    const homeSide = i < benchN / 2;
+    const p = person(hex(homeSide ? game.home.color : game.away.color), new THREE.Color(0xf4f1ea), new THREE.Color(0xf4f1ea), "");
+    p.position.set(-16 + (i % (benchN / 2)) * 1.7, 0, homeSide ? -27.4 : 27.4);
+    p.scale.setScalar(0.92);
+    scene.add(p);
   }
 
-  function tint(group: THREE.Group, team: ReplayTeam) {
-    const body = group.children[0] as THREE.Mesh;
-    (body.material as THREE.MeshStandardMaterial).color = hex(team.color);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.18, 8, 6), new THREE.MeshStandardMaterial({ color: 0x7a3e1d }));
+  ball.scale.set(1.3, 0.8, 0.8);
+  scene.add(ball);
+
+  const sparks: THREE.Mesh[] = [];
+  for (let i = 0; i < (mobile ? 12 : 28); i++) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.18, 6, 4), new THREE.MeshBasicMaterial({ color: i % 2 ? 0xffc14d : 0xfff4d2 }));
+    s.visible = false;
+    sparks.push(s);
+    scene.add(s);
+  }
+
+  let cam: CamName = "broadcast";
+  const focus = new THREE.Vector3();
+  const camPos = new THREE.Vector3(0, 28, 34);
+  const look = new THREE.Vector3();
+
+  function dress(group: THREE.Group, team: ReplayTeam) {
+    (group.userData.jersey as THREE.MeshStandardMaterial).color = hex(team.color);
+    (group.userData.pants as THREE.MeshStandardMaterial).color = hex(team.alt || "f4f1ea");
+    (group.userData.helmet as THREE.MeshStandardMaterial).color = team.id === "251" ? new THREE.Color(0xf7f4ee) : hex(team.color);
   }
 
   function yardToX(yard: number) {
@@ -184,99 +296,122 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   }
 
   function showPlay(play: ReplayPlay, gameNow: ReplayGame, t: number) {
-    placeSide(play.off, gameNow);
+    const offTeam = play.off === gameNow.home.id ? gameNow.home : gameNow.away;
+    const defTeam = offTeam.id === gameNow.home.id ? gameNow.away : gameNow.home;
+    offense.forEach((p) => dress(p, offTeam));
+    defense.forEach((p) => dress(p, defTeam));
     const dir = dirOf(play);
     const startX = yardToX(play.sy);
     const endX = yardToX(play.ey);
-    const los = startX;
     const kind = play.t.toLowerCase();
     const u = Math.min(1, Math.max(0, t));
+    const oForm = [[0, 0], [-1.1, -1.1], [-1.1, 1.1], [-1.1, -2.6], [-1.1, 2.6], [-1.1, -4.2], [-1.1, 4.2], [-3.4, 0], [-5.4, 0], [-4.6, -7.2], [-4.6, 7.2]];
+    const dForm = [[1.3, -1.6], [1.3, 0], [1.3, 1.6], [1.3, -3.4], [2.4, -5.4], [2.4, 5.4], [3.2, 0], [6.2, -8], [6.2, 8], [8.2, -3], [8.2, 3]];
 
-    const oForm = [
-      [0, 0], [-1.2, -1.2], [-1.2, 1.2], [-1.2, -3], [-1.2, 3], [-1.2, -5], [-1.2, 5],
-      [-3.2, 0], [-5.2, 0], [-4.2, -7], [-4.2, 7],
-    ];
-    const dForm = [
-      [1.4, -2], [1.4, 0], [1.4, 2], [1.4, -4], [2.6, -6], [2.6, 6], [3.4, 0],
-      [6, -8], [6, 8], [8, -3], [8, 3],
-    ];
     offense.forEach((p, i) => {
-      const [dx, dz] = oForm[i];
-      p.position.set(los + dx * dir, 0, dz);
+      p.position.set(startX + oForm[i][0] * dir, 0, oForm[i][1]);
       p.rotation.y = dir > 0 ? Math.PI / 2 : -Math.PI / 2;
+      pose(p, u, i < 7 ? "block" : "idle");
     });
     defense.forEach((p, i) => {
-      const [dx, dz] = dForm[i];
-      p.position.set(los + dx * dir, 0, dz);
+      p.position.set(startX + dForm[i][0] * dir, 0, dForm[i][1]);
       p.rotation.y = dir > 0 ? -Math.PI / 2 : Math.PI / 2;
+      pose(p, u, "idle");
     });
-    refs[0].position.set(los - 6 * dir, 0, 10);
-    refs[1].position.set(los + 8 * dir, 0, -12);
+    refs[0].position.set(startX - 5 * dir, 0, 9);
+    refs[1].position.set(startX + 7 * dir, 0, -11);
 
-    const carrier = offense[8];
     const qb = offense[7];
-    const receiver = offense[10];
-    let ballX = los;
+    const rb = offense[8];
+    const wr = offense[10];
+    let ballX = startX;
     let ballZ = 0;
-    let ballY = 0.4;
+    let ballY = 0.35;
+    const progress = THREE.MathUtils.lerp(startX, endX, u);
 
     if (kind.includes("kickoff") || kind.includes("punt")) {
-      ballX = THREE.MathUtils.lerp(startX, endX, u);
-      ballY = 0.4 + Math.sin(u * Math.PI) * 8;
-      carrier.position.x = ballX;
+      ballX = progress;
+      ballY = 0.4 + Math.sin(u * Math.PI) * 9;
     } else if (kind.includes("field goal") || kind.includes("extra point")) {
-      const goal = dir > 0 ? 60 : -60;
-      ballX = THREE.MathUtils.lerp(los - 7 * dir, goal, u);
-      ballY = 0.4 + Math.sin(u * Math.PI) * 6;
+      ballX = THREE.MathUtils.lerp(startX - 7 * dir, dir > 0 ? 60 : -60, u);
+      ballY = 0.4 + Math.sin(u * Math.PI) * 7;
     } else if (kind.includes("incomplete")) {
-      qb.position.x = los - 3 * dir;
-      ballX = THREE.MathUtils.lerp(los - 2 * dir, los + 12 * dir, u);
-      ballZ = THREE.MathUtils.lerp(0, 6, u);
-      ballY = 0.5 + Math.sin(u * Math.PI) * 3.2;
-      if (u > 0.85) ballY = 0.3;
+      qb.position.x = startX - 3.2 * dir;
+      pose(qb, u, u < 0.4 ? "throw" : "idle");
+      wr.position.set(THREE.MathUtils.lerp(startX + 2 * dir, startX + 14 * dir, u), 0, 7);
+      pose(wr, u, "run");
+      ballX = THREE.MathUtils.lerp(qb.position.x, wr.position.x, u);
+      ballZ = THREE.MathUtils.lerp(0, 7, u);
+      ballY = 0.5 + Math.sin(u * Math.PI) * 3.4;
+      if (u > 0.88) ballY = 0.25;
     } else if (kind.includes("interception")) {
-      qb.position.x = los - 3 * dir;
+      qb.position.x = startX - 3 * dir;
+      pose(qb, u, "throw");
       const pick = defense[8];
-      ballX = THREE.MathUtils.lerp(los, pick.position.x, Math.min(1, u * 1.4));
-      ballZ = THREE.MathUtils.lerp(0, pick.position.z, Math.min(1, u * 1.4));
-      ballY = 0.6 + Math.sin(Math.min(1, u * 1.4) * Math.PI) * 3;
-      if (u > 0.7) pick.position.x += (u - 0.7) * 8 * -dir;
+      ballX = THREE.MathUtils.lerp(startX, pick.position.x, Math.min(1, u * 1.3));
+      ballZ = THREE.MathUtils.lerp(0, pick.position.z, Math.min(1, u * 1.3));
+      ballY = 0.6 + Math.sin(Math.min(1, u * 1.3) * Math.PI) * 3;
+      if (u > 0.65) {
+        pick.position.x += (u - 0.65) * 10 * -dir;
+        pose(pick, u, "run");
+      }
     } else if (kind.includes("sack")) {
-      qb.position.x = THREE.MathUtils.lerp(los, los - 6 * dir, u);
-      defense[1].position.x = THREE.MathUtils.lerp(los + 2 * dir, qb.position.x, u);
+      qb.position.x = THREE.MathUtils.lerp(startX, startX - 5 * dir, u);
+      defense[1].position.x = THREE.MathUtils.lerp(startX + 2 * dir, qb.position.x, u);
+      pose(defense[1], u, "run");
       ballX = qb.position.x;
-    } else if (kind.includes("pass") || kind.includes("reception")) {
-      qb.position.x = los - 3 * dir;
-      receiver.position.set(THREE.MathUtils.lerp(los + 2 * dir, endX, u), 0, THREE.MathUtils.lerp(7, 4, u));
-      if (u < 0.45) {
-        ballX = THREE.MathUtils.lerp(qb.position.x, receiver.position.x, u / 0.45);
-        ballZ = THREE.MathUtils.lerp(0, receiver.position.z, u / 0.45);
-        ballY = 0.6 + Math.sin((u / 0.45) * Math.PI) * 3.4;
+      ballY = 0.9;
+    } else if (kind.includes("pass") || kind.includes("reception") || kind.includes("touchdown") && kind.includes("pass")) {
+      qb.position.x = startX - 3.2 * dir;
+      pose(qb, u, u < 0.35 ? "throw" : "idle");
+      wr.position.set(u < 0.4 ? startX + 8 * dir : progress, 0, THREE.MathUtils.lerp(7, 3, u));
+      pose(wr, u, u < 0.4 ? "run" : "catch");
+      if (u < 0.4) {
+        ballX = THREE.MathUtils.lerp(qb.position.x, wr.position.x, u / 0.4);
+        ballZ = THREE.MathUtils.lerp(0, wr.position.z, u / 0.4);
+        ballY = 0.6 + Math.sin((u / 0.4) * Math.PI) * 3.6;
       } else {
-        ballX = receiver.position.x;
-        ballZ = receiver.position.z;
-        ballY = 1.1;
+        ballX = wr.position.x;
+        ballZ = wr.position.z;
+        ballY = 1.15;
       }
     } else if (kind.includes("fumble")) {
-      carrier.position.x = THREE.MathUtils.lerp(los, endX, u);
-      ballX = carrier.position.x + Math.sin(u * 12) * 0.8;
-      ballY = 0.4 + Math.abs(Math.sin(u * 10)) * 0.8;
+      rb.position.x = progress;
+      pose(rb, u, "run");
+      ballX = rb.position.x + Math.sin(u * 14) * 0.7;
+      ballY = 0.35 + Math.abs(Math.sin(u * 12)) * 0.7;
     } else {
-      carrier.position.x = THREE.MathUtils.lerp(los - 4 * dir, endX, u);
-      defense[2].position.x = THREE.MathUtils.lerp(los + 2 * dir, endX + 1.2 * dir, u);
-      ballX = carrier.position.x;
-      ballZ = 0.3;
+      rb.position.x = THREE.MathUtils.lerp(startX - 4.5 * dir, endX, u);
+      pose(rb, u, "run");
+      defense[2].position.x = THREE.MathUtils.lerp(startX + 2 * dir, endX + dir, u);
+      pose(defense[2], u, u > 0.75 ? "block" : "run");
+      offense.slice(0, 7).forEach((p) => {
+        p.position.x += Math.min(u, 0.7) * 1.4 * dir;
+        pose(p, u, "block");
+      });
+      ballX = rb.position.x;
+      ballZ = 0.15;
       ballY = 1.05;
     }
 
-    if (play.sc && u > 0.82) {
-      carrier.position.y = Math.abs(Math.sin(u * 20)) * 0.45;
+    if (play.sc && u > 0.8) {
+      const star = kind.includes("pass") ? wr : rb;
+      pose(star, u, "celebrate");
+      star.position.y = Math.abs(Math.sin(u * 16)) * 0.25;
+      sparks.forEach((s, i) => {
+        s.visible = true;
+        const a = (i / sparks.length) * Math.PI * 2;
+        const r = (u - 0.8) * 18;
+        s.position.set(endX + Math.cos(a) * r, 2 + Math.sin(a * 2) * r * 0.6, Math.sin(a) * r);
+      });
     } else {
-      carrier.position.y = 0;
+      sparks.forEach((s) => {
+        s.visible = false;
+      });
     }
 
     ball.position.set(ballX, ballY, ballZ);
-    focus.set(THREE.MathUtils.lerp(startX, endX, u * 0.7), 0, 0);
+    focus.set(THREE.MathUtils.lerp(focus.x || ballX, ballX, 0.18), 0, THREE.MathUtils.lerp(focus.z, ballZ, 0.12));
   }
 
   function setCamera(name: CamName) {
@@ -284,11 +419,15 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   }
 
   function render() {
-    if (cam === "overhead") camera.position.set(focus.x, 58, 0.1);
-    else if (cam === "endzone") camera.position.set(focus.x - 22, 14, 2);
-    else if (cam === "stands") camera.position.set(focus.x - 2, 20, 24);
-    else camera.position.set(focus.x - 8, 16, 18);
-    camera.lookAt(focus.x + 12, 1, -10);
+    const want = new THREE.Vector3();
+    if (cam === "overhead") want.set(focus.x, 52, 0.1);
+    else if (cam === "endzone") want.set(focus.x - 26, 12, 1);
+    else if (cam === "stands") want.set(focus.x - 2, 16, 26);
+    else want.set(focus.x - 2, 18, 22);
+    camPos.lerp(want, 0.08);
+    look.lerp(new THREE.Vector3(focus.x + 2, 0.6, 0), 0.12);
+    camera.position.copy(camPos);
+    camera.lookAt(look);
     renderer.render(scene, camera);
   }
 
@@ -300,10 +439,5 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
     renderer.setSize(w, h, false);
   }
 
-  function dispose() {
-    renderer.dispose();
-  }
-
-  resize();
-  return { renderer, camera, setCamera, showPlay, render, resize, dispose };
+  return { renderer, camera, setCamera, showPlay, render, resize, dispose: () => renderer.dispose() };
 }
