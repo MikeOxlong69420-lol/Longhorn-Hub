@@ -43,6 +43,7 @@ import type {
 } from "./types";
 
 const GamedayApp = lazy(() => import("./gameday/GamedayApp"));
+const ReplayApp = lazy(() => import("./replay/ReplayApp"));
 
 const ORANGE = "#BF5700";
 
@@ -191,7 +192,7 @@ function StackRow({ top, body }: { top: ReactNode; body?: ReactNode }) {
   );
 }
 
-function GameRow({ year, g, showSite }: { year: number; g: Game; showSite?: boolean }) {
+function GameRow({ year, g, showSite, replayId, onReplay }: { year: number; g: Game; showSite?: boolean; replayId?: string; onReplay?: (id: string) => void }) {
   const site = g.l === "H" ? "Home" : g.l === "A" ? "Away" : "Neutral";
   const prefix = g.l === "A" ? "@ " : g.l === "N" ? "vs " : "";
   return (
@@ -212,6 +213,11 @@ function GameRow({ year, g, showSite }: { year: number; g: Game; showSite?: bool
         {scoreLabel(g) ? <span className="game-score">{scoreLabel(g)}</span> : null}
       </div>
       <span className="row-actions">
+        {replayId && onReplay ? (
+          <button type="button" className="link-btn" onClick={() => onReplay(replayId)}>
+            Watch Replay
+          </button>
+        ) : null}
         <a className="out-link" href={ytGameUrl(g.o, year)} target="_blank" rel="noopener noreferrer">
           Watch ↗
         </a>
@@ -643,6 +649,9 @@ export default function App() {
   const [classicFilter, setClassicFilter] = useState<string>("all");
   const [classicView, setClassicView] = useState<"full" | "queue">("full");
   const [gamedayOpen, setGamedayOpen] = useState(false);
+  const [replayOpen, setReplayOpen] = useState(false);
+  const [replayId, setReplayId] = useState<string | undefined>(undefined);
+  const [replayDates, setReplayDates] = useState<Record<string, string>>({});
   const [recScope, setRecScope] = useState<string>("texas");
   const [recTag, setRecTag] = useState<string>("all");
   const [selectedSchool, setSelectedSchool] = useState<string>("");
@@ -661,6 +670,29 @@ export default function App() {
     requestAnimationFrame(() => {
       explorerRef.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     });
+  }
+
+  useEffect(() => {
+    fetch(`${import.meta.env.BASE_URL}data/replays/index.json`)
+      .then((r) => r.json())
+      .then((rows: { id: string; date: string; plays: number }[]) => {
+        const map: Record<string, string> = {};
+        for (const row of rows) {
+          if (!row.plays) continue;
+          map[row.date] = row.id;
+          const prev = new Date(`${row.date}T12:00:00Z`);
+          prev.setUTCDate(prev.getUTCDate() - 1);
+          const key = prev.toISOString().slice(0, 10);
+          if (!map[key]) map[key] = row.id;
+        }
+        setReplayDates(map);
+      })
+      .catch(() => undefined);
+  }, []);
+
+  function openReplay(id?: string) {
+    setReplayId(id);
+    setReplayOpen(true);
   }
 
   function openTab(next: MainTab) {
@@ -990,7 +1022,10 @@ export default function App() {
           <div className="hero-next">Next up: {nextGameLabel.replace(/^Next up:\s*/i, "")}</div>
           <div className="hero-updated">Last updated: {lastUpdatedText}</div>
           <div className="link-row" style={{ marginTop: 14 }}>
-            <button type="button" className="primary-btn gameday-launch" onClick={() => setGamedayOpen(true)}>
+            <button type="button" className="primary-btn gameday-launch" onClick={() => openReplay()}>
+              Watch a game replay
+            </button>
+            <button type="button" className="link-btn" onClick={() => setGamedayOpen(true)}>
               Enter Gameday at Texas
             </button>
           </div>
@@ -1047,7 +1082,7 @@ export default function App() {
                 <div className="sub-label">Archive Games ({searchResults.totalGames})</div>
                 <StackList>
                   {searchResults.games.map(({ year, g }) => (
-                    <GameRow key={`${year}-${g.d}-${g.o}`} year={year} g={g} />
+                    <GameRow key={`${year}-${g.d}-${g.o}`} year={year} g={g} replayId={replayDates[g.d]} onReplay={openReplay} />
                   ))}
                 </StackList>
               </div>
@@ -1425,7 +1460,7 @@ export default function App() {
             <div style={{ marginTop: 12 }}>
               <StackList>
                 {archiveRows.map(({ year, g }) => (
-                  <GameRow key={`${year}-${g.d}-${g.o}`} year={year} g={g} showSite />
+                  <GameRow key={`${year}-${g.d}-${g.o}`} year={year} g={g} showSite replayId={replayDates[g.d]} onReplay={openReplay} />
                 ))}
               </StackList>
             </div>
@@ -1892,21 +1927,26 @@ export default function App() {
           <GamedayApp onClose={() => setGamedayOpen(false)} />
         </Suspense>
       ) : null}
+      {replayOpen ? (
+        <Suspense fallback={<div className="gameday-loading">Loading replay…</div>}>
+          <ReplayApp startId={replayId} onClose={() => setReplayOpen(false)} />
+        </Suspense>
+      ) : null}
       <nav className="dock" aria-label="Main sections">
         {(
           [
             ["home", "Home"],
             ["news", "News"],
+            ["replay", "Replay"],
             ["classics", "Watch"],
-            ["basketball", "Hoops"],
             ["gameday", "Gameday"],
-          ] as [MainTab | "gameday", string][]
+          ] as [MainTab | "gameday" | "replay", string][]
         ).map(([value, label]) => (
           <button
             key={value}
             type="button"
-            className={value === "gameday" ? (gamedayOpen ? "active" : "") : tab === value ? "active" : ""}
-            onClick={() => (value === "gameday" ? setGamedayOpen(true) : openTab(value))}
+            className={value === "gameday" ? (gamedayOpen ? "active" : "") : value === "replay" ? (replayOpen ? "active" : "") : tab === value ? "active" : ""}
+            onClick={() => (value === "gameday" ? setGamedayOpen(true) : value === "replay" ? openReplay() : openTab(value))}
           >
             {label}
           </button>
