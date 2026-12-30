@@ -155,7 +155,7 @@ export interface ReplayScene {
 export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, mobile: boolean): ReplayScene {
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(0x87b4d4);
-  const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 400);
+  const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 400);
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: !mobile, powerPreference: "high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -201,23 +201,29 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   const standMat = new THREE.MeshStandardMaterial({ color: 0x6e675f });
   const seatMat = new THREE.MeshStandardMaterial({ map: crowdTex });
   for (const side of [-1, 1]) {
-    for (let row = 0; row < 10; row++) {
-      const deck = new THREE.Mesh(new THREE.BoxGeometry(128, 1.1, 1.5), row < 6 ? seatMat : standMat);
-      deck.position.set(0, 1.2 + row * 1.15, side * (29.2 + row * 1.45));
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(136, 22, 18), standMat);
+    wall.position.set(0, 11, side * 40);
+    scene.add(wall);
+    for (let row = 0; row < 12; row++) {
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(132, 1.15, 1.7), seatMat);
+      deck.position.set(0, 1.3 + row * 1.2, side * (28.6 + row * 1.35));
       scene.add(deck);
     }
   }
   for (const end of [-1, 1]) {
-    for (let row = 0; row < 7; row++) {
-      const deck = new THREE.Mesh(new THREE.BoxGeometry(1.5, 1.1, 62), seatMat);
-      deck.position.set(end * (63 + row * 1.45), 1.2 + row * 1.15, 0);
+    const wall = new THREE.Mesh(new THREE.BoxGeometry(16, 14, 78), standMat);
+    wall.position.set(end * 72, 7, 0);
+    scene.add(wall);
+    for (let row = 0; row < 8; row++) {
+      const deck = new THREE.Mesh(new THREE.BoxGeometry(1.6, 1.15, 70), seatMat);
+      deck.position.set(end * (62.5 + row * 1.35), 1.3 + row * 1.2, 0);
       scene.add(deck);
     }
   }
 
-  const crowdN = mobile ? 4200 : 9000;
+  const crowdN = mobile ? 5000 : 11000;
   const crowd = new THREE.InstancedMesh(
-    new THREE.BoxGeometry(0.72, 0.95, 0.5),
+    new THREE.BoxGeometry(0.95, 1.15, 0.62),
     new THREE.MeshStandardMaterial({ color: 0xbf5700 }),
     crowdN,
   );
@@ -227,12 +233,12 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   const white = new THREE.Color(0xf3efe8);
   for (let i = 0; i < crowdN; i++) {
     const side = i % 2 === 0 ? -1 : 1;
-    const row = Math.floor(i / 200) % 10;
-    dummy.position.set(-63 + (i % 200) * 0.63, 2.15 + row * 1.15, side * (29.3 + row * 1.45));
+    const row = Math.floor(i / 220) % 12;
+    dummy.position.set(-64 + (i % 220) * 0.58, 2.2 + row * 1.2, side * (28.7 + row * 1.35));
     dummy.updateMatrix();
     crowd.setMatrixAt(i, dummy.matrix);
-    const awaySection = side > 0 && i % 5 === 0;
-    crowd.setColorAt(i, i % 17 === 0 ? white : awaySection ? opp : orange);
+    const awaySection = side > 0 && (i % 220) > 150;
+    crowd.setColorAt(i, i % 15 === 0 ? white : awaySection ? opp : orange);
   }
   scene.add(crowd);
 
@@ -242,14 +248,14 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
 
   const postMat = new THREE.MeshStandardMaterial({ color: 0xf0c43a });
   for (const x of [-60, 60]) {
-    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.12, 0.12, 4.2, 6), postMat);
-    base.position.set(x, 2.1, 0);
-    const cross = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.12, 6.2), postMat);
-    cross.position.set(x, 4.2, 0);
-    const upL = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 6, 6), postMat);
+    const base = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 6, 8), postMat);
+    base.position.set(x, 3, 0);
+    const cross = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.22, 7.4), postMat);
+    cross.position.set(x, 6, 0);
+    const upL = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 8, 8), postMat);
     const upR = upL.clone();
-    upL.position.set(x, 7.2, -3);
-    upR.position.set(x, 7.2, 3);
+    upL.position.set(x, 10, -3.6);
+    upR.position.set(x, 10, 3.6);
     scene.add(base, cross, upL, upR);
   }
 
@@ -263,12 +269,18 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
   const refs = [person(new THREE.Color(0x111111), new THREE.Color(0x111111), new THREE.Color(0x111111), ""), person(new THREE.Color(0xeeeeee), new THREE.Color(0x111111), new THREE.Color(0xffffff), "")];
   refs.forEach((r) => scene.add(r));
 
-  const benchN = mobile ? 10 : 18;
+  const benchN = mobile ? 16 : 28;
   for (let i = 0; i < benchN; i++) {
     const homeSide = i < benchN / 2;
-    const p = person(hex(homeSide ? game.home.color : game.away.color), new THREE.Color(0xf4f1ea), new THREE.Color(0xf4f1ea), "");
-    p.position.set(-16 + (i % (benchN / 2)) * 1.7, 0, homeSide ? -27.4 : 27.4);
-    p.scale.setScalar(0.92);
+    const staff = i % 4 === 0;
+    const p = person(
+      staff ? new THREE.Color(0xf4f1ea) : hex(homeSide ? game.home.color : game.away.color),
+      new THREE.Color(0x222222),
+      new THREE.Color(0xf4f1ea),
+      "",
+    );
+    p.position.set(-22 + (i % (benchN / 2)) * 1.55, 0, homeSide ? -27.2 : 27.2);
+    p.scale.setScalar(1.15);
     scene.add(p);
   }
 
@@ -427,9 +439,9 @@ export function createReplayScene(canvas: HTMLCanvasElement, game: ReplayGame, m
     if (cam === "overhead") want.set(focus.x, 52, 0.1);
     else if (cam === "endzone") want.set(focus.x - 26, 12, 1);
     else if (cam === "stands") want.set(focus.x - 2, 16, 26);
-    else want.set(focus.x - 2, 18, 22);
-    camPos.lerp(want, 0.08);
-    look.lerp(new THREE.Vector3(focus.x + 2, 0.6, 0), 0.12);
+    else want.set(focus.x - 6, 22, 24);
+    camPos.lerp(want, 0.22);
+    look.lerp(new THREE.Vector3(focus.x, 0.5, -4), 0.25);
     camera.position.copy(camPos);
     camera.lookAt(look);
     renderer.render(scene, camera);
