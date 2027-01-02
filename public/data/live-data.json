@@ -1,6 +1,6 @@
 {
-  "lastUpdated": "2027-01-01T03:29:11.605Z",
-  "lastUpdatedLabel": "Thu, Dec 31, 2026, 9:29 PM CT",
+  "lastUpdated": "2027-01-02T03:03:21.746Z",
+  "lastUpdatedLabel": "Fri, Jan 1, 2027, 9:03 PM CT",
   "currentSeason": {
     "y": 2026,
     "w": 11,
@@ -176,7 +176,7 @@
         "n": "College Football Playoff First Round Game"
       },
       {
-        "d": "2027-01-01",
+        "d": "2027-01-02",
         "o": "Wake Forest",
         "of": "Wake Forest Demon Deacons",
         "l": "N",
@@ -190,19 +190,33 @@
     ]
   },
   "nextGame": {
-    "date": "2027-01-01",
-    "weekday": "Friday",
-    "time": "7:00 PM CT",
-    "tv": "ESPN",
+    "date": "2027-01-02",
+    "weekday": "Saturday",
+    "time": "3:00 PM CT",
+    "tv": "ABC",
     "opponent": "Wake Forest",
     "opponentFull": "Wake Forest Demon Deacons",
     "texasRank": 5,
     "oppRank": 4,
     "location": "N",
     "note": "College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential",
-    "label": "No. 5 Texas vs. No. 4 Wake Forest · College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential · Friday, Jan 1, 2027 at 7:00 PM CT on ESPN"
+    "label": "No. 5 Texas vs. No. 4 Wake Forest · College Football Playoff Quarterfinal at the Rose Bowl Game Pres. by Prudential · Saturday, Jan 2, 2027 at 3:00 PM CT on ABC"
   },
   "news": [
+    {
+      "t": "Biles, Manning detail what makes Texas dangerous to play against",
+      "s": "ESPN Texas",
+      "d": "1 Jan 2027",
+      "u": "https://www.espn.com/video/clip/_/id/50935881/biles-manning-detail-makes-texas-dangerous-play-against",
+      "ob": false
+    },
+    {
+      "t": "Steve Sarkisian emphasizes Texas' focus points ahead of Rose Bowl",
+      "s": "ESPN Texas",
+      "d": "31 Dec 2026",
+      "u": "https://www.espn.com/video/clip/_/id/50935752/steve-sarkisian-emphasizes-texas-focus-points-ahead-rose-bowl",
+      "ob": false
+    },
     {
       "t": "Texas' Justin Cryer recruits his Avengers squad at Rose Bowl Media Day",
       "s": "ESPN Texas",
@@ -218,24 +232,10 @@
       "ob": false
     },
     {
-      "t": "How could weather impact Texas and Wake Forest at the Rose Bowl",
-      "s": "ESPN Texas",
-      "d": "31 Dec 2026",
-      "u": "https://www.espn.com/video/clip/_/id/50929296/how-weather-impact-texas-wake-forest-rose-bowl",
-      "ob": false
-    },
-    {
       "t": "Texas' iconic win tops best moments for teams at their CFP bowl sites",
       "s": "ESPN Texas",
       "d": "31 Dec 2026",
       "u": "https://www.espn.com/college-football/story/_/id/50924352/college-football-quarterfinals-site-notable-games",
-      "ob": false
-    },
-    {
-      "t": "Desmond Howard: Arch needs to play his ‘A-Game’ for Texas to beat Wake Forest",
-      "s": "ESPN Texas",
-      "d": "29 Dec 2026",
-      "u": "https://www.espn.com/video/clip/_/id/50909556/arch-needs-play-a-game-texas-beat-wake-forest",
       "ob": false
     },
     {
@@ -260,59 +260,10 @@
       "ob": false
     },
     {
-      "t": "Steve Sarkisian highlights need to reset ahead of postseason",
-      "s": "ESPN Texas",
-      "d": "19 Dec 2026",
-      "u": "https://www.espn.com/video/clip/_/id/50834145/steve-sarkisian-highlights-need-reset-ahead-postseason",
-      "ob": false
-    },
-    {
-      "t": "Rose Bowl Makes Historic Move Ahead of Texas-Wake Forest Game",
-      "s": "Sports Illustrated",
-      "d": "30 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxOX0F4V2hEeXhlSktObmI0LUctN09na3U4bngtUXZlbE1VYlk1c0NTMThaY21XbmNtVWZqVmJ5WXBXZnVHZTlCMlg5TVR6QWRIbmVvaVRzeXBLdHFBcGZ2eTVEeEF0Ql93dHVrdVM0UEtURFk0VFlQYW43UVpER3A5OHpscWZJNHVTdmpIcWQ2ZW41T0lQd2FMNUlibHVoa3dmY0x1dQ?oc=5",
-      "ob": false
-    },
-    {
-      "t": "Texas 34-20 Missouri (Nov 7, 2026) Final Score",
-      "s": "ESPN",
-      "d": "21 Jan 2026",
-      "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNU2FKRGttam9HaDFXVjlZUUxObmlrZ1JrenZmb3F6NlhRNEpTMzJjWkRhQmM5VDloZXpZSWRWQk9aZi1sdEUyMlpUbnJaNnFvbjRmSC0wTUMwZnlFdnE3QmlUaElTWDJpT2t2ZjVMN2xuRnRWZHBaWXVvQzZZLXlnaFhB?oc=5",
-      "ob": false
-    },
-    {
-      "t": "Vince Young to Arch Manning: Texas Longhorns Rose Bowl history is epic",
-      "s": "USA Today",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMizgFBVV95cUxQU3M4ejUxUF9yRkNNMG9qQVZDYXJ0bkVpYkljQW1IZVhMTkUyWWM1OGk3Vl94ZVJJdHpRTzlGS29GMzBoNDBPM1NqTXFQOE44QWp1Ym4yT09nck4yaW5tdmZJc19ZN1dJSFdlNE1uLXJoMGNwdndKVDdVakpOSVA3RW53bURsUDhUanJlblZrWnBUbXNoVzRnRnVhQ29wdkVST3lWb2lySlBTWWF5b2V1TEF3bGRiaW9Mc0I2N3ZKTndBckFtSVRiM3NqOGdnQQ?oc=5",
-      "ob": false
-    },
-    {
-      "t": "Arch Manning dodges transfer portal questions as College Football Playoff looms for Texas | OutKick",
-      "s": "Fox News",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcDV4b3cxSkh4cWFvSmlGZWF5YTZGNnM3X0lRd0lDUXY0d3V6QzlWam1sY0pZcnZDNW5GUHR2elZJY1FfRmNjR2JpMTlHaVBPYUxfS0s3M21IT3Zlal9mTThsVUc3aDNFRkxsZDdXWFN6eW1iUHJlbjJ6OFhDX0phZFJBeW9PSVNQTEp4eUNBd3ItRk8tVGVGS1pKdmFNOWtjeXdhS3I3SmtYaEI3NEtHalBOZVdXVkVMdGdLVTBB?oc=5",
-      "ob": false
-    },
-    {
-      "t": "College football predictions, picks for every New Year’s Week bowl game",
-      "s": "New York Post",
-      "d": "30 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPbDlaMnNqQzIyOGg0cFdFTnNwT1N0QzYzN3BRaTJRanpPTXU5aDBKX29XdVBtcWR6dUthd09HSm5rVGtXdWcycEIwV28tVWdsNmNhRmRsSHBlZDN3TE40RU03R0xURTV6RlNQTndObjE2bGxUVWpQaUVZNTdDaV9IWVRmQlV6cXhhTktGeWRWSDdWTTlPUHJsbVV3QlF2MUQ3cGNJU3lXWmZLMU9f?oc=5",
-      "ob": false
-    },
-    {
-      "t": "Florida 27-24 Texas (Oct 17, 2026) Final Score",
-      "s": "ESPN",
-      "d": "21 Jan 2026",
-      "u": "https://news.google.com/rss/articles/CBMigAFBVV95cUxPTHdUOGJSUG0xcVpKMzlQODZzVExlVG9TYmptc3BNc0NYd2xsY2wxbTJNc2Y3QnJlU3pMQTRUMHY4MXNuVVFqNlFnX1FybGE3OTlrNUpoMlluWUFmRHJiUzBCeGhpaDBPWXM2S18zbnhGd1FqM2RoUUItVmJGeWtQMw?oc=5",
-      "ob": false
-    },
-    {
-      "t": "Rose Bowl parade postponement won’t impact game’s schedule, for now",
-      "s": "Burnt Orange Nation",
-      "d": "30 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOXzlfQmNOX3A1aUFnS25BUWxhbTMtd2hPVk5tZWM5aGkzVERxamphNTFSbzNQRmxMcGtwWXE4SzIzOUo1ZUxHRlMxcmlDRm5rV2E3N2FrdVc1SjM0eGFKUWl3TE5YYUM1S25kbXlXSi12eVU2RHo0OHdTSERQWWk2YjlrclNmMXRpdXRLY2FXZExORTg2dnBONnp2Zk5UTkpWQWc?oc=5",
+      "t": "Rose Bowl postponement leaves Texas and Wake Forest fans scrambling",
+      "s": "The New York Times",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxOdUpZbUZuRmZlN0g1d0xqNlN1VGhRXy1hNTRLcmw2ZDFxWmFUSE1GMEQ3SFRSSFh1MmVycGRsOWE5ODFUbXI5MV80cmlhZTlwUU5JTldocXBySThEelVDNDBkeVdEeDlHWktPMzhQY1RZNEhyTWM0VlBuSnN4eVN4ZnZsOVdvMkprQS0xUGlYQWxmMkk3RGpMS2o0UTBFYkxUZFdrMENLcFpqVEd1RlJVRzE1M0Q?oc=5",
       "ob": false
     },
     {
@@ -323,73 +274,129 @@
       "ob": false
     },
     {
-      "t": "Texas S Derek Williams to return for 2027 season",
-      "s": "Burnt Orange Nation",
-      "d": "30 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxObGxGQjliUU9pUHlyM01FWnZHY2F5NnVELUY2aGttY0p3MWs2NXNUTjloZ2dlZnpOUzhkSG5RaTVyOWM2d0QxaWloQmVUOGR1WTRuQVJrRTlWaWh5MS1ZbXlrMEtVTnAyWmV6U180dDBidEtiOGZjbVhwRGdZVmxXRnBibEFualBia3U2R0lBQkhlYUo4U0VxM1JFazJkTlhmaXFMX1VkM0lzZlln?oc=5",
+      "t": "Texas Longhorns Transfer Portal Intel: Top Tight End could be on Horns radar + Elite LB update + Safety to know",
+      "s": "On3",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPeVdPdHkwaTlsU2w4VjFqbVplYi1zSUZXWjZ2QlNJVFRoRFlVVUx5UzNqamRtbGlwTHJiYVMtMURIV2FHS3RjNEQwWmlmWU9KaWxMX1VzQThLQ3ZYeXdNNzJ2TEJrallsMEZ5SGFvcE1nbHJBWWVtb3BmQlNEY3p4ZGVEc2VycFF3R0tlR3JrZ3lhVERUM25ic1dBT01YeFkyUnhIbElEMXN6dkJ0TFN1ZFlkYmh3aTdRa1pNY1FvZElxT09XUTFCOHRQVXU1cGVXYlplTWR1emZCVXE1LXJHcnE0OU1aeXprVEE?oc=5",
       "ob": false
     },
     {
-      "t": "Texas Football: How to Watch the Longhorns in the Rose Bowl",
+      "t": "Who Will Georgia Face in the College Football Playoff Semifinals?",
       "s": "Yahoo Sports",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeUF1R19lMHEwZko3cUtyY3YtSkhqZ1NpSlNuTDE3WkJaYjBsTlpLM2k3eWNNZXhrUmR5M0pVd2ptN0FJSHhMMFdUYmh0MDlwYmo4VEdWQ0ZTU0xCQnNrTWdDelZQYldwZ28wWGNYXzF6andHdlVDczN1MVdjQTFIeHllbWRtYzlMVzJ1MU1yY0lqWjVfYXBhMnA1SHJvOXdWTS1J?oc=5",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQNGktOVBKdkw5RnVrYlZHUk1Wb245cFVrZFA3bzVkVDZiRU1XUUVpdE9xTUhBOEZVaWxSYnVPYnM5SEx4WnZxUFMzNy1aM3VJT20tRFZSbFV3X0ZJTWh5Y3FaQmZUVGJaem9FOUFqTDhXTHMxWkpxNTFkbXpCS25YSlk3bVdkdnhDTzFqdEZINElnWnA1bTdTODY3QnEwWnJTRk5BZVJ3?oc=5",
       "ob": false
     },
     {
-      "t": "BON Roundtable: Can Texas knock off Wake Forest?",
+      "t": "5 Best College Football Picks Against the Spread: January 1 & 2, 2027",
+      "s": "College Football News",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNS0licVFBVmFhLWo3WmxyV1ZnM25OdmZRTjBKSGhOeFpTUER0ZkhGeGliT25xRjNyUk8xQS03RnE0UXpKcmV2U0hKQnU3eUgtRHJ3QVpYSm5pb2I4dFVyWVBzZUttOXFCaUQ5c0V4Y2x0dzZiOTFDSm9OTzd2aTNPN1RDNVpSZzRhRXVHdDg1amtVRDQ3S2R1SXNhQWtraGwxUW5qWVBfRQ?oc=5",
+      "ob": false
+    },
+    {
+      "t": "CFP committee’s punishment comes back to haunt Texas",
+      "s": "Burnt Orange Nation",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdHllWVl1OXFhUnBIc05ZS2V6N1ZGRnBDOWRTSnVrVzhIczh1UFNDY2VodUN0dURod29QYUJ6VVlWbVEzbVNnU2wyVl9YUml4MG9JdGJQb2duM2NVTTR3dWw0ZU10bHhTclpPcEdpZEk3VVY5dm0xZHdjOUc3UU5uWlFjaWpPd3BqRGhoLW1lQ2tDMmQ3VHAxMUh6dTJFcW1rRzVNeGZKYlF3LWM?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Tracking potential Texas transfer portal targets: Clemson WR Bryant Wesco Jr. plans to enter portal",
       "s": "Burnt Orange Nation",
       "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPb2Mwa25DQXAyS1hkNUFsQjJneEFiZFRhSzgyZDYwcUsyZkxJZVM2cEY0ei10MUpabS1DcGVKMW5sVTVIVEZ2bGM2UVFKeDJrZ184bS0ya25fSjk1emhKb3FhLUlIdElkTlhuRDh3MkpHWEFfaGF3RG10dHVMc3dMYWJVemhtVW5TTFcweVUxZ0haM1pjQjI1MGJlcGpFczg1a2pYUHZ1b2FqOUZXOHF6ejZxZm90cTF3VE44?oc=5",
+      "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOR0FBZHRVNXNYWFVHSWt0NXJ3Z1BjSVU4WUxTcmVESXpxdkxfTDlJakRrcEUxMlVER0dyMEZHNUVpZDg5MEc2M2dGbUFjYktvckVlYlFyOTZYd0Mwcmpuc3ZuWmFldlp1eFJlWFFjZ2tNWGtkT2VrREwyTHR4bFRtZlRqNzlVSzI3UjB0X2FmeGtmbXd1XzdrR1ZxeWhvWS1zTlZXRlFPZUlwWjE3RjFndllJZkk1al9wa0E?oc=5",
       "ob": false
     },
     {
-      "t": "Does Texas play today? Longhorns' schedule for Thursday, College Football Playoff",
-      "s": "Austin American-Statesman",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxPb1ZWWVFrSHUxZkNyR0NxcWRXMDZIc094ZmpzUnczcmpPYlNJLTM3cmhvNnlfX3JNUldIVmY1VTUwRHF5RnI3aVJVaGlXTlhwY05RUk9hMG1pRVpkeGlNVHZlSFNBMS1kN09CRnBVLVUyQXRBTnpOUU5wX3N3VFQ3UVBBcm9fRExwRmxMa2syaHY1Y241NUVNaGw2WDh0MlFnNlE?oc=5",
-      "ob": false
-    },
-    {
-      "t": "How to watch CFP Quarterfinal No. 5 Texas vs. No. 4 Wake Forest: TV channel and streaming options for January 1",
+      "t": "Texas vs Wake Forest live updates as Rose Bowl is postponed: Saturday start time and updated weather forecast",
       "s": "The New York Times",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQMGxRakFrNTBWc043X0lvSG1faGdONUdNOFdwLWgwSHlxTDNLMms2ckROV3J1WFk4WUZyNUN5OWxLNmtTNFhUclRHYUFCMy14dW93amJ0X1JocFdYM1EzSG5sX3VHaXA1SFo5MzV5WTNDSGNHbHVVYkVfZFktODNTaTlvdE9WREEyczhuaXRjdUl6cTR3eXhtWExMQWhZVTZY?oc=5",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxONXZOUHAtSlRXSFc1bUVlREVCSXdEQ2JUMDhfZWduMC1Yemx1ZGNFYmlHTnB4Rm9DbUNQdWhlZjhVYUx3RWxmRktGSlYzVDNyVGVnWEt5ZVoxSDd0alp5cUszcGpFaGs1cXR3U0RUZWpDVi1iOG1EcWVXNXh1VHJUZTVWY0Q5M2ttLXo3SVlJc1FBMXNXRmVDZnk3UmtVYXVzN2NyeFhuX3BEdDd4Vjh4WmxvV1lMUFFTSnpvV3phcGFleXVJRy00NnR6UzFZcFdNbE5PMWdB?oc=5",
       "ob": false
     },
     {
-      "t": "Where to watch Texas vs. Wake Forest: TV channel, kickoff time, odds, prediction for Rose Bowl",
-      "s": "CBS Sports",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPWEpRV2ZhSWREdlFzUFV3RHVoZU5jLVNqeGZYX1JTMlowOTJVbWd4V0g0Rm5YNmZ2MFJlZEVLTkJOTndhRFZIYWhzSWlGd2Rzb240Vmg3OVR5TkFDdWw3NTAzVUJFdDhIWWExVXRhTUlBMjlZVjZIeU4xMkhKaS1ERXFja3Z6T1Z2NVVSSXpIRVBCNXI3UWE0enUzWFdZNFB1dlh6blFQR3R0QW9veGduR21GeHZGUW1KTWVDRXdVaFpUVFdmalE?oc=5",
-      "ob": false
-    },
-    {
-      "t": "Will Muschamp Is Right, And Texas Should Worry About Wake Forest",
-      "s": "FOX Sports",
-      "d": "29 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPX212N1MyMWE4LURyU0c4TU9QLWEzd01HRkxQU2kzREkwVi1iR0ducjlONFN2TWh0QWYzaVVKQWJrMDQxZ3pvZWtXNXdaQ3FwUlhlWElJUnUzRUNoZHQ3X1FYbkJ5RkdTSjMzNE0tMkh2N3VfeW54RG5tTmtsaktlY1YydVMtMEF0ak9EX0tUcWZTdjk3cWJKR01KZ1g1X2pfZ1pSb0FGUlQyeExPTERyYmNn0gGyAUFVX3lxTE9tV2piYVI3b2hUeE9XV05Zc0psdm9FcmFtcjRHZEJ1RE95NHh5MVZoUTlENUFFdFdEaEc0VDkwX2dLeEZxMUR2dmpKSWNHTWUtVHdJcmpQSng2RXNRTGpSUDBHR2pzbXZrWHczNUZud2xXQVY5YzZBd1h1eTN6MV92bU5hblIzOUJxV0ZXbi1MeWpLN1dqYzVSZDBDTjZwbExVaFZsd3BYQktmN1owQUNCS0E?oc=5",
-      "ob": false
-    },
-    {
-      "t": "No. 5 Texas vs. No. 4 Wake Forest: How to Watch, Odds, Injuries and More",
+      "t": "Steve Sarkisian Releases Statement After Rose Bowl Postponement",
       "s": "Sports Illustrated",
-      "d": "30 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxPOUJxeUVhdVNiNG9FdkpCd3NpMjdDb0VWeDJ1YW9FRUhBLWdkMF9MelltYmNuNjlNc21jbTVUVTFmS0VRVXdqay1MYXJMNFRBUkU5TnpEdFFRcngyZWFSaHQtTF8wUy1YZ2Jha0lrRWRhbUd5WF8zM21tOWc5NEZtMlJQUm0yMHZSVG5rbEwyczJMUk1VdlFtZkNtMU05QTg4YnNYUzAzMVIxX09l?oc=5",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPU3BMeUh5RlJ1WXVuWUtaNlZLNC1UZm9qQmlVYkJBS2daS1F2Yk5sR2xkUVlwMTBoVTRQejRZZHItSlZLQnNpUUVJWmd3eGhoTnNBQnMxQ1RfYUxKZlVIeUhYSDJWVFM1aUpIekN0UlhpbE1TWDVqZExnNjVWc2x5UkFMSDBLNVo2cWl2YVRoUEF2ZWRhb1lza0tZT3FOVDhNdXNDMmpMT3E?oc=5",
       "ob": false
     },
     {
-      "t": "3 transfer portal targets Texas football must sign to reload for another CFP run",
+      "t": "Arch Manning shares cold 6-word verdict on brutal Rose Bowl weather",
+      "s": "New York Post",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPa3RCd1MzdDRZRHlWN0Ntb1UxWVNSQTU4QmhIZlZoZmt3V2JMVzdjdlRsMGkwZ3FsZmNNOThiZEFjXzRSTkQ0NGFCUGhxeXZnMVBsNWt4ZnQ5a2tCYld4XzhGcENXbG5lMlhZTnZTaFN0cF93cmNablZTcTVfZnNWbnZnRUNNUUo4OU0zbUNybExGOHI3M1IxMjlTNnU?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Texas vs. Wake Forest Rose Bowl: New kickoff time, how to watch",
+      "s": "Austin American-Statesman",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQTmtOVVJqSUVJTFhvT1gyZFZQUXpOTjZBM3BjS09CNk4tZDl5NEluUVNGMEtVNTZDcHByYkowUlAwajVIYWtwMEVpZXZzWmJEbEh0V2IyX1pXMUFqbzFWS0luV254WTFJZ3pHeHhNWV9jcktURGc0eElJeElEU19sT2hPbjVNUHZZb0ZoZzU1dmgzRDlBTFNuRkRZMVFjY0NO?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Wake Forest vs. Texas Football Score: Rose Bowl Moved to Saturday",
+      "s": "NC Football News",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxNOTF2S19XUlp6NHc0QUdNVVlYekdnWE1BNUVNSGZfelEwdU5wU2tQTTFkRlAybjFRcC1NSm1hZk13OGVtektjRmpKbEotU2NNbUtQaERQTF9UWXk0UEg5VnIyd3plckVQenFpbUJUVEJtalltOWdZb0l4WXBXWTVoTEtZSXMteHBKSE15OHVsdXZEdWZqN0NOaTlObw?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Texas-Wake Forest Rose Bowl game postponed to Saturday due to severe weather, flooding",
+      "s": "KEYE",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPVktmWHBhOV9tSU51OGs0QWJtODFmSXVrU0phNVlTY0Z3Y01JMlMyYjlZblctZlpQUXV3RnpMM2VsZ1VLODAwSzM4OENtUmhWQlk5UXNKV1NXRFpFUFloRktuM3VUczI0OXZ2SEpSZk8tMmJVaFZEQmQxU0VncmxSUHZpNmFuS2NxOFl4ZXhMQjJIUzlwbXBDTVpNZF9xQVYyVkJBMWNuNDFOYW11SVEyQXlScTdqVk1UZ3c?oc=5",
+      "ob": false
+    },
+    {
+      "t": "How to watch Texas vs Wake Forest in the College Football Playoff tonight",
       "s": "Yahoo Sports",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcDRyRUs2TUNfcEEyRTZ4TlF6NUk3RTZEdlBEUlpQVEdOY2x3SDNGNHNSYUFMTnFBTGdDdmNBVVlGVXZhUUNLbHJUdWRIRF9sU1lqMWU5WG1fNldPQlRyRHRhNlZkQ3JDUTA1NUVmc2RvTks2VG5WZl94X3hvaU1oTFA0WklEYTl0N21uUDZoMTBzSlBPSmNVUjhkNUR5QQ?oc=5",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPMU81S3pOUl9IWVkxUVBaWG9xSjVmZGV6YUU1a0J6UUdGM25rTmdlYXpFVlM4TnU5NTJRb0k2TEhYUlNyalQ0X2dVazg2OGFDemx1SlpPLUR5UUJRRFktZ1ZIa0MwakxJYW5IcDdoOGE3ZUhXRXZzWUxLZmlhaVFaZEN2Z2ROWU9Bcll0SWNEUUxfaVA0b0xF?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Texas vs. Wake Forest Postponed Amid Weather Safety Concerns at Rose Bowl",
+      "s": "Sports Illustrated",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaWJHT3hOQV9RczFXOXdFUlM1UkVTbDE1MFBuY1B5dTFQNDRERTY1b0tpTS1EdE8xRjRVN2RxeHYyWUxRemtnVm1KREFkQVcySVlMbXhxMUV4LW5ha2hnY3oyR01OU0JsQmQ2U1pydERaT19rR2dfV0lsMWlFNXZoUm9nejAyYjAwRkFGRi1jWnJzWVBuYjFKYnFPUlR0UGNWek1rRENHVldFLWJOZnRadFgtNkY?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Move the basketball game? Texas Longhorns fans react to Rose Bowl postponement",
+      "s": "Yahoo Sports",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQcDVRX0JYTXRVb0pvTVc0TUtDck9va0M3aVFIWFRIUk5jQnUySHQ2ZmVkVzNpNml2UzRucFZaVlRBRlBSYlNNQUIyMWIxX3dCQlRSWVF4bXVxT3Q1SG5KdVJwV3V0RkJTZXdDYmdTU0xtU1NHa1pwc1JKQktPV01WckZzcVhBeHNkQ0dKZ3lVbERGNktpZHdkSldDNmZDTWVXNU1UVA?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Live Weather Updates for Texas vs. Wake Forest at the Rose Bowl",
+      "s": "Sports Illustrated",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVkRzWXVyeW11dmhRVk9Ram50LWZLa1NjeTVlOWNOTGQ5OFJNR0lldU52SnpFdGNhcjNUZ1JCeVZxb3VoeC1CSTRCR1MxY1ZUa2F4dG4zMGdVWkdfNkJYR293ODZ0ZHZuM1I4SHdBREpDQmZuSmRLQnoxc3c5SUhGcUpISGNBN3J1ZjlNSktaSmJwWDU2YzdFQ2FveTRrS1Zsd1JFTFNEcw?oc=5",
       "ob": false
     },
     {
       "t": "How to watch No. 5 Texas vs. No. 4 Wake Forest: Game time, TV, streaming, and more",
       "s": "Burnt Orange Nation",
-      "d": "31 Dec 2026",
+      "d": "1 Jan 2027",
       "u": "https://news.google.com/rss/articles/CBMixwFBVV95cUxQYXVBZDlVNElZVzBjenQ4OFlwaE42a3dIazBzQV9odklUT0hmUHFKdUtVbGh4WjA3ZXd2MEpTVEFNeGVYcFNYVFNiT3RaMThRdDlaQWhIOWdQTmw4eU1ZOEU2OF9CQkVmN1FUbFgxTGgyLXpWc0MxYkVzcTdwajJRLXNmMzVzMTV6RFVWTU5FTjlJRnJjSzd6eDVVS2hkZW1KRTlOZnRsQVZGU2g2TlZzSkNGV3NSWGN4dkQtSndCM1pSUE9jS1Jv?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Wake Forest vs. Texas CFP Quarterfinal game: How to watch the postponed Rose Bowl, TV channel, where to stream and more",
+      "s": "Yahoo Sports",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMijAJBVV95cUxPa1BIOVB4SllMLUttSVZBdFByVl90aGU2SE15NHlQbXBaSXhlV3VVRU9PZFFPeTFfQV8wUG1YckFyQzlFZE1oTV9qRkZPT2lDdHhMNk9ENkhsMHZtZFBkUGdRQ01uNTF2Q0hveks5RUoydlFIeDMwU1Z4Snd6TGVSbEVDX0VnalcydTQ5YnlFdEVjVWsxQXEzNENHRGVkc3JtY3NPU3NDencxaS1GS0NrRkx1TUlzUHc4UVdxQjcxeG8wcERldVlSZWtDTUxQUzZHWVVwRENvMk1vU1pPaTF1d3ZzZGVFUGdqM2l6LUl2d2tDTUxONjVmbUp2MkxpR05qejdrdGdGT3JwSy1U?oc=5",
+      "ob": false
+    },
+    {
+      "t": "Rose Bowl Ignores Weather Experts’ Urgent Calls to Move Texas vs. Wake Forest Game",
+      "s": "Yahoo Sports",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOTkZmYXM4Z3I4b1JtUUw0aDFrVDM0QVhTZVJBM0VWVnVKOF9yMkMyT1IzbmtnTHVzOWhVOWVKMk11QVc1dWo2T292bnhvaDNPVjVWb0ZBOExhbWN4VHVpbU9sLXAyaGI4cVE0RDdEZHdNUjNwa2F6NGtlamQ0UUtydUsyVG5QLTBXSFRYck4yZGE1NE0wc1hNYUhoYVJGdHZr?oc=5",
       "ob": false
     },
     {
@@ -400,17 +407,10 @@
       "ob": false
     },
     {
-      "t": "Texas football reveals special helmet details for Rose Bowl",
-      "s": "Longhorns Wire",
-      "d": "29 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQWTFVRzAtVHFsR01PeHpRckFrTGlMdVBkOGc0OXZlRjdrRko2QkxMblVxQU82SERsd0RCNHlzTUgwcHFWSmNlTHVUc1RmT0pjeldJU2tuNTN5U3ExTFg2a280THBtLUp3UTlCTjctdEtvZ1gtZEFsRjU1ZUlxNGduVFo3cTBCWFVCTWNNbnNySUxZSFBmUjZINTZubnNzd1JUcWVyanRIX0Y4MkZJM3pKdFExN0VoOTh5OWU5Y1NNb1BNYmxldkJlNkdod1piWVNkc1VxLXZhSWFySE92U3pKUmlKeEV1cC1lUmcwXw?oc=5",
-      "ob": false
-    },
-    {
-      "t": "Arch Manning Has One Priority When Asked About His Football Future",
-      "s": "Sports Illustrated",
+      "t": "Texas Football: How to Watch the Longhorns in the Rose Bowl",
+      "s": "Yahoo Sports",
       "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNQTg1elFpc1R6OVVtbEktSkpjNzBtd1BXYzQzd3dhQThmcXJtOU9aQmhUTmhjSVhGNXhHYnYyemNWd3ZWcXNfM2xSYmUwNG05U0Flb21hQ3N0QlhJbmcyWXNZbmJXTE53TVNGY0trQ3dpM0twUWRSWk9Ya2w2dWMydUV5NGNKNkNVRU5NOXJUQWtkSlQ4aGFTblY1ZEZtRng2SENvbUJEbVJLekEz?oc=5",
+      "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNeUF1R19lMHEwZko3cUtyY3YtSkhqZ1NpSlNuTDE3WkJaYjBsTlpLM2k3eWNNZXhrUmR5M0pVd2ptN0FJSHhMMFdUYmh0MDlwYmo4VEdWQ0ZTU0xCQnNrTWdDelZQYldwZ28wWGNYXzF6andHdlVDczN1MVdjQTFIeHllbWRtYzlMVzJ1MU1yY0lqWjVfYXBhMnA1SHJvOXdWTS1J?oc=5",
       "ob": false
     }
   ],
@@ -434,22 +434,10 @@
       "u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNS0ZFaktpVW1zTlhoeFpuVkVLXzJZZWVDZWUwOS1oT0JKSkcwU0FvYncwT0tjZGNsVjdLYlp4aDlCNFlVU0NVYWR1aTdvMU5VSWt1YkNmVWRrQ3k1dGhpZzk1OEJmVmVNR05oY2d1eEsyTl9qcTZkOE10WEV0N0FZZG5aM3JoYmxqODVOZ1ZoTXdyNktMUTBOYVlGUGJIMjhFREJqMGR1WGIwYkthUXNlSkVzdy0xMFZ2OVRYaG5yNXhIalBRaDlHN0hvWVpwdUk2MFl4SFRfYjlxX01FLXNRQw?oc=5"
     },
     {
-      "t": "Inside the Program: Texas’ New OL Changes, Arch’s Injury Status & RB Depth Chart",
-      "s": "Injury News",
-      "d": "11 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVG5tQU0wUTJmaWlvN1JfX0RuUDBJaDl3c0dzdmZ1M18wZklRWmxWcDBpNXo3TFJUZmFQcWdtOFlQcjF5TVBZNVRUakNYV0w4NmEwQ09WMnBCdnVBQlVZRFJzOVFYeVNhWnFiVlB3ZXBUdnhqRmlFaGtVZ25EdThUbHlLczlCU3YxTmgwQnJkMEdhZHVZb0V3QjQ4NjRseXRxT1FkeXNONVBKSllBR1NHbE02UnZqQkhSYUtGd2J1dw?oc=5"
-    },
-    {
       "t": "Texas edge Colin Simmons ruled out on pregame injury report",
       "s": "Injury News",
       "d": "27 Nov 2026",
       "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPS2V3bldRZ3JIc04xcUdPM0FNSnVDd2tWQmk1MkNlMTdZSldmbTNIMTJaaUt4SWJyZmx2NVVHLVVwdWl5Q1kzTFJ3SU1UTGh5TmVqLTdid2l0RFJyRmdHZ29xbkhtbUVGZkswNmVEd2kzYWdpM0l3R0FwRFFyYlE4NlFoczJtckNwVmlaQ0lmMEQyOURtaFpaM21yLURiUDJqY2JhUjVhS0MweXd5RnVjU0p5YUVQaFByNDQzWmlEV1AxNEE?oc=5"
-    },
-    {
-      "t": "Colin Simmons Among 4 Texas Players Questionable for SEC Championship",
-      "s": "Injury News",
-      "d": "3 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkpfUnh6UXBkamYzdDVBenVoeDZVUlc3WlI3OEVIaWhaR19oZndXRkRrc3hSUGZDS2kwYzdicTBBOWZ0Q3ZFOVQ5X0xjTFN2YmVENlo2dG5GQ3dJZE03LUI2WUFjVGkxNlFHaVFUMllKbjNhZ3VFOGdkMnJtWEkyUWZTaU1aejdna25YcTJZcV90QldaWEZxVEdaMHVlSmNJOGFVanFHQzh6V3JPMWNGNg?oc=5"
     },
     {
       "t": "Texas S Kobe Black out for season",
@@ -458,10 +446,22 @@
       "u": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNUFV4NHZyWGVWSElqeDJYMkpjRHg2M2RqN2FJQng2NERmWnpSYnJBUnM0bERlZ29IWnI3UnBTcElpMEgxQVhKZmpXMmZqMExCWlI0QUpvbXBucVZ0UWhjRUtRbXc0QnpXY05kVmdaSWxyTG83MnpVY3pudUFOU284Q1hBSGJpR1BEQ0ttSG5kX2FaQVFJUUMtbGllTm1OQmEy?oc=5"
     },
     {
-      "t": "Seven All-SEC players' status in doubt for the SEC championship",
+      "t": "Inside the Program: Texas’ New OL Changes, Arch’s Injury Status & RB Depth Chart",
       "s": "Injury News",
-      "d": "4 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQaU4tOVl4Ti1MZ21vSkQzOGNNYmdYa2kzbV9RYWNFQjUzYmR0ZWlKc1QxQVZJVjFxaUpIYzBaX3NIZDlhTjJhSXlkbnF6MGlDWTNBUTFrYWNIZEJmX3FhUXExT01KZUhmNGtSdW9EQUpqbXdRUENvclFtUHdaMXZKYm1PVXpKZ21XSXNQMTBaQXRqQU5yUlVHXzh4R0h3TEh6ZDNGZmdtanh2aHB1S0RqUmM1R1B3QWRMMWxaSlRHM0pfZk1UN1hSa2xHTmFjTU1tdFZ4RmhpdlhuWFFxUFE?oc=5"
+      "d": "11 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVG5tQU0wUTJmaWlvN1JfX0RuUDBJaDl3c0dzdmZ1M18wZklRWmxWcDBpNXo3TFJUZmFQcWdtOFlQcjF5TVBZNVRUakNYV0w4NmEwQ09WMnBCdnVBQlVZRFJzOVFYeVNhWnFiVlB3ZXBUdnhqRmlFaGtVZ25EdThUbHlLczlCU3YxTmgwQnJkMEdhZHVZb0V3QjQ4NjRseXRxT1FkeXNONVBKSllBR1NHbE02UnZqQkhSYUtGd2J1dw?oc=5"
+    },
+    {
+      "t": "Final Injury Report for Boise State-Texas College Football Playoff Round 1: Will Hollywood Smothers Play?",
+      "s": "Injury News",
+      "d": "19 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUUZ2SGVBc184Y3hiTlhCUDhvSEdBOTl5cnRHUHFWeFZxc0drd1dwek4xcW9qVUVMTE5pRUVfTmVmVHd4Mjk4OUNEaDlQQ291cENnWEluM092S0hmWFhrNzhMNmd5RmoyVVE1UnJPTmZKcUl1UmhXdXdPSTU2ellfUzVYSmY2VExOREpjRGtzWVZpVUd5dVllYnJ1ZVd3Zw?oc=5"
+    },
+    {
+      "t": "Colin Simmons Among 4 Texas Players Questionable for SEC Championship",
+      "s": "Injury News",
+      "d": "3 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPdkpfUnh6UXBkamYzdDVBenVoeDZVUlc3WlI3OEVIaWhaR19oZndXRkRrc3hSUGZDS2kwYzdicTBBOWZ0Q3ZFOVQ5X0xjTFN2YmVENlo2dG5GQ3dJZE03LUI2WUFjVGkxNlFHaVFUMllKbjNhZ3VFOGdkMnJtWEkyUWZTaU1aejdna25YcTJZcV90QldaWEZxVEdaMHVlSmNJOGFVanFHQzh6V3JPMWNGNg?oc=5"
     },
     {
       "t": "Colin Simmons injury update: Star edge, WR Cam Coleman among Longhorns deemed questionable",
@@ -470,10 +470,10 @@
       "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPYkVZN3dMd0I3MHdnOE1BS2RwTDRtY25PRHdrN0pQSlFPb1pfcHlVZ21HUE1rYktxSkVPZXlYdUxKSW9MN19NbkhyYnYzSVQtMmdkbTU0dlJRMlZLZ2UybHRaWHp4ZjdRSHRNTnpnclNWVklhd2ZnTXVZVUFPTE04TnNHbm1nM01KUGhUckFacW9scDdqSC1uMzNXeU1qODBPa2xzREZ2a1ZNN1E0cmRnMQ?oc=5"
     },
     {
-      "t": "5 Texas Starters Questionable on Initial Injury Report vs. Missouri",
+      "t": "Seven All-SEC players' status in doubt for the SEC championship",
       "s": "Injury News",
-      "d": "5 Nov 2026",
-      "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNR1NTaUtITEtDWjNib3BLUWJHem1DZkRjNzhfYk9RZ0tJaHFjeTdOQTFXZkZlUTBPVmxuczc5QjV1Tlhra0hnZW1zcEJSNlFhdzF1RU9kZUpUWThpUU44eFVNN3NWellBSWd3Z1ZmZmhrR1FsUHdWeEwwRkFZeWhqaTN6LTV2UnRLUmhwdE14MGE5NlJlY3NlTWZMY1MycFNjaHRHNnNCZnlhT2V4Znk2TlF0aEdXcTF1X2c?oc=5"
+      "d": "4 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxQaU4tOVl4Ti1MZ21vSkQzOGNNYmdYa2kzbV9RYWNFQjUzYmR0ZWlKc1QxQVZJVjFxaUpIYzBaX3NIZDlhTjJhSXlkbnF6MGlDWTNBUTFrYWNIZEJmX3FhUXExT01KZUhmNGtSdW9EQUpqbXdRUENvclFtUHdaMXZKYm1PVXpKZ21XSXNQMTBaQXRqQU5yUlVHXzh4R0h3TEh6ZDNGZmdtanh2aHB1S0RqUmM1R1B3QWRMMWxaSlRHM0pfZk1UN1hSa2xHTmFjTU1tdFZ4RmhpdlhuWFFxUFE?oc=5"
     },
     {
       "t": "Texas injury report: Simmons, Littleton, Phillips, Coleman, Wingo remain questionable vs Missouri",
@@ -482,10 +482,10 @@
       "u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQLWxkOHVhaHMwQVlPMUYwcUtxNHpqUVlTSjRqd3dzalY1U0tPV2l0bmM2VlpGblgtN2wzeHY0MFFYWlh2QkVOQTlEYWpEWGNoaU8tTVAwUEhLTmpMTl9MdGpaMnV4bURPSGE2cXdqczNnakVLN2RaMVZxZENPOHphbC1TRGlibFpuWW5CS3NDZm1RZ1JuZGk4OHdGTWF1eW1HWGVhOHdxMEJYa3BSOVhUa2ZwX0RVdTctVC1TU1R5ajg3bTJvMU1kU3hCQm1WQTN5SU02a25oMVk5SUFmcENrNA?oc=5"
     },
     {
-      "t": "Three players listed as questionable on the first Texas injury report",
+      "t": "Texas' travel to Baton Rouge is questionable. So is one Longhorn on the injury report.",
       "s": "Injury News",
-      "d": "24 Nov 2026",
-      "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOVkpuMHNldzB3WW4tbUxKR3FneS1CeEJabXBQM3NDQjNHSzV0VlBsbU4wVTJ0bElxQ0hhX1QzMU1SdS03UDlMb1prU0hPOFU1TG16Qk1RM2dqR1VuMU83SlpfVVFFaDRDdENYblI2M1FHOF92ZzVxSmZ1ODdSYlExUDMwUXRGUUozNEpGa0hmU21leFNqdEpNY3p3aGZTcU5fQTdoOEpST2g?oc=5"
+      "d": "14 Nov 2026",
+      "u": "https://news.google.com/rss/articles/CBMizAFBVV95cUxNRmJWRGV6cGpTWC1SSmpFbkFRUjBQay16NUlrU2hTckhGc2JSUzVfQnlYUGNPM1VEMjIwdVY1cUloVmlWMlFiNnBtMEhTcXFGSkswbkxMb0FKWFBhOU5VUVhrOUZUcG5mcTFROTAzbXhQa0NzNDBSNGZKeTFmbUpZMVdLZDVCc3d4cXl3TWVkWGJqNTZBYnpmZi1tOVVRdzNfTUZBYTIzcjM3dlFIYzJvR1FHX3NUdUtERVRmTXg1RTNSeGR4OV9sYXRVcnE?oc=5"
     }
   ],
   "recruiting": [
@@ -546,18 +546,6 @@
       "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPZ19WVGZxTG9aNjQ5aVdRUWl5N29SVncxNHlJQ1NnaTZ3VWFPT2p6SzdSQUZyNC1ESHlWMUQ0Vkw3UWZKblpNNVZfZ1VXcTZaenVsZ0hhRVhHcnUwNzJ3Q05JNWFuNmxBOGlfX3RkdVpJSlpSU2NhM2VUbi1DMEo4aXN6c1QwNkpZV1hCaTVYdW1kR1hTMWxrVTg2R1RZWHB0czZKVQ?oc=5"
     },
     {
-      "t": "Tracking potential Texas transfer portal targets: Auburn LB Xavier Atkins addresses dismissal",
-      "tag": "PORTAL",
-      "sc": [
-        "Auburn",
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Burnt Orange Nation",
-      "d": "18 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxPQjZWVHBmZ0czcnFRS00wQ1RvU05uSWFpbGhSQi04azM4UnRkcEhra05uOUlUYUF2TW9vUFVlMHVwaVJ5eTFMZUY2WHNtTjVNX1dsbVl5UnhoYkVXY2RhbS1KclZkOU9Xb2xOeUdWWk5zanlrbjE0TmFETTNLOUtqdFhrQkdxbWQ5bUtvZFlwSFFfTnpmeGZvdDJHWU9rSXRadHRoYW9EdkxTTWc3UzZpdTJjVzQzaTc4RDlR?oc=5"
-    },
-    {
       "t": "Early Signing Period ends: Meet Texas Longhorns 2027 recruiting class",
       "tag": "NEWS",
       "sc": [
@@ -613,15 +601,15 @@
       "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxPalU1SnFpMXlqU3NvY3d4eFhZelh0cnN5MUNsSnNTaU1lZWJyNnZRTEtPa1MtbDJpTEp1R1pDN2ozMTg3djJ2Y1NXNDlmMXJlU3ZtOWJZbGliY3AyV1pTOGZDSWdvcGZrSmJHUU5fMnpiNUxVeU94bHhCSmFrRXlNUUNnN1JrZnB5NzFheXFheDVBdkhOZWFYOFFsVGp4T3IzUFMwMWNYX2g?oc=5"
     },
     {
-      "t": "Texas Longhorns Recruiting Class of 2027: S Junior Tu'upo",
-      "tag": "NEWS",
+      "t": "Texas’ No. 1 Recruit Ismael Camara Won’t Sign With Longhorns on Early Signing Day",
+      "tag": "COMMIT",
       "sc": [
         "Texas"
       ],
       "tx": true,
-      "s": "On3",
+      "s": "Sports Illustrated",
       "d": "2 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPYXdTdDJ5QWxZdHRpb3JaV2ltRjZmb1hpazR6VEJoTFpkeHp3OHRzdDdFajVnMjdJemp2WEJsWFpxV2FmNTFYSlRhRExTMjJqMXBKbTdGYjY3Q3pycUJnZFJvSExfVWJMOFpubzAxakRJeFZYa0JXbUdZYjVfY3JTTlk2QjlneGJRS01TcWNDOExZVHNxWThETTFqaUlGUEltZUdWN2h3?oc=5"
+      "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSFZqd2g5NXdEQjdwdl9OQ3dSYVV6VWpjd0NIM09VRV83ZUw1SF9WMzdHc2tPeEhfUWRiTkMyYXdPS1h0OUlKZEIyMEoyWU1ickN0czhBYURmdElZMjBLSE1TbkR3YU9zRk1PQU5rMkUtcmI1ZUFuNHM4aVhPdVpYbl96WFBHdzk1ZmpoaUg0LUNPSlN0M2labmdLUHQzaTRvcWx1MkJMT0dlQ3NJa2NyOFhDRjVhRUY2U3NOUg?oc=5"
     },
     {
       "t": "Texas Longhorns Recruiting Class of 2027: QB Ty Knutson",
@@ -646,15 +634,26 @@
       "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxONWo4QTVvQUg3MURxTl9qU3NNcFJDMWVhcHgyYjJZMW1MZGE1QW1lYkl0MFBYOE9TdFJZVDRnZTZOaEtTcFJ4U3RNeVpqaHZJLUFhdDI2ejQwajJTbXZ0bGU2ejJrSmlRUjdhUjl4VnN3YUF5T21yR1NGM1cwNERiZjFYeEhjODZKSXg0UkJDdjFaVVVMYTRFVThuMUpJbVFSYjUtV2lR?oc=5"
     },
     {
-      "t": "Texas’ No. 1 Recruit Ismael Camara Won’t Sign With Longhorns on Early Signing Day",
+      "t": "Texas Longhorns Recruiting Class of 2027: S Junior Tu'upo",
+      "tag": "NEWS",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "On3",
+      "d": "2 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPYXdTdDJ5QWxZdHRpb3JaV2ltRjZmb1hpazR6VEJoTFpkeHp3OHRzdDdFajVnMjdJemp2WEJsWFpxV2FmNTFYSlRhRExTMjJqMXBKbTdGYjY3Q3pycUJnZFJvSExfVWJMOFpubzAxakRJeFZYa0JXbUdZYjVfY3JTTlk2QjlneGJRS01TcWNDOExZVHNxWThETTFqaUlGUEltZUdWN2h3?oc=5"
+    },
+    {
+      "t": "Texas Flips Elite DB Recruit from SEC Rival",
       "tag": "COMMIT",
       "sc": [
         "Texas"
       ],
       "tx": true,
       "s": "Sports Illustrated",
-      "d": "2 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMivAFBVV95cUxOSFZqd2g5NXdEQjdwdl9OQ3dSYVV6VWpjd0NIM09VRV83ZUw1SF9WMzdHc2tPeEhfUWRiTkMyYXdPS1h0OUlKZEIyMEoyWU1ickN0czhBYURmdElZMjBLSE1TbkR3YU9zRk1PQU5rMkUtcmI1ZUFuNHM4aVhPdVpYbl96WFBHdzk1ZmpoaUg0LUNPSlN0M2labmdLUHQzaTRvcWx1MkJMT0dlQ3NJa2NyOFhDRjVhRUY2U3NOUg?oc=5"
+      "d": "23 Nov 2026",
+      "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVFh2cGZKU0NvS0xkMy1yZWN0NDBiV29XTXJQTVJBX01XM1Vid2dPN3A3Ym81UXNRNmVSVWxsWXZLazByNTN5SC1TXzMzbUNMdUJZckNGUVFuMWthVUkwSGJjSTVyN1U3UEFaaUloREFpSTloQVV0bWxtSlcwZl9MMXRqVmtrZzU5UENvZ2Zn?oc=5"
     },
     {
       "t": "Biggest Winners and Losers From Texas' Early Signing Day",
@@ -679,17 +678,6 @@
       "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQUFVLUF9oOVFQWnFkUGk0Q1VrMjVyQzF2M1AxcGdsT2NpemtSZFlJOUxyV1JjaTdYUGdPcmdaMEo5WHU3OUFaalBMRFIxR2xmSl9ZNGFDMkZBN2lPTHNVOTgwQXh5bDZqa3ZHUVBvMlh1WmRPbmZpdDlZM09tQU1pSFNKdDlDMFdnVjBLVVEtVE1sSWhkWjhDWV94SUhBd24xNXJaSElSOA?oc=5"
     },
     {
-      "t": "Texas Flips Elite DB Recruit from SEC Rival",
-      "tag": "COMMIT",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Sports Illustrated",
-      "d": "23 Nov 2026",
-      "u": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNVFh2cGZKU0NvS0xkMy1yZWN0NDBiV29XTXJQTVJBX01XM1Vid2dPN3A3Ym81UXNRNmVSVWxsWXZLazByNTN5SC1TXzMzbUNMdUJZckNGUVFuMWthVUkwSGJjSTVyN1U3UEFaaUloREFpSTloQVV0bWxtSlcwZl9MMXRqVmtrZzU5UENvZ2Zn?oc=5"
-    },
-    {
       "t": "National Signing Day: Texas Longhorns' Class of 2027",
       "tag": "COMMIT",
       "sc": [
@@ -699,17 +687,6 @@
       "s": "On3",
       "d": "2 Dec 2026",
       "u": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQa050ZlhRRmw1YkktaWNraDktbjliM2Z1eDB3SkR5aGpQUGxMbFVYQmFzNEdBeGtFNDlVQ1JaZUdnUkxVM2RFbmo1ODQ1VE9rbzRpOFV4cHZSM3ZfSlZFNHR1bjFHOHd4ZnVRVFFldDVjT0U2SXpCSk90Q2M0c1dySHN2X1V3dktSbzAtbkpQU19DcV8ySmFsS1dJLXVXZmc?oc=5"
-    },
-    {
-      "t": "Texas Longhorns Recruiting Class of 2027: LB RJ Hudson",
-      "tag": "NEWS",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "On3",
-      "d": "2 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcVVUM2NCcjhmV2FndHRGOWFwR0lnaDNsbHZDdEp3MGt2TkItZUQ1VFEzeWc0dFc1bjlmcEwta1ljSk56UmxZZGd3QzZ6NGhXd3hpcjhiQ0tBNlBnUG9ULTh3RFkyRndjdG92d0tBbW9laDhqSlFLWlZDM1ZuUkE4SW5BWTg4ZHNtVDZwSHBHaVN1VjJjdW5nV24za1JaRFhMbWFN?oc=5"
     },
     {
       "t": "Texas Lands Another Recruiting Commitment Before Texas A&M Game",
@@ -724,17 +701,6 @@
       "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQR1Q5QVB5S09LRE12M2g1Uks0bk1QX0gtQ09pRmZiTVo1R05fV1JXWVBkTi1sTzhYdFctUDEtY3hlUmpseF9YOXp4VlAtcEJFWTdPYnc0SGI1UDhmZ3JOajdYd2MyQ1J6d2E0Y0ZadDN1Z0pNTDdfUU0tV3hSSUFTZ3pISW90R2l2ZDlkSGRZVGt4VFNDTVMxSFJDRkwyc0ZsR1h6dFYwbw?oc=5"
     },
     {
-      "t": "Ranking Texas' Biggest Positional Needs in the 2027 Signing Day Class",
-      "tag": "COMMIT",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Sports Illustrated",
-      "d": "1 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTXhHMnJ5eFpVS05hLTFvTkkyVUdLb0VCS1JGdUlHcHJJX1hLNG9VUml6OWgtbkFQLXUyQ2RkdE5EYVVkb1hHblVSakhaOXJWWEp1bTJjWjkzUUlBcTN3OE9KdjJrQmkyajAwQTZobXVKLTdOaXkweEZCajZfOGRkcWM3aDhvM0Z4bkhxRm1yT3hzUXNxLW40bTM2WHB5MkF5VUlha1V5Z0Z2bHZDUVhZ?oc=5"
-    },
-    {
       "t": "Texas Longhorns to Host 30+ Top Recruiting Prospects vs. Ohio State",
       "tag": "NEWS",
       "sc": [
@@ -747,7 +713,7 @@
       "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQdUlsTV9tcDdHYnJUZ1VvZEE1UHc1VnJfczB4S3l2WTZJbUdBdWtrWlNOdUx5dzA5VDFsZmJnS3p5Sk8yZ09INnZDNHR0WkRyZWFWNFBpRGwyZV9BMFo3cHROZW9KdW9TT2ZMcExmeFh4M2NjTWdyUGFjNUE0V1NybHlsV3ozWjRfZVdhSzQxTlU0Y2JwaWw0NEs5UkxuNjhGYkFoSjNTblJIX1U?oc=5"
     },
     {
-      "t": "Texas Longhorns Recruiting Class of 2027: WR Briceson Thrower",
+      "t": "Texas Longhorns Recruiting Class of 2027: LB RJ Hudson",
       "tag": "NEWS",
       "sc": [
         "Texas"
@@ -755,7 +721,31 @@
       "tx": true,
       "s": "On3",
       "d": "2 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQck9EZVBwWC04c05zVVRQQnNtZHBYZlVBNTBvZVk0YV9ES0VIcWlyWVBLVkYxUUtSUVpRSEFzR21zMjI1bHUtT2huMl9YY01vQ2ZqVHBFc0FuX2g1d1RKVi0yNnI4VHJDT1h5OTREWWNRcDlabFJQazdFUEQ3NTJXTVEweXBwMzBMbW1ZaXA5LXVEd3hBMDBkTTF3bU1RbVptdHozNHR3b3hKYUlu?oc=5"
+      "u": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPcVVUM2NCcjhmV2FndHRGOWFwR0lnaDNsbHZDdEp3MGt2TkItZUQ1VFEzeWc0dFc1bjlmcEwta1ljSk56UmxZZGd3QzZ6NGhXd3hpcjhiQ0tBNlBnUG9ULTh3RFkyRndjdG92d0tBbW9laDhqSlFLWlZDM1ZuUkE4SW5BWTg4ZHNtVDZwSHBHaVN1VjJjdW5nV24za1JaRFhMbWFN?oc=5"
+    },
+    {
+      "t": "Ranking Texas' Biggest Positional Needs in the 2027 Signing Day Class",
+      "tag": "COMMIT",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Sports Illustrated",
+      "d": "1 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQTXhHMnJ5eFpVS05hLTFvTkkyVUdLb0VCS1JGdUlHcHJJX1hLNG9VUml6OWgtbkFQLXUyQ2RkdE5EYVVkb1hHblVSakhaOXJWWEp1bTJjWjkzUUlBcTN3OE9KdjJrQmkyajAwQTZobXVKLTdOaXkweEZCajZfOGRkcWM3aDhvM0Z4bkhxRm1yT3hzUXNxLW40bTM2WHB5MkF5VUlha1V5Z0Z2bHZDUVhZ?oc=5"
+    },
+    {
+      "t": "Texas Longhorns Land Former Clemson LB Commit After Ole Miss Win",
+      "tag": "COMMIT",
+      "sc": [
+        "Ole Miss",
+        "Clemson",
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Sports Illustrated",
+      "d": "26 Oct 2026",
+      "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOZnNnZXVERHhJSm12bWhROXJabTlBTzRZTHBFWndTMDBLWFc0dGtncmpVYjJjY05iRmNSM2p4V0c1SGZTRWlnTUFVNVV0NjZ3MjBGN3F4SDRsRkhlRnJia2sxWEVaMTlac3FxSmF4aldXU3U1WEtoX0dHRXJjY3lRTEdWVko5M3ltQ3FJNHp6MWgwT3FuTENEbHhfWmo1NWYyZmxRTnQtZmRRdw?oc=5"
     },
     {
       "t": "Texas Longhorns Recruiting Class of 2027: OL Keyon Hemphill-Woods",
@@ -769,121 +759,15 @@
       "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNRFJubnVmXzljRWk4YUx6QWtiUldNWW0wRGl1bi1nS051MDZFXzZ2clRUajNJcUFROHBHY0pPdjlvTEZhT1c0TkhRSzhUU09QQW90MERBeWpKYVhnQTFYZFFON2ptVl9iRDFvak5TSVQ0X1ZwdWRXUWZBVTN6Mzk2UHRoYjVZYWFHMDJCRHM1cTM3d0p6aERoQnpzMUhZZDlOemlEWTh3MWU1YjhfUWUxOThB?oc=5"
     },
     {
-      "t": "Arch Manning dodges transfer portal questions as College Football Playoff looms for Texas | OutKick",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Fox News",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcDV4b3cxSkh4cWFvSmlGZWF5YTZGNnM3X0lRd0lDUXY0d3V6QzlWam1sY0pZcnZDNW5GUHR2elZJY1FfRmNjR2JpMTlHaVBPYUxfS0s3M21IT3Zlal9mTThsVUc3aDNFRkxsZDdXWFN6eW1iUHJlbjJ6OFhDX0phZFJBeW9PSVNQTEp4eUNBd3ItRk8tVGVGS1pKdmFNOWtjeXdhS3I3SmtYaEI3NEtHalBOZVdXVkVMdGdLVTBB?oc=5"
-    },
-    {
-      "t": "Inside Texas Football: Rose Bowl Game Prep, Roster Intel and Transfer Portal Developments",
-      "tag": "PORTAL",
+      "t": "Texas Longhorns Recruiting Class of 2027: TE Brock Williams",
+      "tag": "NEWS",
       "sc": [
         "Texas"
       ],
       "tx": true,
       "s": "On3",
-      "d": "30 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTkN4cDM2V00yMTBKNTZvZ3ZTMmt4dlI0UlFuU2lUWVdmOV93WkxCVFV2bEx0NlR4c25NTnlTa2lpd0hydXpzdGlSR1dUV19KMXhNeXJZbHl5WlNvOTJvanJOUUlibThrdURXRFI4cjFyTHh0QzFoektIcFhKalZkQWVyNEk2aGpvY2pUdFl5SGU3ckNyN0NoZzdacW5QM0czcmloTnNxS0lmZlk2Q0FhZjhlNnVXYVB1X29RRFhKZ3FFN3lvQzFuTGJQZnRhbGlJ?oc=5"
-    },
-    {
-      "t": "Texas Head Coach Backs Transfer Portal Change",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Yahoo Sports",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNREplY1dwY3JjUVdHdkdGNnF6MnA4dUpZcDBhMFJTQ1hUN1J2dGc5aTJqMk5JenQzTEVicmNTa0hfSmt2eGxDTGwwa0pRN1Q0cVdYckpFZzVFVVdlTk0zZDFSZnVCN1dwQ1BBTmx5ZGFteE9XMmgtWi12bHRhc0MyU1VhWEJhcDFSVXFLbWw1LXZqWVk3RVJhc3pZa0ljZw?oc=5"
-    },
-    {
-      "t": "Arch Manning Touted as Potential Replacement After SEC QB’s Transfer Portal Decision",
-      "tag": "PORTAL",
-      "sc": [],
-      "tx": false,
-      "s": "Athlon Sports",
-      "d": "30 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcWdyUWlVc3BuS242M0RNc0owQXM2b0s3Z0E4UHYzM2xvX1FRYW82aE82djhMWndNd1RvMWxUZnRlMmV6SFFYZllVUGtlYVc4OGhkUkw4MmFWaVhJa0ZpNUxkb3dRYXJ3c0lmVEIwalFiS1ZQbkp1OUVMYVdEZkNwV1RuaDBlTjQxUV9SU3VfNU5aWExlejA5bmU5blJoTkVlSlN5RTBJVkdZRjFOcWhlb21ESXppVVQtTTBhSHJxLXduaUE?oc=5"
-    },
-    {
-      "t": "Texas is Losing a Freshman Running Back to the Transfer Portal",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Sports Illustrated",
-      "d": "29 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOV3JpT1o0aVRBOWpJdktvS2UxN3RqOUtvdWxOQ21VTURvQTY4cnQxQWY1RWJrVlBpMWZGZ005cHVLLXNpN29uMmloOHBXSHZVclZ0eENBMFBDUTk5TWtHMzJRZU5oWDZweW42NTJzQjRITFlyemNiM196aUoxOWw3RmZ2eHRmaW1NOW1VVWpqV2N2bjRZMGozR2ZBaXlDRnRGQW8wcmdzRQ?oc=5"
-    },
-    {
-      "t": "Mike Elko had better have a plan after Brady Hart follows Marcel Reed to the portal",
-      "tag": "PORTAL",
-      "sc": [],
-      "tx": false,
-      "s": "Gig Em Gazette",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOLWZ2alVhT0tvV3JmYkN3enpwZTBaajNHd3VNeE9zSlVtVjFfcEdlSW5RV3BycXVrZW9GMy1MbjlMYVhCbWJKQkxOMHNpQzdrWTRzSzlUNVpuU0U0cHdFbG5uTi16VkNrT21BR3NZYzBhb3EzV0xpSjJhNVZKM3pyZVlBUnVNbEZHTGtYTkgxYWhBTnMxNV9QQ0N5cmhRd1dwX3VzYUcxbWVJSkJ1?oc=5"
-    },
-    {
-      "t": "Texas DT Josiah Sharma plans to enter the NCAA transfer portal",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Burnt Orange Nation",
-      "d": "28 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeEUtNVRPTHRtdGszTnBtV08tNGRqamZUNkI2SEJTQ2V3ZXhSbG14ay1OWmZqbFBtRjZqMXlheW9tSXozTXhGZThVZjhuLU9JQkM2SzlSOW9qQXd0eDJ0bnFfbjVCSDhUWUgzbDJmNC0wQ1l1ZkFHNmZUQkdiUHBUcEFVX1BXV1BJYWFxWllPUGpjQmZqdE1JZnF3dlctbEtLSGRsM3ZWVUZyR0pXb3RhWHNNS0V1clk?oc=5"
-    },
-    {
-      "t": "Luke Wafle Transfer Portal Fits: Five Potential Landing Spots After USC Exit",
-      "tag": "PORTAL",
-      "sc": [
-        "USC"
-      ],
-      "tx": false,
-      "s": "FOX Sports",
-      "d": "28 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQUnEtWmVLOGlKM3MtVEFoWTh1X0FfbUpRWnRESU5LLVRWQzRRVC1qYWJTN29Nb3VZYUxZZG43V0VMT0szTDM1bVkyTVlYSXFlUDQ4S2V4N0JVOTh2RHd3M3JVcXp1YnFHWm84THoycUdGSGN4WTVNclIyOWVvZ1hNT3dfclNiVjV6azFnU2JQazQ2Y1N1Zy1JVjFxbC1JeHhoOVF2cEl0VGpLZ3N5VHNGaXNpQU52bUFMWVNCR25ra2FpWDl50gHEAUFVX3lxTE1QWlk4dlkwdzNXUDdnMmtjbjFxNzJKX09TWkZpRTFKZExwZWd0WVN2WDVNM180QUhSN1VjdFl3SGlDUjdvaWx2RUJGeW5CN1VqMlk1ZmtvRkI4NWVJZ1c4WXRVT1prN2hzSEhKd25HTE9fY2syOXk3R0RrcFc3aDJibWdZSWs4eERueGNyLVdaYWEwTmRBYW5VVGpPaEFjT0NTSk9aX1kzYUtnOXZueDFnaUNTdGNWaWxEM1p6bFB1UFpXb2c?oc=5"
-    },
-    {
-      "t": "Texas freshman running back Jett Walker set to hit the transfer portal",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "247Sports",
-      "d": "28 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPaEtGWDBTTmNyTXB3bkVqUkNld2puSGstemlNME1GRVo2a2tQR0hEU3dCRkhlWkNBSUMzN3ZiNHgwQ21RcDlCUlY0OGpVVUJKWFFnQjh3aGdVRlVpcERVU25TbnZTWmxPUmZRNFNKSDFOOFhscjNudDFkRDZTdjM0WmJVU1pmcXJHTGJEeHNFdEc3RFdPLXF4Vi1pWVN3bTJuZDRnT0hXcV9kek56YUc4RVNRbEFPQVYtYmc0TjVwN1ZKN3M?oc=5"
-    },
-    {
-      "t": "Tracking Texas transfer portal departures",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Burnt Orange Nation",
-      "d": "28 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYjhxUzl4ODZLamF4RlA3LUROWFZfVjd2ZUhJOWV0WEM1Sl82bHR3cnE3dXdKODBzM0I2WS1YRGIwZ0Z5Y1VEYWIyaVNyS0JJV3FPZmJLX0pFWU9SZWlUZTEzRnZRVGE5S3F1NmZXZVM2d0hGaU92S2RWMUdJWFBXaG1WSDZrVWdyY201bmc1cVUzTHd5VXEwd3pRcjhQdnZMdHZYN2o5dmFQTnM?oc=5"
-    },
-    {
-      "t": "3 transfer portal targets Texas football must sign to reload for another CFP run",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Yahoo Sports",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcDRyRUs2TUNfcEEyRTZ4TlF6NUk3RTZEdlBEUlpQVEdOY2x3SDNGNHNSYUFMTnFBTGdDdmNBVVlGVXZhUUNLbHJUdWRIRF9sU1lqMWU5WG1fNldPQlRyRHRhNlZkQ3JDUTA1NUVmc2RvTks2VG5WZl94X3hvaU1oTFA0WklEYTl0N21uUDZoMTBzSlBPSmNVUjhkNUR5QQ?oc=5"
+      "d": "2 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNZk1fNDYxOU5ZOXlzbEprRk1pVUdFZ3RjdjZEaktfaG16WTk4Y0pOajNkZm5VVllhN1lnNUFOVVIybHZpSTRrTXlqSUtZSjJuTHdtNXdUWnY5NFd4TWdLSEJaOHhqMVVmeE1jeFA0UGROcjhfUVFrb1ZaOHFyaVpMdVVOZUFaa3lZdXBUNVU0MVl1R2gzaV9BOHlYT3REV1hBeHhGYkZibVczdw?oc=5"
     },
     {
       "t": "The NCAA extended the transfer portal window. Here's why Texas football coach Steve Sarkisian approves",
@@ -897,6 +781,168 @@
       "u": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxQMjBzd2lOX2huWHU2XzBBUm5UUmRUZ2tjLWgyYU1JenM2a29zZ0pkMkJqMHNPUlJuREkzSXdMTkFPbnZKVkJpZmJrbU1HTElJamx0b0tEVjlzUTUwdzY0RUF3ZkFvQ2RMME1udGJGOFNCS3FwcWlxNm5rSzZnNFljRGkzckxhR1NLa3VZSVVsazkwQUVGWEE5NVRUbjBxbUNJMkwzTlhqMm1KNzAycGQ3MVNBLWpDMTc2dE5hWDd6Y3QwOFFQQmNZeFFEV29US3VseVBvMFVMSTQ2U2ZyMzlSWHEwM3h1Nkc1TVJz?oc=5"
     },
     {
+      "t": "Texas Longhorns Transfer Portal Intel: Top Tight End could be on Horns radar + Elite LB update + Safety to know",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "On3",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPeVdPdHkwaTlsU2w4VjFqbVplYi1zSUZXWjZ2QlNJVFRoRFlVVUx5UzNqamRtbGlwTHJiYVMtMURIV2FHS3RjNEQwWmlmWU9KaWxMX1VzQThLQ3ZYeXdNNzJ2TEJrallsMEZ5SGFvcE1nbHJBWWVtb3BmQlNEY3p4ZGVEc2VycFF3R0tlR3JrZ3lhVERUM25ic1dBT01YeFkyUnhIbElEMXN6dkJ0TFN1ZFlkYmh3aTdRa1pNY1FvZElxT09XUTFCOHRQVXU1cGVXYlplTWR1emZCVXE1LXJHcnE0OU1aeXprVEE?oc=5"
+    },
+    {
+      "t": "Arch Manning dodges transfer portal questions as College Football Playoff looms for Texas | OutKick",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Fox News",
+      "d": "31 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPcDV4b3cxSkh4cWFvSmlGZWF5YTZGNnM3X0lRd0lDUXY0d3V6QzlWam1sY0pZcnZDNW5GUHR2elZJY1FfRmNjR2JpMTlHaVBPYUxfS0s3M21IT3Zlal9mTThsVUc3aDNFRkxsZDdXWFN6eW1iUHJlbjJ6OFhDX0phZFJBeW9PSVNQTEp4eUNBd3ItRk8tVGVGS1pKdmFNOWtjeXdhS3I3SmtYaEI3NEtHalBOZVdXVkVMdGdLVTBB?oc=5"
+    },
+    {
+      "t": "Mike Elko had better have a plan after Brady Hart follows Marcel Reed to the portal",
+      "tag": "PORTAL",
+      "sc": [],
+      "tx": false,
+      "s": "Gig Em Gazette",
+      "d": "31 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOLWZ2alVhT0tvV3JmYkN3enpwZTBaajNHd3VNeE9zSlVtVjFfcEdlSW5RV3BycXVrZW9GMy1MbjlMYVhCbWJKQkxOMHNpQzdrWTRzSzlUNVpuU0U0cHdFbG5uTi16VkNrT21BR3NZYzBhb3EzV0xpSjJhNVZKM3pyZVlBUnVNbEZHTGtYTkgxYWhBTnMxNV9QQ0N5cmhRd1dwX3VzYUcxbWVJSkJ1?oc=5"
+    },
+    {
+      "t": "Tracking potential Texas transfer portal targets: Oregon State star WR Jesse Legree plans to enter the portal",
+      "tag": "PORTAL",
+      "sc": [
+        "Oregon State",
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Burnt Orange Nation",
+      "d": "30 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNSkgzTTZkVldSOGhkOUx0dHZjUkY4XzJ3N0pFWjlUZk83NjJaVDR3YnNqeE5feHRPRGVsQ08weWYyVTAwdXRBMnVFbHpWY0xmWnljSDhpUHlaWEtRUW02cFBBby1USEZmMEdfbXFBdGVmY1JZRG81SFdGQTJYZUxWRVZVMTJOQmxjOUgxX3V0RGI2ajlkTmVaSUJPZ3BXV0lDZ3pMWkhXTTBJcUtsSi1mc0JYcXlmczBheEE?oc=5"
+    },
+    {
+      "t": "Arch Manning Undecided On NFL Draft, Transfer Portal, Texas Return",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "RealGM",
+      "d": "31 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxQc1JNN2NwRDZKWWhCYnZiMjV2c2dhNkdENE1aUUpnZGVEaGZWaE83NHlGOS1nYjZJSkVONUdTRE1IQzYzNTJ6cDVjU2pPTzdMdy1lYjZPX0o4TFJQVGZjZzdZaFJFVk5EN1U3RlRVamlGU0dpZ0VWWEpqZFJNc3Y0SDVOZVp6Z3lRX2tqOUZwS2JtT2g4TVdjTXBzTXFUeEJ4SDN3di1nbzR0Zw?oc=5"
+    },
+    {
+      "t": "Arch Manning Touted as Potential Replacement After SEC QB’s Transfer Portal Decision",
+      "tag": "PORTAL",
+      "sc": [],
+      "tx": false,
+      "s": "Athlon Sports",
+      "d": "30 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOcWdyUWlVc3BuS242M0RNc0owQXM2b0s3Z0E4UHYzM2xvX1FRYW82aE82djhMWndNd1RvMWxUZnRlMmV6SFFYZllVUGtlYVc4OGhkUkw4MmFWaVhJa0ZpNUxkb3dRYXJ3c0lmVEIwalFiS1ZQbkp1OUVMYVdEZkNwV1RuaDBlTjQxUV9SU3VfNU5aWExlejA5bmU5blJoTkVlSlN5RTBJVkdZRjFOcWhlb21ESXppVVQtTTBhSHJxLXduaUE?oc=5"
+    },
+    {
+      "t": "Texas Head Coach Backs Transfer Portal Change",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Yahoo Sports",
+      "d": "31 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxNREplY1dwY3JjUVdHdkdGNnF6MnA4dUpZcDBhMFJTQ1hUN1J2dGc5aTJqMk5JenQzTEVicmNTa0hfSmt2eGxDTGwwa0pRN1Q0cVdYckpFZzVFVVdlTk0zZDFSZnVCN1dwQ1BBTmx5ZGFteE9XMmgtWi12bHRhc0MyU1VhWEJhcDFSVXFLbWw1LXZqWVk3RVJhc3pZa0ljZw?oc=5"
+    },
+    {
+      "t": "Looking at new potential Texas targets out of NCAA transfer portal",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "On3",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQSXBFY0NFY04zOWctQjVVb0tiVzkwQzFfc2hjN1E1dngzTkQtU0ttbU5CWVIyMlplT21EZ3hheTVPMXEtbUhVRk5aZHQ2dEM1WGVrUVZ4RTcydHEwUXFGbzZXZER0ZEQyT2F4TEFZMXJnNE9lSXhNZl9LZDFUN1FsUFdqVy1NWDBNc2NzaTFwMjdYdHJYdXRpa2xHcWFNVWFHcld4UTYwVFdiUmNVR0VfQjhEM1I?oc=5"
+    },
+    {
+      "t": "Inside Texas Football: Rose Bowl Game Prep, Roster Intel and Transfer Portal Developments",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "On3",
+      "d": "30 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxQTkN4cDM2V00yMTBKNTZvZ3ZTMmt4dlI0UlFuU2lUWVdmOV93WkxCVFV2bEx0NlR4c25NTnlTa2lpd0hydXpzdGlSR1dUV19KMXhNeXJZbHl5WlNvOTJvanJOUUlibThrdURXRFI4cjFyTHh0QzFoektIcFhKalZkQWVyNEk2aGpvY2pUdFl5SGU3ckNyN0NoZzdacW5QM0czcmloTnNxS0lmZlk2Q0FhZjhlNnVXYVB1X29RRFhKZ3FFN3lvQzFuTGJQZnRhbGlJ?oc=5"
+    },
+    {
+      "t": "Texas Longhorns Top 5 Transfer Portal Needs This Offseason",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Sports Illustrated",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOZFZ2MFh0Q2VVTVMzR2RxZFlXQU5MSThDMXktRThHa09MU2FIVGstWVhzeXltcjdTUTUzTnJnbWJ1alhSSHFYZ0xWd0N6NDhrMDZ2OEdLYXhPVVQ0b2xkblQwWWdFbGhzejI5Yy1iNjNVMTEwZF9NczhEQ0EwaVRmVDNKN0hrNTVZZk4xV3Nsb05VaUl4RU5idmlxVldHb3NvY3c?oc=5"
+    },
+    {
+      "t": "Texas Longhorns football offseason transfer portal tracker: Departures, returns, and more",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Hook'em Headlines",
+      "d": "30 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc2g5allTTS1Oa19kRHVzc3ZGYmpGb0hqcG8xNmV1WThXNlJpSnNLOGRnWTJ6MWJqenRYSW9MdzR2M2l3eTlGUUxsaEh4MFNxV0dwLURnZXItYXRPbTZ3d0UtX2p3YUZZMFJVc2hhdG8tQlFvS3hBSlJBUzVYeFhrT0lwSjZONkN6d3BEbGExeDNiT0Mtd2Z5d1hRV1llSURfeHZqUTBPV0ZLOVpqTFZn?oc=5"
+    },
+    {
+      "t": "Texas Transfer Portal Tracker 2026",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "A to Z Sports",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMiekFVX3lxTFBWcGxsNmtKVFF0TjJKMm8xcVlrTG53SlNDYjFuWUxDc0pIRXVRLXRpSnBtcVdiUHAxWDdlUXVRSTFzSWk5ZldJRTVOS20wTnNTTUQxNmx6TWRER1VQdW5mUndfaVRPZ09HanIzRXRRU2xTdjd0ZXlRU2xn?oc=5"
+    },
+    {
+      "t": "3 transfer portal targets Texas football must sign to reload for another CFP run",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Yahoo Sports",
+      "d": "31 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxOcDRyRUs2TUNfcEEyRTZ4TlF6NUk3RTZEdlBEUlpQVEdOY2x3SDNGNHNSYUFMTnFBTGdDdmNBVVlGVXZhUUNLbHJUdWRIRF9sU1lqMWU5WG1fNldPQlRyRHRhNlZkQ3JDUTA1NUVmc2RvTks2VG5WZl94X3hvaU1oTFA0WklEYTl0N21uUDZoMTBzSlBPSmNVUjhkNUR5QQ?oc=5"
+    },
+    {
+      "t": "Tracking Texas transfer portal departures",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Burnt Orange Nation",
+      "d": "28 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQYjhxUzl4ODZLamF4RlA3LUROWFZfVjd2ZUhJOWV0WEM1Sl82bHR3cnE3dXdKODBzM0I2WS1YRGIwZ0Z5Y1VEYWIyaVNyS0JJV3FPZmJLX0pFWU9SZWlUZTEzRnZRVGE5S3F1NmZXZVM2d0hGaU92S2RWMUdJWFBXaG1WSDZrVWdyY201bmc1cVUzTHd5VXEwd3pRcjhQdnZMdHZYN2o5dmFQTnM?oc=5"
+    },
+    {
+      "t": "Texas Emerges as Potential Landing Spot for $600K Transfer Portal WR",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "Heavy.com",
+      "d": "1 Jan 2027",
+      "u": "https://news.google.com/rss/articles/CBMixAFBVV95cUxQSVpjSE5fMFd3YTd6a3J4Q1NlblhTN3hpamZEWEI4cEgtRWhDcDdIcF9oTDY2YW9XSkkwV21MRzZwMlZYLXc5Z0MwcDNyemRhZllESGdNS3I4YzB6YXYzRW9HRGxHUjN6Uk1VVGNqOXZZaVNpdFh0bEpRbUg5NVo5ZzRibmhCaXpHLTZReURNZjV1NEFUNWJZSTF1YURtZGFsaldLQjdSNlpsVkl6SVU3Q0ZraFFCZHZZdFItaHd6SWtKMm1J?oc=5"
+    },
+    {
       "t": "The Transfer Portal Is a MESS for Texas Longhorns Football",
       "tag": "PORTAL",
       "sc": [
@@ -908,15 +954,15 @@
       "u": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxPTHdIUk14ZEY3YTB0S0RVa1VJOE1Yd0RSQnpUUU9wc3ZsZ0hadUZyZVFEbnZyaUZTdEtpajBxNzRXVUpFNTVsN2M0dzRXemlVVjhybmhCcjBDbGd4LXIzSUtHUzl1TlVKN1l0OUIxczFKS1pSajhnbGhTRnNwSGFRTm1OclQ0TGhFRXBubzFxLXdlZHFXUkZDd1IxMkRMMFBSWjloMDVJc3cta3FnMlcySjVZYmY1eFhDSW1RYXpISmJteVdrTE9HcHNoeGN1ajZSOHVmaUhuSl9QTmJ4S2xZVVRvSHU?oc=5"
     },
     {
-      "t": "Texas Longhorns football offseason transfer portal tracker: Departures, returns, and more",
+      "t": "Texas is Losing a Freshman Running Back to the Transfer Portal",
       "tag": "PORTAL",
       "sc": [
         "Texas"
       ],
       "tx": true,
-      "s": "Hook'em Headlines",
-      "d": "14 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPc2g5allTTS1Oa19kRHVzc3ZGYmpGb0hqcG8xNmV1WThXNlJpSnNLOGRnWTJ6MWJqenRYSW9MdzR2M2l3eTlGUUxsaEh4MFNxV0dwLURnZXItYXRPbTZ3d0UtX2p3YUZZMFJVc2hhdG8tQlFvS3hBSlJBUzVYeFhrT0lwSjZONkN6d3BEbGExeDNiT0Mtd2Z5d1hRV1llSURfeHZqUTBPV0ZLOVpqTFZn?oc=5"
+      "s": "Sports Illustrated",
+      "d": "29 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOV3JpT1o0aVRBOWpJdktvS2UxN3RqOUtvdWxOQ21VTURvQTY4cnQxQWY1RWJrVlBpMWZGZ005cHVLLXNpN29uMmloOHBXSHZVclZ0eENBMFBDUTk5TWtHMzJRZU5oWDZweW42NTJzQjRITFlyemNiM196aUoxOWw3RmZ2eHRmaW1NOW1VVWpqV2N2bjRZMGozR2ZBaXlDRnRGQW8wcmdzRQ?oc=5"
     },
     {
       "t": "Texas is Losing a Defensive Linemen to the Transfer Portal Before CFP",
@@ -930,6 +976,17 @@
       "u": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNeExIX0txQ0hFZUhzbEdoSGFZSmRVRnQydzlzUTFtTEpoNFdBcTdRM3A5WnIxMGlHME9ZdlFnbVlLN2R6NnR6Y3I3ajZUTWdwWEV0d3VEenRjSjVBZVE1OW5ncG9hZl9Gd0ZYdHZ1SGRmRFlPei10WHU2QWRnT1dPYWVvQWI2eS1KdFlnRHA2dGFDUFpMV05NanpvVFJsR0lXOHd5d004WkQ?oc=5"
     },
     {
+      "t": "Inside Texas transfer portal promo: Subscribe NOW for 75% off exclusive access",
+      "tag": "PORTAL",
+      "sc": [
+        "Texas"
+      ],
+      "tx": true,
+      "s": "On3",
+      "d": "31 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPTDdtNjVTVl9nSkpuOGFHWVFoa2lMblFsNnREcVlUeTRxNTNsZkFENDFyUVB0dUdEcWh3RUhWamxqWFBJdGx4anNudTdaSndseGJYekd0TlhydTd5Q3pCWlNQZnpFZFpKR3RndVZDUGZMU280czB6M1RBVUFTdnBUZHdjeUhBbllMMWw0OVNhdlZsRVl3Um53ZDBERWJKR3hwWlRIMW4wOFBzdlNwbXBPV2NGb1hqRGVyQno4eDFlV3pTQmw4V1pIc2tlaw?oc=5"
+    },
+    {
       "t": "Texas Longhorns Losing Another Player to Transfer Portal Before CFP",
       "tag": "PORTAL",
       "sc": [
@@ -939,17 +996,6 @@
       "s": "Sports Illustrated",
       "d": "11 Dec 2026",
       "u": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNUzBZWURaYUpjSktScDJfNUlTZmhxTENtbzJ3V3Fxb2dLNDRWbU5iSi02eWUzV0NFNXBBSVZrYmZ3MzZmMjN6Tkt1X09tM19xRGhLQ0I2OXV6ZC1TU01sTWZZMjJDX1FTakw3c2lRQ2pZQUtwdUZ1LXdyemRPSzdjLWpLYWg0cDdzblFmekUzYnBNSk5feE5PZVV0Z0J0R2w3VlRIVU9FVE5WRTF4SHc?oc=5"
-    },
-    {
-      "t": "How the NCAA’s Transfer Portal Extension Changes Texas’ Playoff Offseason",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Sports Illustrated",
-      "d": "30 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPM0syYkVRMktMRDJNVkN2QUZNUWZIVXliOXpLVkdNRTA5b2hTRFV3clFTLTZKSTkxQWRsSXQyM1hPZnNYNGk4US1tWGs2TzRhQVJ3UHZVYlNndkc3QWt3RDhqd240QXZTdG01TnFRQVJqQjJPazhEZGItLXBhN3pOMFVyQ0NSY01jX3VFSno1MDFQWVVMSW9Xb01uSHVBRUtTSFhBN3ZTeVRUdE12dGlxMlBB?oc=5"
     },
     {
       "t": "Predicting the offensive transfer portal needs for Texas",
@@ -963,15 +1009,6 @@
       "u": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNYVZuNzQ2eFpWSkdON3ZHbjFzanBpN3RFbTd0QlJkVFBJNkxGbXdRenlEb2dlOUdISWV1UTM0TG5wdy0yTFJRM0xxSlh5Qmp4dDYyaVktY0VrM21yNzc5SGdIV0NaLTRpSVNhbVVRU2JxOE1HaDFrUjd0eC1FY0ZNSl9oM2Y2c01OTmxoMlB5czhlbG9LQ041MGtUNktHcm1xVnNpY3k4OHBWcktWZlhpZQ?oc=5"
     },
     {
-      "t": "Arch Manning asked about entering transfer portal ahead of Rose Bowl",
-      "tag": "PORTAL",
-      "sc": [],
-      "tx": false,
-      "s": "Yahoo Sports",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPSnF2QS13WmxTdE5ZcU42VUhJUWFJVnRwNGQ1TllqTW82clhWSFJCN2ZRSUpuTVlhcFN0cDlTRkN0QXBpX05ZY0JKWW50NlFkbXhPSU96aUJrcjNwZWM2Q1dOdUdpRmJqdi1MRDhNbkFSY3JzSDRkZFBzRzJOLWswdUstV0I2NjRwMzZBVGpncWxfZk96YVlCLTVKRFJFb2YtV3JuRA?oc=5"
-    },
-    {
       "t": "A Second Texas Longhorn Has Entered The Transfer Portal",
       "tag": "PORTAL",
       "sc": [
@@ -983,18 +1020,7 @@
       "u": "https://news.google.com/rss/articles/CBMikgFBVV95cUxOaVhMWHc2dnVXbEYxZ3JrZmhZWU43YjM2dHh2TlJKWWRVNDQySVBHQk5SYmlpWHFPc251bE84b0NMUlREbnZObzVjWUphYXY3UXdFdTJOZmEzVWllZnAyTWNGVGk2OXVaR3pGNWYtQl91ajgteHRreVVUTl9STE9UYmxpT05GVnhOY1JFMFZnclJDUQ?oc=5"
     },
     {
-      "t": "Texas running back to enter transfer portal",
-      "tag": "PORTAL",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "Longhorns Wire",
-      "d": "28 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNZXdYUHRPZk1IbDlHVVQxcGJLVU1KbTljLUVFSU5qb0VvSTNMMmVjY1BHMkY3Z1N0ZTlqSk5SaEtuZmdja01XY3R2Vk1NTW5QZV9iR09QX0M0a1RjYlRTZW03Rjk5S1Q2bmN3cENjUm5YSlJQWDY5RzJsZXJzMVVIbTU5UFRzdEQ5SGVYS3JLVjdrYURuMmxyeFRyRE1XNnRfSU9VT3pLdEFRd19hNTV4eTZ3cVhQNXkyWjF5SlptVi1LazBTTnFIdnBxanF1dWpzQ0dra1lVdmlCcWFZdnZPYw?oc=5"
-    },
-    {
-      "t": "Texas RB Jett Walker to enter the NCAA transfer portal",
+      "t": "Texas DT Josiah Sharma plans to enter the NCAA transfer portal",
       "tag": "PORTAL",
       "sc": [
         "Texas"
@@ -1002,38 +1028,18 @@
       "tx": true,
       "s": "Burnt Orange Nation",
       "d": "28 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMitAFBVV95cUxONXFMZUhPelB1T3E0VDEwRWM2Z0dPVmIzNHRCZlgtLW50a2RfZHdmX2xGS3NsRUFHT0FVNTN3c3R4S1NjNEREM01DejMyMEJLU0Vrb05BZFpJTGR3UHpSVEpaMmZKZEk4bWRtVWR1b2RNU0k0N3ViUHowNVpuOEN1Tm9vMGxmaTV5VDJaTEs0SjRjMHAwNzFCSWxOT1NqVHExRTBtYkJJaGpTbEZ3NjhiVlp2b0M?oc=5"
+      "u": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNeEUtNVRPTHRtdGszTnBtV08tNGRqamZUNkI2SEJTQ2V3ZXhSbG14ay1OWmZqbFBtRjZqMXlheW9tSXozTXhGZThVZjhuLU9JQkM2SzlSOW9qQXd0eDJ0bnFfbjVCSDhUWUgzbDJmNC0wQ1l1ZkFHNmZUQkdiUHBUcEFVX1BXV1BJYWFxWllPUGpjQmZqdE1JZnF3dlctbEtLSGRsM3ZWVUZyR0pXb3RhWHNNS0V1clk?oc=5"
     },
     {
-      "t": "Arch Manning plays coy on NCAA transfer portal talk ahead of Rose Bowl",
-      "tag": "PORTAL",
-      "sc": [],
-      "tx": false,
-      "s": "Yahoo Sports",
-      "d": "31 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMimAFBVV95cUxPMG9adVZ5UlNrbzZWOFpCSWlXcU4yRFgwOFNqQzhMOHdxbjN1a2ZKZzhjdEFvTWJLLVFjZ3hVRnBGZ3d5b01NdzRveUNPeW54VEp0Sms1MnNHQTU0SWZ2Y3ZUamRvd2xuU0dhNWQxUUlRWElCQXNNYmJIRUM0cVFkZTc3YXBydy1yRHJvSVQtRUhzSHFpUDdDdw?oc=5"
-    },
-    {
-      "t": "Burning Questions on the Texas Longhorns Football Transfer Portal Targets",
+      "t": "How the NCAA’s Transfer Portal Extension Changes Texas’ Playoff Offseason",
       "tag": "PORTAL",
       "sc": [
         "Texas"
       ],
       "tx": true,
-      "s": "BVM Sports",
-      "d": "29 Dec 2026",
-      "u": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQSW9Xclc1NUlLZExvSDhfUjBlN1EySkt0QTBaN1RrTXdXQnRDXzVUWXdrTlF5STRjZG14blV5R3BPZTFWMUNkUFhfcFUwRU9kUTRsNHZLczltekg1QmV4RzZqUWROLTRLWWRwNVNGUlcyZXpldDc0QzYwMFpPMHdIa29Id1NZelhBNG5YeUFDT2JwOGMwTEx3LVc4Q2xrVnYtU0VUX3ZFS0phSlU?oc=5"
-    },
-    {
-      "t": "Texas Longhorns Recruiting Intel: Horns Hand Out Number of 2028 Defensive Offers",
-      "tag": "FINALISTS",
-      "sc": [
-        "Texas"
-      ],
-      "tx": true,
-      "s": "On3",
-      "d": "18 Nov 2026",
-      "u": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPVzhzRy1UQ3BRcWdwU2RweUpYNFB1aEY4VmVUMS1WTURIOEJqbkRNalVEdkNqcUJyeDlvVFc3ZmJGZHNYS1laY3VHVmVDdVZZRTAxSnBuQVI1bkV2MnhGaVNrNEhiWnA3RWZQUmg2MldQSmRBM1c4Wlk2eWh4OXZVMk5xb3NLU1VSUkRZdnZ4M3UyMTBJYUxJbEVIMVlMZzlyZjJUc2lMekxiMDdyVFB4cWNXOWt1bkl5OU0zV1lxSFNtT1l0WUE?oc=5"
+      "s": "Sports Illustrated",
+      "d": "30 Dec 2026",
+      "u": "https://news.google.com/rss/articles/CBMisgFBVV95cUxPM0syYkVRMktMRDJNVkN2QUZNUWZIVXliOXpLVkdNRTA5b2hTRFV3clFTLTZKSTkxQWRsSXQyM1hPZnNYNGk4US1tWGs2TzRhQVJ3UHZVYlNndkc3QWt3RDhqd240QXZTdG01TnFRQVJqQjJPazhEZGItLXBhN3pOMFVyQ0NSY01jX3VFSno1MDFQWVVMSW9Xb01uSHVBRUtTSFhBN3ZTeVRUdE12dGlxMlBB?oc=5"
     }
   ],
   "basketball": {
@@ -1046,7 +1052,7 @@
     "netRank": 4,
     "netSource": "NCAA.com NET rankings",
     "coach": "Sean Miller",
-    "nextGameLabel": "Texas vs. Florida · Sat · Jan 2, 2027 · 5:00 PM CT · on ESPN",
+    "nextGameLabel": "Texas vs. Florida · Sat · Jan 2, 2027 · 5:00 PM CT · on ESPN2",
     "games": [
       {
         "id": "401906863",
@@ -1309,7 +1315,7 @@
         "opponent": "Florida",
         "opponentFull": "Florida Gators",
         "location": "H",
-        "tv": "ESPN",
+        "tv": "ESPN2",
         "result": "UPCOMING",
         "texasScore": null,
         "oppScore": null,
@@ -1579,7 +1585,7 @@
         "opponent": "Tennessee",
         "opponentFull": "Tennessee Volunteers",
         "location": "H",
-        "tv": "",
+        "tv": "ESPN",
         "result": "UPCOMING",
         "texasScore": null,
         "oppScore": null,
@@ -1751,6 +1757,12 @@
     ],
     "news": [
       {
+        "t": "No. 8 Florida visits No. 2 Texas after Vokietaitis' 22-point game",
+        "s": "ESPN",
+        "d": "1 Jan 2027",
+        "u": "http://www.espn.com/ncb/preview?gameId=401902310"
+      },
+      {
         "t": "Vokietaitis has 22 points and 11 rebounds, leading No. 2 Texas to a 97-66 win over East Texas A&M",
         "s": "ESPN",
         "d": "29 Dec 2026",
@@ -1799,22 +1811,10 @@
         "u": "http://www.espn.com/ncb/recap?gameId=401906873"
       },
       {
-        "t": "No. 2 Texas hosts Memphis following Freeman's 20-point showing",
-        "s": "ESPN",
-        "d": "16 Dec 2026",
-        "u": "http://www.espn.com/ncb/preview?gameId=401906873"
-      },
-      {
-        "t": "Texas basketball all-time leading scorer Annette Smith-Knight dies at 64",
-        "s": "ESPN",
-        "d": "28 Dec 2026",
-        "u": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOZEpJcnp0eTlmWEtEZ1p4NGdoOHVZSzl0c0dvSUh0NklZZTdlSFhEbDNFbEpJXy03Yk1YbHdfcjREajVuVTBUbS1KNy1ETEdpRzJZWjJSd1JMZU5EbDRHUE5YYkl1V3NkZ3QzNzJobFNqQ0lNN283WkFQN0RFcEl1UXc3MGFrTnFIN01OVjQ0SXZ1N29MNThPNFNvUDladjN3WWgwUkEwYnhhMVVPeFZHNVN1NzcyN3NNd0lz?oc=5"
-      },
-      {
-        "t": "No. 2/2 Men's Basketball runs past East Texas A&M, 97-66",
-        "s": "University of Texas Athletics",
-        "d": "29 Dec 2026",
-        "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOM00tcDcyQ25ZZTRheEZCcktmdkFOcERxeXJHbHJtV215MDk2VmNCRW5fTmd1UVJjdjRiazlBcWlmRXFqTWRUNko5V1F0VFhfMlZOcVd0NzhDazF1LWgyYWxORlJhczFhUjk5cTZ1V0Z6RVQ3dVNjdWxXOVRXaHdXNmRWRld1UE43RFhydlFwc2ZUMU1NRGdscjFhUQ?oc=5"
+        "t": "Texas basketball start time vs Florida Saturday doesn't change for football",
+        "s": "Yahoo Sports",
+        "d": "1 Jan 2027",
+        "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPVDRuUC1GMFc5enhJdWtiLXVqbDJUbVo5eXRfajF5STdLejlNLWJrNy1kYWw3MWRHS0RKaFBKQ3NuM1ZYZkxQUGh2cl9UdlZoUjU0ZzRLWVZhNGZmbFZWUTVNZFhyMjJwOGU2WWJjUjNtdzNnblN5ZVVWN3ZDZGk3RHMyeWduYzZJUy1FSzAwOGpZSHVhZFNvY0dtUUpYX1hjb0pObGpB?oc=5"
       },
       {
         "t": "After a 14-0 start to the season, here are five reasons No. 2 Texas basketball are national title contenders",
@@ -1823,28 +1823,34 @@
         "u": "https://news.google.com/rss/articles/CBMi8wFBVV95cUxQYmFETW01Y2NFcnlOZlY1X1U2Mmg0OFp5dkVRSVRzMmk3Q0NjRWtoVTZZbkJLOTlmelVhbE1VdVEtUjdfZm9nOWJZREt5SUI3dTNRRm9JR0NMWlgyRXM4MlNybjRGclMtR29ya3RNMHlmd0lqSWtGMFhjWkpxUi1rZ2Q4RTNNNDFFN2VxZW9YalJtY0Y0bVBCa1JEbmc5T1ZyXzhubzV5TThOX0RkSHA5YUJQRDZFLWQzTEViWUYwa3k1c0g3eGp1RE5aakJJVlUyQlZ3cGlIakxyTXhuR0dwaC1udmVjYTlDNVlFbUpyUVFWSlk?oc=5"
       },
       {
-        "t": "College basketball rankings: Texas enters SEC play undefeated at 14-0 ahead of Saturday's showdown vs. Florida",
-        "s": "CBS Sports",
-        "d": "30 Dec 2026",
-        "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLUY1UV9GbjdaU0Z3anNhM3B4MjJpdFVlbmtiZEVNaWZJSEZCWHpuQm83YUJGUnVyX1h6aG1PNElWU2ZTTk5ZZE00Xy1vdTU4TlN0bnlfU214aUJuLXo3Mld4ZjVSUUhPMTR6OG1qRG1ELUkybW5HNkZJNDZMbmh1UTcwWGNCS3ZXZFp3ZFpldHZFUUEtT05zQ0RidmFUMVFCMFFkQy1n?oc=5"
-      },
-      {
-        "t": "Longhorns Daily News: Texas K Gianni Spetic closes in on three program records",
-        "s": "Burnt Orange Nation",
-        "d": "31 Dec 2026",
-        "u": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPRkdydnBWTWxCZHVvN2xPWDhpWTlvc0RlMER4UDA2OFN2WVhoVUp3cWpSa3NqM0JmYjg0a3lEOUpDSEdYbHBGcWxZNVZFRHpPQ2l5ZERCeGhsdGZsTHZCYTNoTTFZLWdncVNDRmZUVTVQZjBKS3NrRmJrRzh4dndSczJGcmpQbVB0YmJfaElXLV9iSXotT2x3MzhreVlhM2FuRXkxdXI3QlNBVjFINnJzT21QNA?oc=5"
-      },
-      {
         "t": "Florida Versus Texas Basketball Preview",
         "s": "GatorCountry.com",
         "d": "31 Dec 2026",
         "u": "https://news.google.com/rss/articles/CBMingFBVV95cUxPR2wzRlEyaGlRYVJnU2ZDTDRud2ZFdmJKb2lQY2Z4SDc1RTVJaEpWaVhHekJLMFVWblpUQ2tuRzBtanlZdXdLSDYyQXZxQ2ZzS0xJbkFEQk1XTFJ2VlF5bzFWVWlSa2dKbzNOU0xoVGtjWHczenFlS29keTBTbWVSSGROb2dSRjdSRHFDNkFHTzVqQnl6ZG0waGFydDNNUQ?oc=5"
       },
       {
+        "t": "No. 2/2 Men's Basketball runs past East Texas A&M, 97-66",
+        "s": "University of Texas Athletics",
+        "d": "29 Dec 2026",
+        "u": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOM00tcDcyQ25ZZTRheEZCcktmdkFOcERxeXJHbHJtV215MDk2VmNCRW5fTmd1UVJjdjRiazlBcWlmRXFqTWRUNko5V1F0VFhfMlZOcVd0NzhDazF1LWgyYWxORlJhczFhUjk5cTZ1V0Z6RVQ3dVNjdWxXOVRXaHdXNmRWRld1UE43RFhydlFwc2ZUMU1NRGdscjFhUQ?oc=5"
+      },
+      {
         "t": "Texas and LSU college basketball programs remain perfect entering the SEC gauntlet",
         "s": "NCAA.com",
         "d": "30 Dec 2026",
         "u": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPdFJ6bGlfNmFzd25ZWWM3RWE0RGVuc0w2SDZBclo0eWZnVzljUDZfY011ZXB6dEdTclNZZTZPY1I1Zy1Uci1NMjg5RThweDBLaXBlMHNhMG5UcTdpSkZRcmpvQW5EZFI2ME05SEMzRFV4ZG80VzlpNHFfV2VjOXJaYUc5eFF4R0xsRGhjS29qTUVYWkFnRVFiNmYxa1ZRRC1mR19ZNU45RHRJZEhMSXdwX0w3VXZ6SF9TWEZjNUh6ZHJtelBWZW5GRG5n0gHPAUFVX3lxTE1XS2Q5WTBrb2xiY3dQZDFWRWZYNkJ4RUVDal9sU3RONW9odzFiVzdvNV9PYXlWejIxUlgxTV9fWHRoZ285NW9WOElNUnFFZ01jdHhyaXRjcWIyZzM1QmNxb1A4aW1VZUlLSTl4cVRLNzBYVmVpQWZ3dTVUVXJ2R05tWkNnOTFVdG8tUmFNcVczMU1SRVpWZWcxTnhjNkR6N2xCQjNDY3FiaGROM2pTYmRLUnVrQWU2UFVpRzFTVWhCWDNpRFV5VDd3WFoxS1BaWQ?oc=5"
+      },
+      {
+        "t": "College basketball rankings: Texas enters SEC play undefeated at 14-0 ahead of Saturday's showdown vs. Florida",
+        "s": "CBS Sports",
+        "d": "30 Dec 2026",
+        "u": "https://news.google.com/rss/articles/CBMipgFBVV95cUxPLUY1UV9GbjdaU0Z3anNhM3B4MjJpdFVlbmtiZEVNaWZJSEZCWHpuQm83YUJGUnVyX1h6aG1PNElWU2ZTTk5ZZE00Xy1vdTU4TlN0bnlfU214aUJuLXo3Mld4ZjVSUUhPMTR6OG1qRG1ELUkybW5HNkZJNDZMbmh1UTcwWGNCS3ZXZFp3ZFpldHZFUUEtT05zQ0RidmFUMVFCMFFkQy1n?oc=5"
+      },
+      {
+        "t": "Women's college basketball icon dies at 64 as tributes pour in for all-time leading scorer for Texas Longhorns",
+        "s": "The Sun",
+        "d": "1 Jan 2027",
+        "u": "https://news.google.com/rss/articles/CBMiggFBVV95cUxOUmZVTmdDX1VXRHFyRWtEaUlZV1hkZzdqOWR3X2I2cm9FTlRnc2xycHFHTVhoSEdfMVRTbEFmNE82Mzc0a3M0NVdabGlZejF0TlVlUkp1NzREWGc1SkFHVWotRUllRk0xdkMxRFpaamhIODVlUTkxMHlLNDBNanZjSHZn?oc=5"
       }
     ],
     "marchMadness": {
@@ -2909,6 +2915,12 @@
         "u": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxONm5FT0MxSFJKYlRoTHVWby1ndkNDcUVEV0JIMmozLV9fR0RabEZTSm52LS1TMXp5dHZMeEtVenVCWGNRejRGUGoxaUZXVWFuUXhlOHkyM044RGVIZ1c5NmgySkNJX3hNbVl1OXdMUUJTanliUnMzN3VFSVc0UDBfelpoTUtPZ3ZuLWhCcmdNb2hrdXRDb2tGSkktaWc0bmNua2pNc2VWaUVRM3VDakd3aU1xckZleS1VNUU0c0VWaDRPeFo0Q3EzUC10SWduNGFUWEdxTUF5WjkyMnhBTzdYZ0pZZw?oc=5"
       },
       {
+        "t": "Live Weather Updates for Texas vs. Wake Forest at the Rose Bowl",
+        "s": "Sports Illustrated",
+        "d": "1 Jan 2027",
+        "u": "https://news.google.com/rss/articles/CBMipwFBVV95cUxPVkRzWXVyeW11dmhRVk9Ram50LWZLa1NjeTVlOWNOTGQ5OFJNR0lldU52SnpFdGNhcjNUZ1JCeVZxb3VoeC1CSTRCR1MxY1ZUa2F4dG4zMGdVWkdfNkJYR293ODZ0ZHZuM1I4SHdBREpDQmZuSmRLQnoxc3c5SUhGcUpISGNBN3J1ZjlNSktaSmJwWDU2YzdFQ2FveTRrS1Zsd1JFTFNEcw?oc=5"
+      },
+      {
         "t": "Baseball announces 2027 signing class",
         "s": "University of Texas Athletics",
         "d": "12 Nov 2026",
@@ -2925,12 +2937,6 @@
         "s": "University of Texas Athletics",
         "d": "10 Sep 2026",
         "u": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQcmtHclNJcTRLYkJiRXFNNEtYNVdwbDg4dk1iZDhheXN5VjJ5UkRhZVA0d0NBaXhxNW9zYTBSRXRHVUoxOXZmbTIyVzg5bHdaMnFzS2haM2YxVHVPNVZFai1EU05Mamc0ckVucnhVMENJTWhmVW5CQ3Z3SUo1NzR1ckZ2M3IwdEhjRm1hOXgwSnRWVWs?oc=5"
-      },
-      {
-        "t": "Texas has a loaded 2028 baseball class. MLB’s labor fight could determine how much of it reaches Austin",
-        "s": "Burnt Orange Nation",
-        "d": "21 Oct 2026",
-        "u": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNdUY5WTNmY1lldHhUT2dKVUlMTVJqYVZlSFpJQkdJa1ViVzZmb204QkozMTVxYUZXZlB1UlNndmhGVG9xWTdzWGZCX2xwX1o1YmhsQS15cnhlM0Jpdm9fQUdnanlBVzJSb0p3RnpyVEdqaWtkNTZ5NHJ5S0Jzd3Q2V05HOGFMZU94ZWdXdU4wb1lLbVAzSmhJUlppdXg2V0lYYkYtd2lmcHhnZw?oc=5"
       }
     ]
   }
